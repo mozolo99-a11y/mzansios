@@ -1,0 +1,11 @@
+[Unit]
+Description=Mzansi OS M1 development live self-test
+Documentation=file:///run/mzansi-selftest.txt
+After=graphical.target sddm.service NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mzansi-live-selftest
+TimeoutStartSec=360
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# Development-only M1 live image smoke check.
+# Runs once per live boot from mzansi-live-selftest.timer and prints machine-
+# readable markers to /run/mzansi-selftest.txt and the serial console.
+set -u
+
+LOG=/run/mzansi-selftest.txt
+: > "$LOG"
+failures=0
+
+emit() {
+    printf '%s\n' "$*" | tee -a "$LOG"
+    if [[ -c /dev/ttyS0 ]]; then
+        printf '%s\n' "$*" > /dev/ttyS0
+    fi
+}
+
+record() {
+    local label="$1"
+    local status="$2"
+    local detail="${3:-}"
+    if [[ "$status" == "pass" ]]; then
+        emit "MZANSI_SELFTEST_CHECK ${label}=PASS ${detail}"
+    else
+        failures=$((failures + 1))
+        emit "MZANSI_SELFTEST_CHECK ${label}=FAIL ${detail}"
+    fi
+}
+
+emit "MZANSI_SELFTEST_BEGIN"
+emit "MZANSI_SELFTEST_INFO timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ) kernel=$(uname -r)"
+emit "MZANSI_SELFTEST_INFO os_release=$(grep '^PRETTY_NAME=' /etc/os-release 2>/dev/null || echo unknown)"
+
+firmware="bios"
+if [[ -d /sys/firmware/efi ]]; then
+    firmware="efi"
+fi
+secure_boot="not-applicable"
+for efivar in /sys/firmware/efi/efivars/SecureBoot-*; do
+    if [[ -r "${efivar}" ]]; then
+        secure_boot="$(od -An -t u1 -j4 -N1 "${efivar}" 2>/dev/null | tr -d ' ')"
+    fi
+done
+emit "MZANSI_SELFTEST_INFO firmware=${firmware} secure_boot=${secure_boot}"
+
+# Wait up to four minutes for the Plasma live session to appear.
+session_ready=0
+for _ in $(seq 1 80); do
+    if pgrep -u mzansi -x plasmashell >/dev/null 2>&1; then
+        session_ready=1
+        break
+    fi
+    sleep 3
+done
+sleep 5
+
+if systemctl is-active --quiet sddm.service; then
+    record sddm pass "active"
+else
+    record sddm fail "state=$(systemctl is-active sddm.service 2>&1)"
+fi
+
+if [[ "$session_ready" -eq 1 ]]; then
+    record plasmashell pass "pid=$(pgrep -u mzansi -x plasmashell | head -1)"
+else
+    record plasmashell fail "not running after 240s"
+fi
+
+if pgrep -u mzansi -x kwin_wayland >/dev/null 2>&1; then
+    record kwin_wayland pass "pid=$(pgrep -u mzansi -x kwin_wayland | head -1)"
+elif pgrep -u mzansi -x kwin_x11 >/dev/null 2>&1; then
+    record kwin_wayland fail "kwin_x11 is running instead of kwin_wayland"
+else
+    record kwin_wayland fail "no KWin process for mzansi"
+fi
+
+session_id="$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 == "mzansi" { print $1; exit }')"
+if [[ -n "${session_id}" ]]; then
+    session_type="$(loginctl show-session "${session_id}" -p Type --value 2>/dev/null || true)"
+    session_state="$(loginctl show-session "${session_id}" -p State --value 2>/dev/null || true)"
+    emit "MZANSI_SELFTEST_INFO session_id=${session_id} type=${session_type:-unknown} state=${session_state:-unknown}"
+    if [[ "${session_type}" == "wayland" ]]; then
+        record session_type pass "wayland"
+    else
+        record session_type fail "type=${session_type:-unknown}"
+    fi
+else
+    record session_type fail "no loginctl session for mzansi"
+fi
+
+if id mzansi >/dev/null 2>&1; then
+    record live_user pass "uid=$(id -u mzansi)"
+else
+    record live_user fail
+fi
+
+if systemctl is-active --quiet NetworkManager.service; then
+    record network_manager pass "active"
+else
+    record network_manager fail "state=$(systemctl is-active NetworkManager.service 2>&1)"
+fi
+
+# Allow DHCP a short grace period even though the service started at boot.
+for _ in $(seq 1 20); do
+    if ip -4 -o addr show scope global 2>/dev/null | grep -q 'inet '; then
+        break
+    fi
+    sleep 2
+done
+nm_state="$(nmcli -t -f STATE general 2>/dev/null | head -1 || true)"
+emit "MZANSI_SELFTEST_INFO nm_state=${nm_state:-unknown}"
+if ip -4 -o addr show scope global 2>/dev/null | grep -q 'inet '; then
+    record network_address pass "$(ip -4 -o addr show scope global | awk '{ print $2 "=" $4 }' | tr '\n' ' ')"
+else
+    record network_address fail "no global IPv4 address"
+fi
+
+if pgrep -u mzansi -x pipewire >/dev/null 2>&1; then
+    record pipewire pass
+else
+    record pipewire fail
+fi
+if pgrep -u mzansi -x wireplumber >/dev/null 2>&1; then
+    record wireplumber pass
+else
+    record wireplumber fail
+fi
+if compgen -G '/sys/class/sound/card*' >/dev/null; then
+    record sound_card pass "$(ls -d /sys/class/sound/card* | tr '\n' ' ')"
+else
+    record sound_card fail "no /sys/class/sound/card*"
+fi
+
+if grep -q '^NAME="Mzansi OS"' /etc/os-release 2>/dev/null; then
+    record branding_os_release pass
+else
+    record branding_os_release fail
+fi
+
+# Coarse performance baseline metadata for the M1 test report. These are
+# observations, not release performance claims.
+analyze_line="$(systemd-analyze 2>/dev/null | head -1 | tr -s ' ' || true)"
+emit "MZANSI_SELFTEST_INFO boot_analyze=${analyze_line:-unavailable}"
+memory_line="$(free -m 2>/dev/null | awk '/^Mem:/ { printf "total_mib=%s used_mib=%s available_mib=%s", $2, $3, $7 }' || true)"
+emit "MZANSI_SELFTEST_INFO memory=${memory_line:-unavailable}"
+
+failed_units="$(systemctl --failed --no-legend --plain 2>/dev/null | awk '{ print $1 }' | paste -sd, -)"
+emit "MZANSI_SELFTEST_INFO failed_units=${failed_units:-none}"
+if [[ -z "${failed_units}" ]]; then
+    record failed_units pass
+else
+    record failed_units fail "${failed_units}"
+fi
+
+if [[ "${failures}" -gt 0 ]]; then
+    emit "MZANSI_SELFTEST_DIAG_BEGIN"
+    journalctl -b --no-pager -p warning -n 60 2>&1 | while IFS= read -r line; do emit "${line}"; done
+    journalctl -b --no-pager -u sddm -n 80 2>&1 | while IFS= read -r line; do emit "${line}"; done
+    emit "MZANSI_SELFTEST_DIAG_END"
+fi
+
+if [[ "${failures}" -eq 0 ]]; then
+    emit "MZANSI_SELFTEST_DONE status=PASS checks_failed=0"
+else
+    emit "MZANSI_SELFTEST_DONE status=FAIL checks_failed=${failures}"
+fi
+
+# The selftest is observational and always exits 0 so it does not create a
+# failed systemd unit by itself. The harness reads the DONE marker instead.
+exit 0

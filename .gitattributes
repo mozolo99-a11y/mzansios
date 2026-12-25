@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.iso binary
+*.deb binary
+*.qcow2 binary
+*.fd binary

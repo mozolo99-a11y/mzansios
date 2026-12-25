@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Mzansi OS boot menu background">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06111b"/>
+      <stop offset="0.6" stop-color="#0b1f33"/>
+      <stop offset="1" stop-color="#12324c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#f4b942" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#e8873a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#06111b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#e07a5f"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d3b3a"/>
+      <stop offset="0.55" stop-color="#1b998b"/>
+      <stop offset="1" stop-color="#0d3b3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <circle cx="1510" cy="680" r="300" fill="url(#sun)"/>
+  <circle cx="1510" cy="680" r="370" fill="none" stroke="#ffd166" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="1510" cy="680" r="450" fill="none" stroke="#f4f1de" stroke-opacity="0.08" stroke-width="3"/>
+  <circle cx="1510" cy="680" r="530" fill="none" stroke="#f4f1de" stroke-opacity="0.05" stroke-width="3"/>
+  <path d="M0 760 C300 710 520 770 820 770 C1160 770 1540 700 1920 730 L1920 1080 L0 1080 Z" fill="url(#green)"/>
+  <path d="M0 890 C360 842 640 896 990 892 C1320 888 1600 850 1920 862 L1920 1080 L0 1080 Z" fill="#06111b" fill-opacity="0.86"/>
+  <g transform="translate(100 96)">
+    <circle cx="42" cy="40" r="20" fill="url(#sun)"/>
+    <path d="M0 62 C16 50 30 56 42 62 C54 68 70 52 84 58 L84 80 C70 74 54 86 42 80 C30 74 16 68 0 80 Z" fill="#1b998b"/>
+    <text x="108" y="54" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="46" fill="#f4f1de">Mzansi OS</text>
+    <text x="110" y="86" font-family="DejaVu Sans, sans-serif" font-size="18" letter-spacing="2.2" fill="#f4b942">OUR OS. OUR WAY.</text>
+  </g>
+</svg>

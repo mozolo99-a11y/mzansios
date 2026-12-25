@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Mzansi OS"
+      }
+    ],
+    "Description": "Mzansi OS development desktop defaults",
+    "Id": "org.mzansi.desktop",
+    "License": "Project asset license pending (D10); original work",
+    "Name": "Mzansi OS",
+    "Version": "0.1.0"
+  },
+  "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+  "X-Plasma-APIVersion": "2"
+}

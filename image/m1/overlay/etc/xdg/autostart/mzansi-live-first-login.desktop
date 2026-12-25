@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi OS First Login Theme
+Comment=Apply the original Mzansi OS wallpaper to the live Plasma session
+Exec=/usr/local/bin/mzansi-live-first-login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

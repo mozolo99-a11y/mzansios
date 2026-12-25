@@ -1,0 +1,77 @@
+# Package and Configuration Changes (M1)
+
+**Baseline:** Ubuntu 26.04 LTS (`resolute`), pinned snapshot `20261224T000000Z`  
+**Image:** Milestone 1 AMD64 development live image (`0.1.0-dev`)  
+**Status:** Maintained from M1 onward; exact resolved package versions are recorded in each build's `package-manifest.txt` and `build-info.json`.
+
+This document records how the Mzansi OS M1 image differs from its Ubuntu archive baseline.
+
+## 1. Removed, replaced or modified Ubuntu packages
+
+| Change | Packages | Reason / regression evidence |
+| --- | --- | --- |
+| Removed Ubuntu archive packages | None | No `dpkg` removal is performed by the build. |
+| Replaced Ubuntu archive packages | None | No archive package is rebuilt, patched or substituted in M1. |
+| Downgraded packages | None | Packages resolve from the pinned snapshot/updates/security pockets without manual downgrades. |
+| Modified package files on disk | None | Image integration writes configuration files outside package-owned content except where noted below. |
+
+The image is assembled directly from a minimal `debootstrap` rootfs plus package seeds, not by remastering or deleting from a prebuilt Ubuntu ISO. Therefore "removed from an ISO" does not apply. All essential packages installed by `debootstrap --variant=minbase` remain installed.
+
+## 2. Added Mzansi-built packages
+
+Both packages are built from this repository and served from the signed local development repository at `/opt/mzansi/repo` (`mzansi-stable/main`). Their suite is signed with a **non-production development key** (fingerprint recorded in `build-info.json`).
+
+| Package | Version | Contents / behaviour |
+| --- | --- | --- |
+| `mzansi-release` | `0.1.0` | Mzansi release identity source files (`/usr/share/mzansi/release/os-release`, `issue`), public development archive keyring (`/usr/share/keyrings/mzansi-archive-keyring.gpg`) and APT source (`/etc/apt/sources.list.d/mzansi.sources` pointing at `file:/opt/mzansi/repo`). |
+| `mzansi-theme` | `0.1.0` | Original Mzansi branding assets: SVG wallpaper and mark, rendered Plymouth and GRUB backgrounds, SDDM theme (`/usr/share/sddm/themes/mzansi` + `10-mzansi-theme.conf`), GRUB theme, Plasma colour scheme `Mzansi.colors`, Plasma look-and-feel `org.mzansi.desktop` and wallpaper metadata. |
+
+Neither package ships private key material. `mzansi-release` does not own `/etc/os-release` directly; the image hook applies it, avoiding a file-ownership conflict with `base-files`. M6 will introduce the installed-system mechanism.
+
+## 3. Added Ubuntu archive packages (beyond the minimal bootstrap)
+
+The explicit seed is [`image/m1/packages.list`](../../image/m1/packages.list). Its direct entries are grouped here; all transitive dependencies are resolved from the pinned snapshot and listed in the build manifest.
+
+| Group | Direct seed packages |
+| --- | --- |
+| Live boot / kernel | `casper`, `linux-image-generic` |
+| Core system | `locales`, `console-setup`, `kbd`, `sudo`, `ca-certificates`, `dbus-user-session`, `libpam-systemd`, `polkitd`, `pkexec` |
+| Networking / audio / graphics | `network-manager`, `pipewire`, `pipewire-pulse`, `wireplumber`, `alsa-ucm-conf`, `libgl1-mesa-dri`, `libegl-mesa0`, `libgles2`, `xwayland` |
+| Security baseline | `apparmor`, `ufw` |
+| KDE Plasma 6 desktop | `plasma-desktop`, `plasma-workspace`, `plasma-session-wayland`, `sddm`, `sddm-theme-breeze`, `plasma-nm`, `plasma-pa`, `systemsettings`, `kscreen`, `dolphin`, `konsole`, `powerdevil`, `kde-config-gtk-style`, `xdg-user-dirs`, `breeze-icon-theme`, `breeze-cursor-theme` |
+| Fonts / boot presentation | `fonts-dejavu-core`, `fonts-noto-core`, `plymouth` |
+| Added by the image builder from the local signed repo | `mzansi-release`, `mzansi-theme` |
+
+Notes:
+
+- `linux-image-generic` brings Ubuntu's kernel modules and hardware firmware packages. This intentionally increases image size for hardware enablement; firmware is not pruned in M1.
+- `snapd` is not a seed package. Whether it is present transitively is checked from the manifest rather than assumed.
+- Calamares, Flatpak applications, Wine, Mzansi services/applications, `fwupd` and recovery tooling are **not** in M1.
+
+## 4. Image configuration files added or changed by the live hook/overlay
+
+These are image integration files rather than packaged files. Paths are inside the live rootfs.
+
+| Path | Source | Purpose |
+| --- | --- | --- |
+| `/etc/os-release`, `/etc/lsb-release`, `/etc/issue` | `90-mzansi-live.sh` from `/usr/share/mzansi/release/*` | Mzansi OS 0.1.0 development identity while retaining `ID_LIKE="ubuntu debian"` and `UBUNTU_CODENAME=resolute` |
+| `/etc/hostname`, `/etc/hosts` | `90-mzansi-live.sh` | Live host identity `mzansi-live` |
+| `/etc/casper.conf` | `90-mzansi-live.sh` | Casper live identity: `USERNAME=mzansi`, `USERFULLNAME=Mzansi Live User`, `HOST=mzansi-live`, `FLAVOUR=mzansi` (so casper does not derive the username from `.disk/info`) |
+| `/etc/X11/default-display-manager`, `/etc/systemd/system/display-manager.service` | `90-mzansi-live.sh` | Select SDDM as display manager |
+| systemd enablement | `90-mzansi-live.sh` | Enable SDDM, NetworkManager, systemd-resolved, ufw, apparmor (where units exist), Mzansi development self-test timer; default target `graphical.target` |
+| `/etc/ufw/ufw.conf` | `90-mzansi-live.sh` | Set `ENABLED=yes`; firewall enforcement tests are in M3/M7 |
+| `/etc/apt/sources.list` | `build_image.py` | Pinned Ubuntu snapshot entries for `resolute`, `resolute-updates`, `resolute-security` |
+| `/etc/apt/sources.list.d/mzansi.sources` | `mzansi-release` (pre-installed before apt update) | Signed `file:/opt/mzansi/repo` source for Mzansi packages |
+| `/usr/share/keyrings/mzansi-archive-keyring.gpg` | exported development public key | APT trust anchor for the Mzansi test repository (non-production) |
+| `/opt/mzansi/repo/` | build-time copy of the signed local repository | Offline availability of Mzansi packages and metadata in the live system |
+| `/etc/skel/.config/kdeglobals` | `image/m1/overlay` | Default `LookAndFeelPackage=org.mzansi.desktop`, `ColorScheme=Mzansi` for the casper-created user |
+| `/etc/resolv.conf` | cleanup step | Symlink to `../run/systemd/resolve/stub-resolv.conf` for systemd-resolved at runtime |
+| `/etc/systemd/system/mzansi-live-selftest.{service,timer}`, `/usr/local/sbin/mzansi-live-selftest` | `image/m1/overlay` | **Development-only** M1 boot validation; writes `/run/mzansi-selftest.txt` and serial markers; not intended for production images |
+| `/etc/machine-id`, `/var/lib/dbus/machine-id`, random seed, apt lists/cache, build logs | cleanup step | Cleared for a fresh live boot; build hook/overlay staging directories removed |
+| GRUB configuration and boot files | ISO tree generation | `boot/grub/grub.cfg`, `EFI/BOOT/grub.cfg`, `EFI/ubuntu/grub.cfg`; canonical-signed shim and GRUB; BIOS GRUB El Torito image |
+
+The build **does not** modify Ubuntu-signed EFI binaries, kernel, systemd units or libraries. It adds drop-in configuration, packages and overlays.
+
+## 5. M1 test evidence summary
+
+See [`docs/testing/M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md) for exact commands, results, image hashes and remaining gaps. This package-change list must be updated whenever the seed, hooks, overlay or Mzansi packages change.

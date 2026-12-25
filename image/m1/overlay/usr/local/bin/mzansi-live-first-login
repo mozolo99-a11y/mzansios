@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Development live-session first-login step: apply the original Mzansi wallpaper
+# to the running Plasma desktop. Plasma's wallpaper API needs a live D-Bus
+# session, so this cannot be fully done by the offline image hook.
+set -u
+
+flag="${HOME}/.config/mzansi-live-first-login.done"
+wallpaper="/usr/share/wallpapers/Mzansi/contents/images/1920x1080.svg"
+
+if [[ -e "${flag}" || ! -r "${wallpaper}" ]]; then
+    exit 0
+fi
+
+# Wait briefly for plasmashell's session-bus service before calling the tool.
+for _ in $(seq 1 20); do
+    if busctl --user --no-pager status org.kde.plasmashell >/dev/null 2>&1; then
+        break
+    fi
+    sleep 1
+done
+
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage "${wallpaper}" >/dev/null 2>&1 || true
+fi
+
+mkdir -p "${HOME}/.config" 2>/dev/null || true
+: > "${flag}" 2>/dev/null || true
+exit 0

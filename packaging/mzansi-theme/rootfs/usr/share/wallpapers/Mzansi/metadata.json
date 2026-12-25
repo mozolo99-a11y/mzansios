@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Mzansi OS"
+      }
+    ],
+    "Description": "Original Mzansi OS development wallpaper",
+    "Id": "Mzansi",
+    "License": "Project asset license pending (D10); original work",
+    "Name": "Mzansi OS"
+  }
+}

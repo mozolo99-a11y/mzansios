@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Mzansi OS
+Description=Original Mzansi OS development greeter theme
+Author=Mzansi OS
+Email=release@mzansi.invalid
+Copyright=(c) Mzansi OS contributors
+License=Project asset license pending (D10); original work
+Type=sddm-theme
+Version=0.1.0
+MainScript=Main.qml
+ConfigFile=theme.conf

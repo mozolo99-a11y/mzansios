@@ -1,0 +1,16 @@
+Source: mzansi-release
+Section: admin
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-release
+Architecture: all
+Depends: ${misc:Depends}, ca-certificates, gnupg
+Description: Mzansi OS release identity, archive keyring and package source
+ Provides the Mzansi OS development release identity files, public archive
+ keyring and APT source definition for the bundled (offline) Mzansi package
+ repository. The identity is applied to /etc/os-release and /etc/issue by the
+ image integration step.

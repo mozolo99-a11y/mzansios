@@ -1,0 +1,5 @@
+Types: deb
+URIs: file:/opt/mzansi/repo
+Suites: mzansi-stable
+Components: main
+Signed-By: /usr/share/keyrings/mzansi-archive-keyring.gpg

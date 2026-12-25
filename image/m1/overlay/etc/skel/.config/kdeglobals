@@ -1,0 +1,7 @@
+[KDE]
+LookAndFeelPackage=org.mzansi.desktop
+ColorScheme=Mzansi
+SingleClick=false
+
+[General]
+ColorScheme=Mzansi

@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule Mzansi OS M1 development live self-test
+
+[Timer]
+OnBootSec=20s
+AccuracySec=1s
+Unit=mzansi-live-selftest.service
+
+[Install]
+WantedBy=timers.target

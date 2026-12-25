@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Mzansi OS development wallpaper">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071521"/>
+      <stop offset="0.55" stop-color="#0b1f33"/>
+      <stop offset="1" stop-color="#143b57"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.58" r="0.62">
+      <stop offset="0" stop-color="#f4b942" stop-opacity="0.24"/>
+      <stop offset="0.45" stop-color="#e8873a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#071521" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="0.65" stop-color="#f0a33b"/>
+      <stop offset="1" stop-color="#e07a5f"/>
+    </linearGradient>
+    <linearGradient id="wave-a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d3b3a"/>
+      <stop offset="0.5" stop-color="#1b998b"/>
+      <stop offset="1" stop-color="#0d3b3a"/>
+    </linearGradient>
+    <linearGradient id="wave-b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9c2ad"/>
+      <stop offset="0.5" stop-color="#f4f1de"/>
+      <stop offset="1" stop-color="#c9c2ad"/>
+    </linearGradient>
+    <linearGradient id="wave-c" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9f4f3c"/>
+      <stop offset="0.5" stop-color="#e07a5f"/>
+      <stop offset="1" stop-color="#9f4f3c"/>
+    </linearGradient>
+    <clipPath id="sun-clip">
+      <rect x="1080" y="160" width="760" height="600"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- Concentric arcs: an abstract southern sunrise -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="1420" cy="700" r="500" stroke="#f4f1de" stroke-opacity="0.06" stroke-width="3"/>
+    <circle cx="1420" cy="700" r="420" stroke="#f4f1de" stroke-opacity="0.08" stroke-width="3"/>
+    <circle cx="1420" cy="700" r="340" stroke="#f4f1de" stroke-opacity="0.10" stroke-width="3"/>
+    <circle cx="1420" cy="700" r="260" stroke="#f4f1de" stroke-opacity="0.12" stroke-width="3"/>
+  </g>
+
+  <!-- Sun disc, clipped at the horizon -->
+  <g clip-path="url(#sun-clip)">
+    <circle cx="1420" cy="600" r="270" fill="url(#sun)"/>
+    <circle cx="1420" cy="600" r="300" fill="none" stroke="#ffd166" stroke-opacity="0.25" stroke-width="4"/>
+  </g>
+
+  <!-- Layered horizon -->
+  <path d="M0 700 C260 640 470 690 740 710 C1010 730 1190 636 1420 700 C1600 750 1770 690 1920 670 L1920 1080 L0 1080 Z" fill="url(#wave-a)"/>
+  <path d="M0 786 C260 724 500 790 760 796 C1020 802 1180 730 1420 782 C1630 828 1780 796 1920 770 L1920 1080 L0 1080 Z" fill="url(#wave-b)" fill-opacity="0.94"/>
+  <path d="M0 882 C280 828 520 890 800 892 C1080 894 1240 842 1480 874 C1690 902 1800 890 1920 874 L1920 1080 L0 1080 Z" fill="url(#wave-c)"/>
+  <path d="M0 976 C300 930 560 980 860 986 C1160 992 1400 954 1660 968 C1780 974 1860 984 1920 990 L1920 1080 L0 1080 Z" fill="#071521" fill-opacity="0.72"/>
+
+  <!-- Wordmark -->
+  <g transform="translate(128 118)">
+    <rect x="0" y="0" width="112" height="112" rx="26" fill="#f4f1de" fill-opacity="0.08"/>
+    <rect x="0" y="0" width="112" height="112" rx="26" fill="none" stroke="#f4f1de" stroke-opacity="0.28" stroke-width="2"/>
+    <circle cx="56" cy="52" r="21" fill="url(#sun)"/>
+    <path d="M14 76 C30 64 44 70 56 76 C68 82 84 66 98 72 L98 94 C84 88 68 100 56 94 C44 88 30 82 14 94 Z" fill="url(#wave-a)"/>
+    <path d="M14 94 C32 86 44 96 56 98 C68 100 84 88 98 90 L98 99 C84 97 68 108 56 106 C44 104 32 94 14 102 Z" fill="#e07a5f"/>
+  </g>
+  <text x="270" y="191" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="78" fill="#f4f1de">Mzansi OS</text>
+  <text x="130" y="292" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="3.5" fill="#f4b942">OUR OS. OUR WAY.</text>
+  <text x="130" y="346" font-family="DejaVu Sans, sans-serif" font-size="18" letter-spacing="1.2" fill="#9fb3c8">DEVELOPMENT PREVIEW</text>
+
+  <!-- Small lower accent line -->
+  <rect x="130" y="366" width="128" height="4" rx="2" fill="#1b998b"/>
+</svg>

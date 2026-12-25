@@ -1,0 +1,57 @@
+# Build outputs and generated images
+/build/
+/out/
+/dist/
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.vdi
+*.deb
+*.ddeb
+*.changes
+*.buildinfo
+*.snap
+
+# Rust
+/engine/target/
+**/*.rs.bk
+
+# C++ / CMake / Qt
+/build-*/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+*.user
+*.autosave
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local state and logs
+*.log
+/tmp/
+/.cache/
+/work/
+
+# Secrets and signing material (never commit)
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.private
+
+# Editors / operating systems
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini

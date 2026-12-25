@@ -1,0 +1,10 @@
+PRETTY_NAME="Mzansi OS @VERSION@ (@EDITION@)"
+NAME="Mzansi OS"
+VERSION_ID="@VERSION_ID@"
+VERSION="@VERSION@ (@EDITION@)"
+VERSION_CODENAME=mzansi
+ID=mzansi
+ID_LIKE="ubuntu debian"
+UBUNTU_CODENAME=resolute
+ANSI_COLOR="0;32"
+LOGO=mzansi-logo

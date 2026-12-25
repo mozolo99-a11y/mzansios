@@ -1,0 +1,17 @@
+# Original Mzansi OS Plymouth script theme.
+
+background = Image("background.png");
+background.SetPosition(0, 0, 0);
+background.SetScale(Window.GetWidth() / background.GetWidth(), Window.GetHeight() / background.GetHeight());
+
+title = Image.Text("Mzansi OS", 0.957, 0.945, 0.871);
+title_sprite = Sprite(title);
+title_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - title.GetWidth() / 2, Window.GetY() + Window.GetHeight() * 0.43);
+
+tagline = Image.Text("Our OS. Our Way.", 0.957, 0.725, 0.259);
+tagline_sprite = Sprite(tagline);
+tagline_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - tagline.GetWidth() / 2, Window.GetY() + Window.GetHeight() * 0.43 + title.GetHeight() + 10);
+
+status = Image.Text("Starting Mzansi OS...", 0.78, 0.82, 0.87);
+status_sprite = Sprite(status);
+status_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - status.GetWidth() / 2, Window.GetY() + Window.GetHeight() * 0.86);

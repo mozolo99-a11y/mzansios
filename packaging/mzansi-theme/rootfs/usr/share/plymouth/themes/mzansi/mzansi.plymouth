@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Mzansi OS
+Description=Original Mzansi OS development boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mzansi
+ScriptFile=/usr/share/plymouth/themes/mzansi/mzansi.script

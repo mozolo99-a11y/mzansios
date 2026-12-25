@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -d debian/mzansi-release
+	cp -a rootfs/. debian/mzansi-release/

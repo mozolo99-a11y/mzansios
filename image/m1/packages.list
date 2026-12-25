@@ -1,0 +1,58 @@
+# Mzansi OS M1 AMD64 live image package seed.
+# Package order is not significant. Exact resolved versions are recorded in
+# the generated image manifest and SBOM.
+#
+# Core live-boot environment
+casper
+linux-image-generic
+locales
+console-setup
+kbd
+sudo
+ca-certificates
+dbus-user-session
+libpam-systemd
+polkitd
+pkexec
+#
+# Networking, audio and graphics foundation
+network-manager
+systemd-resolved
+pipewire
+pipewire-pulse
+wireplumber
+alsa-ucm-conf
+libgl1-mesa-dri
+libegl-mesa0
+libgles2
+xwayland
+#
+# Security baseline (configuration and enforcement verified in later milestones)
+apparmor
+ufw
+#
+# KDE Plasma 6 desktop and basic applications
+plasma-desktop
+plasma-workspace
+plasma-session-wayland
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+systemsettings
+kscreen
+dolphin
+konsole
+powerdevil
+kde-config-gtk-style
+xdg-user-dirs
+breeze-icon-theme
+breeze-cursor-theme
+fonts-dejavu-core
+fonts-noto-core
+#
+# Boot/display presentation
+plymouth
+plymouth-label
+# X11 server used by SDDM's default X11 greeter (Plasma session remains Wayland)
+xserver-xorg

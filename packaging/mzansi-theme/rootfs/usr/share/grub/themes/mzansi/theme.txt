@@ -1,0 +1,31 @@
+# Original Mzansi OS development GRUB theme.
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#06111b"
+terminal-font: "Unifont Regular 16"
+
++ boot_menu {
+    left = 7%
+    top = 34%
+    width = 48%
+    height = 52%
+    item_font = "DejaVu Sans Regular 20"
+    item_color = "#d9e2ec"
+    selected_item_color = "#f6c453"
+    item_height = 38
+    item_padding = 8
+    item_spacing = 4
+    icon_width = 0
+    icon_height = 0
+}
+
++ label {
+    left = 7%
+    top = 88%
+    width = 60%
+    height = 6%
+    text = "Our OS. Our Way."
+    font = "DejaVu Sans Regular 16"
+    color = "#9fb3c8"
+    align = "left"
+}
