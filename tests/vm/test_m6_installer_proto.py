@@ -113,7 +113,7 @@ def main() -> int:
         checks["config_count"] = bool(re.search(r"---\n(\d+)\n---", files)) and int(re.search(r"---\n(\d+)\n---", files).group(1)) >= 20
         target_info = shell.run("lsblk -dn -o NAME,SIZE,TYPE /dev/vda 2>&1", timeout=20)[1]
         details["target_disk"] = target_info.strip()
-        checks["target_disk_visible"] = "/dev/vda" in target_info and "11.7G" in target_info.replace("11.7GiB", "11.7G") or "/dev/vda" in target_info
+        checks["target_disk_visible"] = "vda" in target_info and "12G" in target_info and "disk" in target_info
 
         # Offscreen debug run: loads settings, branding and every module without fatal errors.
         cal_out = shell.run(
