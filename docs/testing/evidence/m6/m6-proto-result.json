@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "reason": "M6.1 Calamares configuration/branding prototype loaded cleanly; no install performed",
+  "iso": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
+  "checks": {
+    "packages_installed": true,
+    "installer_files": true,
+    "config_count": true,
+    "target_disk_visible": true,
+    "branding_loaded": true,
+    "show_modules_loaded": true,
+    "requirements_checked": true,
+    "no_fatal_errors": true,
+    "partition_sees_target": true
+  },
+  "details": {
+    "packages": "calamares\t3.3.14-0ubuntu25.26.04.1\ncalamares-data\t3.3.14-0ubuntu25.26.04.1\nmzansi-calamares\t0.1.0\n__M6EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_1__\nmzansi@mzansi-live:~$",
+    "files": "-rw-r--r-- 1 root root     950 Dec 26 00:00 /etc/calamares/branding/mzansi/branding.desc\n-rw-r--r-- 1 root root    1880 Dec 26 00:00 /etc/calamares/branding/mzansi/show.qml\n-rw-r--r-- 1 root root     166 Dec 26 00:00 /etc/calamares/modules/bootloader.conf\n-rw-r--r-- 1 root root     105 Dec 26 00:00 /etc/calamares/modules/unpackfs.conf\n-rw-r--r-- 1 root root     971 Dec 26 00:00 /etc/calamares/settings.conf\n-rwxr-xr-x 1 root root 1900160 Aug 25 20:59 /usr/bin/calamares\n-rwxr-xr-x 1 root root     407 Dec 26 00:00 /usr/bin/mzansi-installer\n-rw-r--r-- 1 root root     303 Dec 26 00:00 /usr/share/applications/install-mzansi.desktop\n---\n21\n---\nName=Install Mzansi OS\nExec=pkexec /usr/bin/mzansi-installer\n__M6EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_2__\nmzansi@mzansi-live:~$",
+    "target_disk": "vda   12G disk\n__M6EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_3__\nmzansi@mzansi-live:~$",
+    "calamares_log": "CAL_EXIT=124\n---SUMMARY\n    Using Calamares branding file at \"/etc/calamares/branding/mzansi/branding.desc\" \n    Loaded branding component \"mzansi\" \n    ViewModule \"welcome@welcome\" loading complete. \n    ViewModule \"locale@locale\" loading complete. \n    ViewModule \"keyboard@keyboard\" loading complete. \n    ViewModule \"partition@partition\" loading complete. \n    ViewModule \"users@users\" loading complete. \n    ViewModule \"summary@summary\" loading complete. \n    CppJobModule \"machineid@machineid\" loading complete. \n    CppJobModule \"initramfs@initramfs\" loading complete. \n    CppJobModule \"shellprocess@mzansi-postinstall\" loading complete. \n    CppJobModule \"umount@umount\" loading complete. \n    ViewModule \"finished@finished\" loading complete. \n    All requirements have been checked. \n---FATALS\n0\n---DISK\n19:51:50 [6]: DEBUG (Qt): smartctl initialization failed for  \"/dev/vda\" :  No such file or directory\n19:51:50 [6]: DEBUG (Qt): error during smart output parsing for  \"/dev/vda\" :  No such file or directory\n19:51:50 [2]: WARNING (Qt): unknown file system type  \"\"  on  \"/dev/vda\"\n__M6EXIT=0\nmzansi@mzansi-live:~$"
+  },
+  "failed_checks": [],
+  "duration_seconds": 119.36
+}

@@ -1,23 +1,25 @@
 # M6 (Installer and Recovery) — execution notes
 
-**Status:** M6 has just started; **G6 is not met**. The M6.1 Calamares configuration/branding package is prepared in source, but it has **not yet been built into an ISO or run in QEMU**. M4/G4 acceptance evidence (real third-party apps, interactive GUI wizard, Authenticode) and most of M5/G5 applications remain open; M6 work proceeds as an early prototype while those gaps stay visible and are not reported as passed.
+**Status:** M6 has started; **G6 is not met**. M6.1 Calamares configuration/branding is built into the latest ISO (`e43b5cd5…`) and its prototype test **PASS 9/9** (packages/files, branding, show modules, requirements, target disk visibility; no install performed yet). M4/G4 acceptance evidence (real third-party apps, interactive GUI wizard, Authenticode) and most of M5/G5 applications remain open; M6 work proceeds as an early prototype while those gaps stay visible and are not reported as passed.
 
 ## What exists today (2026-12-26)
 
 | Item | Location | State |
 | --- | --- | --- |
-| Calamares package configuration | `packaging/mzansi-calamares` | `settings.conf`, branding `mzansi` (branding.desc, slideshow QML, QSS), module configs (welcome, locale, keyboard, partition, users, summary, mount, unpackfs, machineid, fstab, localecfg, displaymanager, networkcfg, hwclock, initramfscfg, initramfs, grubcfg, bootloader, packages, umount, finished, shellprocess post-install), launcher `mzansi-installer` + desktop entry. All YAML files parse; not yet built/live-tested. |
+| Calamares package configuration | `packaging/mzansi-calamares` | Built into ISO `e43b5cd5…`; Calamares 3.3.14 loads `mzansi` branding and all configured show/exec modules offscreen with 0 fatal errors on the live ISO; sees the 12 GiB virtio target `/dev/vda`. No install run yet. |
 | Offline install source | same package | `unpackfs` unpacks `/cdrom/casper/filesystem.squashfs`; packages module removes installer packages only; base install is offline from the signed rootfs. |
 | Installed-system hook (initial) | `shellprocess_mzansi.conf` | Enables `mzansi-hwd/secd/pkgd/recd/repo-lists/apparmor`, `sddm`, global `mzansi-appd` and `graphical.target`. Remove live-only packages, first-login Welcome and snapshot layout wiring are not done. |
 | Partitioning/encryption | `partition.conf` | EXT4/Btrfs and LUKS2 automated options exposed for the M6.2 QEMU test matrix; **none validated yet**. Manual partitioning safety review, refusal paths and alongside-Windows are not implemented. |
 | ISO/recovery media | — | No installer ISO profile, recovery ISO, boot repair, rollback or recovery USB implementation yet. `mzansi-recd` boot-repair/recovery-USB hooks fail closed until those flows are validated. |
 
-## Immediate M6.1 prototype steps (not yet run)
+## Immediate M6.1 prototype steps
 
-1. Add calamares (and its Qt/QML dependencies) to a dedicated installer ISO profile rather than the live desktop seed; mount/copy `/cdrom/casper/filesystem.squashfs` and `/opt/mzansi/repo` into the installer environment; auto-start `install-mzansi` (or offer install from the live desktop).
-2. Validate Calamares loads the `mzansi` branding and all module configs under `QT_QPA_PLATFORM=offscreen`/Xvfb, then run an interactive QEMU install to a virtio disk.
-3. Fix module sequence/config issues revealed by the first install (likely candidates: users/partition defaults, package removal, bootloader/EFI layout, `networkcfg`/`initramfscfg` config keys, shellprocess systemd offline enablement).
-4. Boot the installed disk under UEFI Secure Boot on/off and BIOS; record failures before widening the matrix to Btrfs/LUKS2.
+Done: Calamares installed in the live seed; `/etc/calamares` branding/config present; offscreen load verified (9/9 prototype checks); target disk detection verified; required settings keys and branding schema fixed.
+
+Not yet run:
+1. Run an interactive/QMP-driven QEMU install to a virtio disk and fix module execution issues (partition, mount, unpackfs, bootloader, packages removal, shellprocess offline systemctl enablement).
+2. Boot the installed disk under UEFI Secure Boot on/off and BIOS; record failures before widening the matrix to Btrfs/LUKS2.
+3. Separate installer ISO profile and auto-start offer (currently `mzansi-calamares` is in the shared live seed; the desktop entry `install-mzansi` launches it via pkexec).
 
 ## M6 remaining work packages
 

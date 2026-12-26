@@ -1,0 +1,222 @@
+21:19:59 [6]: Calamares::Settings::Settings(const QString&, bool)
+    Using Calamares settings file at "/tmp/calamares-cfg/settings.conf" 
+21:19:59 [6]: void Logger::setupLogfile()
+    Using log file: "/root/.cache/calamares/session.log" 
+21:19:59 [6]: void CalamaresApplication::init()
+    Calamares version: 3.3.14 
+    .. Using Qt version: 6.10.2 
+    .. Build type: None 
+    .. Using Boost Python 
+    .. Using settings: "/tmp/calamares-cfg/settings.conf" 
+    .. Using log file: "/root/.cache/calamares/session.log" 
+    .. Languages: QList("ar", "as", "ast", "az", "az_AZ", "be", "bg", "bn", "ca", "ca@valencia", "cs_CZ", "da", "de", "el", "en", "en_GB", "eo", "es", "es_AR", "es_MX", "et", "eu", "fa", "fi_FI", "fr", "fur", "gl", "he", "hi", "hr", "hu", "id", "is", "it_IT", "ja", "ka", "ko", "lt", "ml", "mr", "nb", "nl", "oc", "pl", "pt_BR", "pt_PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr@latin", "sv", "tg", "th", "tr_TR", "uk", "vi", "zh_CN", "zh_TW") 
+21:19:59 [6]: bool Calamares::initQmlModulesDir()
+    Using Calamares QML directory "/tmp/calamares-cfg/qml" 
+21:19:59 [6]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+    Using Calamares branding file at "/tmp/calamares-cfg/branding/mzansi/branding.desc" 
+21:19:59 [2]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+    WARNING: the branding component "/tmp/calamares-cfg/branding/mzansi" does not ship translations. 
+21:19:59 [6]: Calamares::Branding::Branding(const QString&, QObject*, qreal)
+    Loaded branding component "mzansi" 
+    .. No translation for "tz_" "C" using default (en) 
+    .. No translation for "calamares_" "C" using default (en) 
+    .. STARTUP: initSettings, initQmlPath, initBranding done 
+    .. STARTUP: initModuleManager: module init started 
+21:20:00 [6]: void Calamares::ModuleManager::doInit()
+    Found 62 modules 
+21:20:00 [6]: void CalamaresApplication::initView()
+    STARTUP: initModuleManager: all modules init done 
+21:20:00 [6]: void CalamaresApplication::initView()
+    STARTUP: initJobQueue done 
+21:20:00 [6]: CalamaresWindow::CalamaresWindow(QWidget*)
+    Available desktop QSize(800, 800) minimum size QSize(800, 520) 
+    .. Proposed window size: 800 660 
+21:20:00 [6]: void CalamaresApplication::initView()
+    STARTUP: CalamaresWindow created; loadModules started 
+21:20:00 [6]: void Config::initLanguages()
+    Trying to match locale "C" 
+21:20:00 [6]: void Config::initLanguages()
+    Trying to match locale QLocale::system()/* C, Default, Default */ 
+    .. Trying to match approximate locale QLocale::C 
+    .. Trying to match English (US) 
+21:20:00 [6]: void Config::setLocaleIndex(int)
+    Index 14 Selected locale "en" 
+    .. Loaded QRC translation "tz_" "en" 
+    .. Loaded QRC translation "calamares_" "en" 
+21:20:00 [2]: Calamares::GeoIP::Handler::Handler(const QString&, const QString&, const QString&)
+    WARNING: GeoIP style *none* does not do anything. 
+21:20:00 [2]: bool getCheckInternetUrls(const QVariantMap&)
+    WARNING: GeneralRequirements entry 'internetCheckUrl' is undefined in welcome.conf, reverting to default ( "http://example.com" ). 
+21:20:00 [2]: void GeneralRequirements::setConfigurationMap(const QVariantMap&)
+    WARNING: GeneralRequirements configuration map: 
+     check :   storage, ram, root 
+     required :   storage, ram, root 
+     requiredRam :   1.5 
+     requiredStorage :   12 
+21:20:00 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "welcome@welcome" loading complete. 
+21:20:00 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+    WARNING: Found empty module configuration "/tmp/calamares-cfg/modules/locale.conf" 
+21:20:00 [6]: QStringList loadLocales(const QString&)
+    Loading locales from "/usr/share/i18n/SUPPORTED" 
+    ..  Read 514 lines 
+    ..  After filtering 331 lines 
+21:20:00 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "locale@locale" loading complete. 
+21:20:00 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+    WARNING: Found empty module configuration "/tmp/calamares-cfg/modules/keyboard.conf" 
+21:20:00 [6]: KeyboardModelsModel::KeyboardModelsModel(QObject*)
+    Loaded 183 keyboard models 
+21:20:00 [6]: KeyboardGroupsSwitchersModel::KeyboardGroupsSwitchersModel(QObject*)
+    Loaded 45 keyboard groups 
+21:20:00 [6]: KeyboardPage::KeyboardPage(Config*, QWidget*)
+    Variants now total= 0 selected= -1 
+21:20:00 [6]: KeyboardPage::KeyboardPage(Config*, QWidget*)
+    Groups now total= 45 selected= -1 
+    .. Loaded QRC translation "kb_" "en" 
+21:20:02 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "keyboard@keyboard" loading complete. 
+21:20:02 [6]: Calamares::Partition::InternalManager::InternalManager()
+    KPMCore backend starting .. 
+21:20:02 [6]: DEBUG (Qt): Loaded backend plugin:  "pmsfdiskbackendplugin"
+    .. Backend @0x6089e3e283e0 "pmsfdiskbackendplugin" "1" 
+21:20:02 [2]: virtual void PartitionViewStep::setConfigurationMap(const QVariantMap&)
+    WARNING: Partition-module setting *defaultPartitionTableType* is unset, will use gpt for efi or msdos for bios 
+21:20:02 [2]: QString PartUtils::canonicalFilesystemName(const QString&, FileSystem::Type*)
+    WARNING: Filesystem "unknown" not found, using ext4 
+21:20:02 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "partition@partition" loading complete. 
+21:20:02 [2]: void setConfigurationDefaultGroups(const QVariantMap&, QList<GroupDescription>&)
+    WARNING: Using fallback groups. Please check *defaultGroups* value in users.conf 
+21:20:02 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "users@users" loading complete. 
+21:20:02 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "summary@summary" loading complete. 
+21:20:02 [6]: void Calamares::ModuleManager::loadModules()
+    Module "partition@partition" already loaded. 
+21:20:02 [6]: Calamares::SlideshowQML::SlideshowQML(QWidget*)
+    QML import paths: 
+     "/usr/share/calamares/qml" 
+     "/usr/bin" 
+     "qrc:/qt-project.org/imports" 
+     "qrc:/qt/qml" 
+     "/usr/lib/x86_64-linux-gnu/qt6/qml" 
+21:20:02 [6]: Calamares::SlideshowQML::SlideshowQML(QWidget*)
+    QML load on startup, API 2. 
+21:20:02 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+    WARNING: Found empty module configuration "/tmp/calamares-cfg/modules/machineid.conf" 
+21:20:02 [6]: virtual void Calamares::CppJobModule::loadSelf()
+    CppJobModule "machineid@machineid" loading complete. 
+21:20:02 [6]: void Calamares::ModuleManager::loadModules()
+    Module "locale@locale" already loaded. 
+21:20:02 [6]: void Calamares::ModuleManager::loadModules()
+    Module "keyboard@keyboard" already loaded. 
+21:20:02 [6]: void Calamares::ModuleManager::loadModules()
+    Module "users@users" already loaded. 
+21:20:02 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+    WARNING: Found empty module configuration "/tmp/calamares-cfg/modules/initramfs.conf" 
+21:20:02 [6]: virtual void Calamares::CppJobModule::loadSelf()
+    CppJobModule "initramfs@initramfs" loading complete. 
+21:20:02 [6]: virtual void Calamares::CppJobModule::loadSelf()
+    CppJobModule "shellprocess@mzansi-postinstall" loading complete. 
+21:20:02 [2]: void Calamares::Module::loadConfigurationFile(const QString&)
+    WARNING: No config file for "umount" found anywhere at 
+     "/tmp/calamares-cfg/modules/umount.conf" 
+21:20:02 [6]: virtual void Calamares::CppJobModule::loadSelf()
+    CppJobModule "umount@umount" loading complete. 
+21:20:02 [6]: virtual void Calamares::ViewModule::loadSelf()
+    ViewModule "finished@finished" loading complete. 
+21:20:02 [6]: void applyXkb(const BasicLayoutInfo&, AdditionalLayoutInfo&)
+    xkbmap selection changed to:  "us" - "" 
+21:20:02 [6]: void CalamaresApplication::initViewSteps()
+    STARTUP: loadModules for all modules done 
+21:20:02 [6]: void Calamares::ModuleManager::checkRequirements()
+    Checking module requirements .. 
+21:20:02 [6]: void CalamaresApplication::initViewSteps()
+    STARTUP: Window now visible and ProgressTreeView populated 
+    .. 8 view steps loaded. 
+    .. Loaded QRC translation "kb_" "en" 
+21:20:03 [6]: void Calamares::SlideshowQML::loadQmlV2Complete()
+    QML component complete, API 2 
+    .. Loading "/tmp/calamares-cfg/branding/mzansi/show.qml" 
+21:20:04 [6]: Calamares::RequirementsList GeneralRequirements::checkRequirements()
+    GeneralRequirements output: 
+     storage :   12884901888 
+     enoughStorage :   true 
+     RAM :   1610612736 
+     enoughRam :   true 
+     hasPower :   unchecked 
+     hasInternet :   unchecked 
+     isRoot :   true 
+21:20:04 [6]: void Calamares::RequirementsChecker::addCheckedRequirements(Calamares::Module*)
+    Got 3 requirement results from "welcome" 
+21:20:04 [6]: void Calamares::RequirementsChecker::reportProgress()
+    Remaining modules: 1 
+     "partition" 
+21:20:05 [6]: DEBUG (Qt): smartctl initialization failed for  "/dev/sdc" :  No such file or directory
+21:20:05 [6]: DEBUG (Qt): error during smart output parsing for  "/dev/sdc" :  No such file or directory
+21:20:05 [6]: DEBUG (Qt): smartctl initialization failed for  "/dev/sdd" :  No such file or directory
+21:20:05 [6]: DEBUG (Qt): error during smart output parsing for  "/dev/sdd" :  No such file or directory
+21:20:05 [6]: QList<Device*> PartUtils::getDevices(DeviceType)
+    Removing unsuitable devices: 2 candidates. 
+    .. Running QList("blkid", "/dev/sdc") 
+    .. Finished. Exit code: 0 output:
+/dev/sdc: UUID="2a824db8-ee66-4dc6-944b-b50a5f86e33d" TYPE="swap"
+    .. Running QList("blkid", "/dev/sdc") 
+    .. Finished. Exit code: 0 output:
+/dev/sdc: UUID="2a824db8-ee66-4dc6-944b-b50a5f86e33d" TYPE="swap"
+    .. Removing device with root filesystem (/) on it "/dev/sdd" 
+    .. there are 1 devices left. 
+21:20:05 [6]: void PartitionCoreModule::doInit()
+    LIST OF DETECTED DEVICES: 
+    .. node	capacity	name	prettyName 
+    .. "/dev/sdc" 2147487744 DevName$6440d936 DevNamePretty$d087268c 
+    .. 1 devices detected. 
+21:20:05 [6]: void Calamares::RequirementsChecker::reportProgress()
+    Remaining modules: 1 
+     "partition" 
+21:20:06 [6]: OsproberEntryList PartUtils::runOsprober(DeviceModel*)
+    os-prober gave no output. 
+21:20:06 [2]: WARNING (Qt): beginResetModel called on BootLoaderModel(0x6089e3e2d890) without calling endResetModel first
+21:20:06 [2]: WARNING (Qt): endResetModel called on BootLoaderModel(0x6089e3e2d890) without calling beginResetModel first
+21:20:06 [6]: void Calamares::RequirementsChecker::addCheckedRequirements(Calamares::Module*)
+    Got 1 requirement results from "partition" 
+21:20:06 [2]: void ChoicePage::updateActionDescriptionsTr()
+    WARNING: Invalid osprober count, labels and buttons not updated. 
+21:20:06 [6]: bool ChoicePage::calculateNextEnabled() const
+    No partitioning choice has been made yet 
+21:20:06 [6]: void ChoicePage::updateDeviceStatePreview()
+    Updating partitioning state widgets. 
+21:20:06 [6]: void ChoicePage::setupActions()
+    Setting up actions for "/dev/sdc" with 0 entries. 
+    ..  Can not resize "/dev/sdc" , partition is mounted 
+    ..  Checking if "/dev/sdc" can be replaced. 
+    .. NO, it is mounted. 
+21:20:06 [6]: void ChoicePage::updateActionDescriptionsTr()
+    Setting texts for 0 osprober entries 
+21:20:06 [6]: void ChoicePage::setupActions()
+    No partitions available for replace-action. 
+21:20:06 [6]: void ChoicePage::setupActions()
+    No partitions available for resize-action. 
+21:20:06 [6]: void ChoicePage::setupActions()
+    No partitions ( any-mounted? true is-raid? false ) for erase-action. 
+21:20:06 [6]: void ChoicePage::continueApplyDeviceChoice()
+    Previous device -1 new device 0 
+21:20:06 [6]: void ChoicePage::applyActionChoice(InstallChoice)
+    InstallChoice Config::NoChoice "none" 
+21:20:06 [6]: bool ChoicePage::calculateNextEnabled() const
+    No partitioning choice has been made yet 
+21:20:06 [6]: void ChoicePage::updateActionChoicePreview(InstallChoice)
+    Updating partitioning preview widgets. 
+21:20:06 [6]: bool ChoicePage::calculateNextEnabled() const
+    No partitioning choice has been made yet 
+21:20:06 [6]: bool ChoicePage::calculateNextEnabled() const
+    No partitioning choice has been made yet 
+21:20:06 [6]: void Calamares::RequirementsChecker::finished()
+    All requirements have been checked. 
+21:20:06 [6]: void Calamares::RequirementsModel::describe() const
+    Requirements model has 4 items 
+    .. requirement 0 "storage" satisfied? true mandatory? true 
+    .. requirement 1 "ram" satisfied? true mandatory? true 
+    .. requirement 2 "root" satisfied? true mandatory? true 
+    .. requirement 3 "partitions" satisfied? true mandatory? true 
