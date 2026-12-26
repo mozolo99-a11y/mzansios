@@ -1,7 +1,7 @@
 //! Prefix inspection after a sandboxed installer exits.
 //!
 //! Discovery only looks inside the application's own Wine prefix
-//! (`<app-home>/.wine`). It reads Start Menu `.lnk` files with the bounded
+//! (`~/.local/share/mzansi/apps/<app-id>/prefix`). It reads Start Menu `.lnk` files with the bounded
 //! `mzansi-lnk` parser, finds candidate executables and the vendor uninstaller,
 //! and computes the prefix size. It never follows symbolic links and limits
 //! directory traversal so a hostile installer cannot make discovery loop or
@@ -10,9 +10,6 @@
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
-
-/// Wine prefix directory name inside the per-application home.
-pub const PREFIX_DIR: &str = ".wine";
 
 /// Maximum directory depth inspected below the prefix.
 const MAX_DEPTH: usize = 14;
@@ -24,7 +21,7 @@ const MAX_ENTRIES: usize = 40_000;
 pub struct DiscoveredShortcut {
     /// Shortcut display name (LNK name or file stem).
     pub name: String,
-    /// Shortcut path relative to the app home (POSIX separators).
+    /// Shortcut path relative to the prefix (POSIX separators).
     pub relative_path: String,
     /// Working directory recorded in the link.
     pub working_dir: String,
@@ -37,11 +34,11 @@ pub struct DiscoveredShortcut {
 pub struct PrefixDiscovery {
     /// Start Menu shortcuts.
     pub shortcuts: Vec<DiscoveredShortcut>,
-    /// Candidate application executables relative to the app home.
+    /// Candidate application executables relative to the prefix.
     pub executables: Vec<String>,
-    /// Chosen primary executable relative to the app home.
+    /// Chosen primary executable relative to the prefix.
     pub primary_executable: Option<String>,
-    /// Vendor uninstaller relative to the app home when one was found.
+    /// Vendor uninstaller relative to the prefix when one was found.
     pub uninstaller: Option<String>,
     /// Total file count below the prefix.
     pub files: usize,
@@ -112,9 +109,8 @@ fn relative_posix(path: &Path, base: &Path) -> Option<String> {
     Some(parts?.join("/"))
 }
 
-/// Inspect a per-application home directory (the `.wine` prefix lives below it).
-pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
-    let prefix = app_home.join(PREFIX_DIR);
+/// Inspect a per-application Wine prefix directory.
+pub fn discover_prefix(prefix: &Path) -> PrefixDiscovery {
     let mut discovery = PrefixDiscovery::default();
     if !prefix.is_dir() {
         return discovery;
@@ -122,13 +118,13 @@ pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
     let mut files = Vec::new();
     let mut links = Vec::new();
     let mut counters = (0_usize, 0_u64);
-    collect_entries(&prefix, 0, &mut files, &mut links, &mut counters);
+    collect_entries(prefix, 0, &mut files, &mut links, &mut counters);
     discovery.files = files.len();
     discovery.prefix_size_bytes = counters.1;
 
     links.sort();
     for link in links {
-        let Some(relative) = relative_posix(&link, app_home) else {
+        let Some(relative) = relative_posix(&link, prefix) else {
             continue;
         };
         let stem = link
@@ -173,11 +169,10 @@ pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
     // or at the installer itself. Prefer user-local and Program Files paths.
     let mut candidates: Vec<(u8, u8, usize, String)> = Vec::new();
     for file in &files {
-        let Some(relative) = relative_posix(file, app_home) else {
+        let Some(relative) = relative_posix(file, prefix) else {
             continue;
         };
-        let prefix_relative = relative.strip_prefix(".wine/").unwrap_or(&relative);
-        let lower = prefix_relative.to_ascii_lowercase();
+        let lower = relative.to_ascii_lowercase();
         if file
             .extension()
             .and_then(|extension| extension.to_str())
@@ -248,9 +243,9 @@ mod tests {
         let base =
             std::env::temp_dir().join(format!("mzansi-discovery-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
-        let prefix = base.join(".wine/drive_c");
+        let prefix = base.join("drive_c");
         touch(
-            &prefix.join("users/alice/AppData/Local/MzansiDemo/mzansi-demo.exe"),
+            &prefix.join("users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe"),
             b"MZ",
         );
         touch(
@@ -274,11 +269,11 @@ mod tests {
         let discovery = discover_prefix(&base);
         assert_eq!(
             discovery.primary_executable.as_deref(),
-            Some(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo.exe")
+            Some("drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe")
         );
         assert_eq!(
             discovery.uninstaller.as_deref(),
-            Some(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/uninstall.exe")
+            Some("drive_c/users/alice/AppData/Local/MzansiDemo/uninstall.exe")
         );
         assert!(discovery.has_executable);
         assert!(
@@ -308,12 +303,9 @@ mod tests {
         assert!(discovery.primary_executable.is_none());
         assert_eq!(discovery.prefix_size_bytes, 0);
         // Temp and system executables are never chosen as the primary app.
+        touch(&base.join("drive_c/windows/system32/regedit.exe"), b"MZ");
         touch(
-            &base.join(".wine/drive_c/windows/system32/regedit.exe"),
-            b"MZ",
-        );
-        touch(
-            &base.join(".wine/drive_c/users/a/AppData/Local/Temp/setup.exe"),
+            &base.join("drive_c/users/a/AppData/Local/Temp/setup.exe"),
             b"MZ",
         );
         let discovery = discover_prefix(&base);

@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use zbus::zvariant::{OwnedValue, Value as VariantValue};
 
-use crate::discovery::{PREFIX_DIR, discover_prefix};
+use crate::discovery::discover_prefix;
 use crate::registry::{InstallRecord, InstalledApp, Registry, app_id_for_installer};
 use crate::runtime::{
     COMPAT_DB_PATH, RUNTIMES_ROOT, Runtime, default_runtime, discover_runtimes, find_runtime,
@@ -128,6 +128,12 @@ impl AppPaths {
     /// Per-application sandbox home bound at `/home/user`.
     pub fn app_home(&self, app_id: &str) -> PathBuf {
         self.app_dir(app_id).join("home")
+    }
+
+    /// Per-application Wine prefix (`~/.local/share/mzansi/apps/<app-id>/prefix`),
+    /// bound read-write at `/home/user/.wine` inside the sandbox.
+    pub fn prefix_dir(&self, app_id: &str) -> PathBuf {
+        self.app_dir(app_id).join("prefix")
     }
 
     /// Installed desktop entry path for an application.
@@ -351,8 +357,11 @@ fn host_runtime_dir(paths: &AppPaths) -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(sandbox_runtime_dir(paths.user_id)))
 }
 
-fn windows_path_for(relative_unix: &str) -> String {
-    format!("Z:\\home\\user\\{}", relative_unix.replace('/', "\\"))
+fn windows_path_for_prefix(relative_unix: &str) -> String {
+    format!(
+        "Z:\\home\\user\\.wine\\{}",
+        relative_unix.replace('/', "\\")
+    )
 }
 
 fn sanitize_relative_executable(relative: &str) -> Result<PathBuf, String> {
@@ -680,7 +689,7 @@ impl AppsService {
         let grants = registry.grants(app_id).map_err(|error| error.to_string())?;
         let mut value = serde_json::to_value(&app).map_err(|error| error.to_string())?;
         value["grants"] = serde_json::to_value(&grants).map_err(|error| error.to_string())?;
-        value["prefix_path"] = json!(self.paths.app_home(app_id).join(PREFIX_DIR));
+        value["prefix_path"] = json!(self.paths.prefix_dir(app_id));
         value["apps_root"] = json!(self.paths.apps_root);
         serde_json::to_string(&value).map_err(|error| error.to_string())
     }
@@ -767,11 +776,12 @@ impl AppsService {
                 )
             })?;
         let app_home = self.paths.app_home(app_id);
-        if !app_home.is_dir() {
+        let prefix_dir = self.paths.prefix_dir(app_id);
+        if !app_home.is_dir() || !prefix_dir.is_dir() {
             return Err("application prefix directory is missing".to_string());
         }
         let relative_exe = sanitize_relative_executable(&app.executable)?;
-        let host_exe = app_home.join(&relative_exe);
+        let host_exe = prefix_dir.join(&relative_exe);
         if !host_exe.is_file() {
             return Err(format!(
                 "application executable '{}' is missing",
@@ -792,7 +802,7 @@ impl AppsService {
                 windows_dir: grant.windows_dir.clone(),
             });
         }
-        let mut arguments = vec![windows_path_for(&app.executable.replace('\\', "/"))];
+        let mut arguments = vec![windows_path_for_prefix(&app.executable.replace('\\', "/"))];
         if !app.arguments.trim().is_empty() {
             arguments.extend(app.arguments.split_whitespace().map(ToString::to_string));
         }
@@ -839,6 +849,7 @@ impl AppsService {
         let spec = SandboxSpec {
             app_id: app_id.to_string(),
             app_home,
+            prefix_dir,
             runtime_dir: runtime.path.clone(),
             installer: None,
             grants: sandbox_grants,
@@ -1136,9 +1147,12 @@ fn install_worker(
             })?;
         let app_dir = paths.app_dir(&app_id);
         let home = paths.app_home(&app_id);
+        let prefix = paths.prefix_dir(&app_id);
         fs::create_dir_all(home.join("logs"))
+            .and_then(|()| fs::create_dir_all(&prefix))
             .and_then(|()| fs::set_permissions(&app_dir, fs::Permissions::from_mode(0o700)))
             .and_then(|()| fs::set_permissions(&home, fs::Permissions::from_mode(0o700)))
+            .and_then(|()| fs::set_permissions(&prefix, fs::Permissions::from_mode(0o700)))
             .map_err(|error| {
                 (
                     JobState::Failed,
@@ -1157,6 +1171,7 @@ fn install_worker(
             let spec = SandboxSpec {
                 app_id: app_id.clone(),
                 app_home: home.clone(),
+                prefix_dir: prefix.clone(),
                 runtime_dir: runtime.path.clone(),
                 installer,
                 grants: Vec::new(),
@@ -1311,7 +1326,7 @@ fn install_worker(
             None,
             Some(&install_log),
         );
-        let discovery = discover_prefix(&home);
+        let discovery = discover_prefix(&prefix);
         let Some(primary) = discovery.primary_executable.clone() else {
             return Err((
                 JobState::Failed,
@@ -1357,7 +1372,7 @@ fn install_worker(
             uninstaller: discovery.uninstaller.clone(),
             arguments: String::new(),
             network: options.network,
-            prefix_size_bytes: dir_size(&home.join(PREFIX_DIR)),
+            prefix_size_bytes: dir_size(&prefix),
             shortcuts: discovery
                 .shortcuts
                 .iter()
@@ -1558,8 +1573,8 @@ fn uninstall_worker(
                         error,
                     )
                 })?;
-                let home = paths.app_home(&app_id);
-                if !home.join(uninstaller).is_file() {
+                let prefix = paths.prefix_dir(&app_id);
+                if !prefix.join(uninstaller).is_file() {
                     return Err((
                         JobState::Failed,
                         "Uninstaller missing".to_string(),
@@ -1575,11 +1590,12 @@ fn uninstall_worker(
                         windows_dir: grant.windows_dir,
                     })
                     .collect();
-                let mut args = vec![windows_path_for(&uninstaller.replace('\\', "/"))];
+                let mut args = vec![windows_path_for_prefix(&uninstaller.replace('\\', "/"))];
                 args.extend(options.uninstaller_args.iter().cloned());
                 let spec = SandboxSpec {
                     app_id: app_id.clone(),
-                    app_home: home,
+                    app_home: paths.app_home(&app_id),
+                    prefix_dir: paths.prefix_dir(&app_id),
                     runtime_dir: runtime.path,
                     installer: None,
                     grants: sandbox_grants,

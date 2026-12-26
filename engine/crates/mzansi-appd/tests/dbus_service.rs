@@ -57,6 +57,12 @@ fn app_home_from_argv(argv: &[String]) -> Option<PathBuf> {
         .map(|window| PathBuf::from(&window[1]))
 }
 
+fn prefix_from_argv(argv: &[String]) -> Option<PathBuf> {
+    argv.windows(3)
+        .find(|window| window[0] == "--bind" && window[2] == "/home/user/.wine")
+        .map(|window| PathBuf::from(&window[1]))
+}
+
 fn touch(path: &Path, data: &[u8]) {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).unwrap();
@@ -105,11 +111,14 @@ impl ScopeRunner for FakeRunner {
                 detail: "prefix initialised".to_string(),
             });
         }
-        let Some(home) = app_home_from_argv(&request.argv) else {
-            return Err("fake runner could not locate the app home".to_string());
+        if app_home_from_argv(&request.argv).is_none() {
+            return Err("fake runner could not locate the app home bind".to_string());
+        }
+        let Some(prefix_root) = prefix_from_argv(&request.argv) else {
+            return Err("fake runner could not locate the prefix bind".to_string());
         };
         if joined.contains("uninstall.exe") {
-            let prefix = home.join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo");
+            let prefix = prefix_root.join("drive_c/users/alice/AppData/Local/MzansiDemo");
             let _ = fs::remove_file(prefix.join("mzansi-demo-app.exe"));
             return Ok(ScopeResult {
                 cancelled: false,
@@ -120,9 +129,8 @@ impl ScopeRunner for FakeRunner {
         }
         if joined.contains("msiexec") {
             touch(
-                &home.join(
-                    ".wine/drive_c/users/alice/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe",
-                ),
+                &prefix_root
+                    .join("drive_c/users/alice/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe"),
                 b"MZ fake msi app",
             );
             return Ok(ScopeResult {
@@ -133,7 +141,7 @@ impl ScopeRunner for FakeRunner {
             });
         }
         if joined.contains("/input/installer.exe") {
-            let install = home.join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo");
+            let install = prefix_root.join("drive_c/users/alice/AppData/Local/MzansiDemo");
             touch(&install.join("mzansi-demo-app.exe"), b"MZ fake app");
             touch(&install.join("uninstall.exe"), b"MZ fake uninstaller");
             touch(&install.join("data/payload.txt"), b"payload");
@@ -141,7 +149,7 @@ impl ScopeRunner for FakeRunner {
                 .join("../../../fixtures/m4/dist/mzansi-demo.lnk");
             if let Ok(link) = fs::read(&fixture) {
                 touch(
-                    &home.join(".wine/drive_c/users/alice/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Mzansi Demo/Mzansi Demo.lnk"),
+                    &prefix_root.join("drive_c/users/alice/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Mzansi Demo/Mzansi Demo.lnk"),
                     &link,
                 );
             }
@@ -367,7 +375,7 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
         "{job}"
     );
     assert!(call_string(&proxy, "ListApps", &()).contains("[]"));
-    assert!(!env.paths.apps_root.join("mzansi-e57544676cc4").exists());
+    assert!(!env.paths.apps_root.join("mzansi-7b582bd9532f").exists());
     assert!(
         env.runner.calls.lock().unwrap().is_empty(),
         "no sandbox may start without consent"
@@ -387,7 +395,7 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
         serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
     assert_eq!(apps.len(), 1);
     let app = &apps[0];
-    assert_eq!(app["app_id"], "mzansi-e57544676cc4");
+    assert_eq!(app["app_id"], "mzansi-7b582bd9532f");
     assert_eq!(app["display_name"], "Mzansi Demo");
     assert_eq!(app["installer_type"], "exe");
     assert_eq!(app["architecture"], "x86");
@@ -395,17 +403,17 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     assert_eq!(app["network"], false);
     assert_eq!(
         app["executable"],
-        ".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe"
+        "drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe"
     );
     assert_eq!(
         app["uninstaller"],
-        ".wine/drive_c/users/alice/AppData/Local/MzansiDemo/uninstall.exe"
+        "drive_c/users/alice/AppData/Local/MzansiDemo/uninstall.exe"
     );
     assert!(app["prefix_size_bytes"].as_u64().unwrap() > 0);
     let app_id = app["app_id"].as_str().unwrap().to_string();
     let desktop = env.paths.desktop_file(&app_id);
     let desktop_text = fs::read_to_string(&desktop).expect("desktop entry");
-    assert!(desktop_text.contains("Exec=mzansi-launch mzansi-e57544676cc4 %f"));
+    assert!(desktop_text.contains("Exec=mzansi-launch mzansi-7b582bd9532f %f"));
     assert!(desktop_text.contains("Name=Mzansi Demo"));
     let shortcut = env.paths.desktop_shortcut_file("Mzansi Demo");
     assert!(shortcut.is_file());
@@ -416,8 +424,8 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     );
     assert!(
         env.paths
-            .app_home(&app_id)
-            .join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe")
+            .prefix_dir(&app_id)
+            .join("drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe")
             .is_file()
     );
 
@@ -667,7 +675,7 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     let uninstall_job = call_string(&proxy, "Uninstall", &(app_id.as_str(), options.as_str()));
     let uninstall_result = wait_job(&proxy, &uninstall_job);
     assert_eq!(uninstall_result["state"], "succeeded", "{uninstall_result}");
-    assert!(!env.paths.app_home(&app_id).exists());
+    assert!(!env.paths.prefix_dir(&app_id).exists());
     assert!(!env.paths.desktop_file(&app_id).exists());
     assert!(!env.paths.desktop_shortcut_file("Mzansi Demo").exists());
     let apps: Vec<serde_json::Value> =

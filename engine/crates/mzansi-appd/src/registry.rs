@@ -492,7 +492,8 @@ mod tests {
             signature_state: "unsigned".to_string(),
             installed_at: "2026-12-26T15:00:00Z".to_string(),
             updated_at: "2026-12-26T15:00:00Z".to_string(),
-            executable: "drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo.exe".to_string(),
+            executable: "drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe"
+                .to_string(),
             uninstaller: Some(
                 "drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe".to_string(),
             ),

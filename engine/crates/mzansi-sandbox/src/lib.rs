@@ -27,6 +27,8 @@ pub const BWRAP: &str = "/usr/bin/bwrap";
 pub const SANDBOX_HOME: &str = "/home/user";
 /// Fixed read-only mount point for the installer being executed.
 pub const INSTALLER_MOUNT: &str = "/input/installer";
+/// Wine prefix mount point inside the sandbox home (matches `WINEPREFIX`).
+pub const PREFIX_MOUNT: &str = "/home/user/.wine";
 /// Virtual runtime directory inside the sandbox for the given host uid (holds
 /// only the Wayland socket, never the session bus).
 pub fn sandbox_runtime_dir(user_id: u32) -> String {
@@ -69,6 +71,9 @@ pub struct SandboxSpec {
     pub app_id: String,
     /// Per-app writable home directory on the host (bound at `/home/user`).
     pub app_home: PathBuf,
+    /// Per-app Wine prefix directory on the host (bound read-write at
+    /// `/home/user/.wine`; it lives outside `app_home` as required by ADR-0005).
+    pub prefix_dir: PathBuf,
     /// Wine runtime installation directory on the host (bound read-only at the same path).
     pub runtime_dir: PathBuf,
     /// Optional installer bound read-only at `/input/installer.<ext>`.
@@ -167,6 +172,10 @@ pub fn build_invocation(
     validate_absolute(apps_root, "apps root")?;
     validate_absolute(host_home, "host home")?;
     validate_relative_under(&spec.app_home, apps_root, "app home")?;
+    validate_relative_under(&spec.prefix_dir, apps_root, "prefix directory")?;
+    if spec.app_home.starts_with(&spec.prefix_dir) || spec.prefix_dir.starts_with(&spec.app_home) {
+        return Err("app home and prefix directory must not overlap".to_string());
+    }
     validate_absolute(&spec.runtime_dir, "runtime directory")?;
     if spec.runtime_dir.starts_with(host_home)
         || spec.app_home.starts_with(&spec.runtime_dir)
@@ -210,6 +219,12 @@ pub fn build_invocation(
     args.push("--bind".to_string());
     args.push(spec.app_home.to_string_lossy().into_owned());
     args.push(SANDBOX_HOME.to_string());
+
+    // Per-application Wine prefix, mounted at the WINEPREFIX location inside
+    // the sandbox home. The host path is ~/.local/share/mzansi/apps/<id>/prefix.
+    args.push("--bind".to_string());
+    args.push(spec.prefix_dir.to_string_lossy().into_owned());
+    args.push(PREFIX_MOUNT.to_string());
 
     // Explicit folder grants mapped to the Windows user folders under the sandbox home.
     for grant in &spec.grants {
@@ -331,6 +346,9 @@ mod tests {
         SandboxSpec {
             app_id: "mzansi-demo-app".to_string(),
             app_home: PathBuf::from("/home/alice/.local/share/mzansi/apps/mzansi-demo-app/home"),
+            prefix_dir: PathBuf::from(
+                "/home/alice/.local/share/mzansi/apps/mzansi-demo-app/prefix",
+            ),
             runtime_dir: PathBuf::from("/usr/lib/mzansi/wine/wine-10.0"),
             installer: None,
             grants: Vec::new(),
@@ -539,6 +557,13 @@ mod tests {
         assert!(build_invocation(&spec, &apps_root(), &home()).is_err());
         spec.app_home = apps_root();
         assert!(build_invocation(&spec, &apps_root(), &home()).is_err());
+        // Prefix directory must live under the apps root and not overlap the app home.
+        let mut bad_prefix = base_spec();
+        bad_prefix.prefix_dir = PathBuf::from("/home/alice/.wine");
+        assert!(build_invocation(&bad_prefix, &apps_root(), &home()).is_err());
+        bad_prefix.prefix_dir =
+            PathBuf::from("/home/alice/.local/share/mzansi/apps/mzansi-demo-app/home/.wine");
+        assert!(build_invocation(&bad_prefix, &apps_root(), &home()).is_err());
         spec.app_home = PathBuf::from("/home/alice/.local/share/mzansi/apps/ok-app/home");
         spec.runtime_dir = PathBuf::from("/home/alice/.local/share/mzansi/apps/ok-app/home/wine");
         assert!(build_invocation(&spec, &apps_root(), &home()).is_err());

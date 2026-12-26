@@ -22,8 +22,8 @@ cp -a "${src}/." "${work}/"
 install -d "${dist}"
 
 echo "== Building original Windows demo executables with MinGW-w64 =="
-i686-w64-mingw32-gcc -Os -s -mwindows -o "${work}/mzansi-demo-app.exe" "${work}/demo-app.c"
-x86_64-w64-mingw32-gcc -Os -s -mwindows -o "${work}/mzansi-msi-app.exe" "${work}/demo-app.c"
+i686-w64-mingw32-gcc -Os -s -mwindows -o "${work}/mzansi-demo-app.exe" "${work}/demo-app.c" -lws2_32
+x86_64-w64-mingw32-gcc -Os -s -mwindows -o "${work}/mzansi-msi-app.exe" "${work}/demo-app.c" -lws2_32
 install -m 0644 "${work}/mzansi-demo-app.exe" "${dist}/mzansi-demo-app.exe"
 install -m 0644 "${work}/mzansi-msi-app.exe" "${dist}/mzansi-msi-app.exe"
 
@@ -35,6 +35,10 @@ echo "== Building WiX MSI fixture =="
 wixl -v -D MSIAPPSOURCE="${work}/mzansi-msi-app.exe" -o "${work}/mzansi-demo.msi" "${work}/demo.wxs"
 install -m 0644 "${work}/mzansi-demo.msi" "${dist}/mzansi-demo.msi"
 
+echo "== Building slow NSIS fixture (cancellation/timeout tests) =="
+makensis -V2 -NOCD -DOUTFILE="${work}/mzansi-slow-setup.exe" -DAPPSOURCE="${work}" "${work}/slow.nsi"
+install -m 0644 "${work}/mzansi-slow-setup.exe" "${dist}/mzansi-slow-setup.exe"
+
 echo "== Fixtures =="
 ls -l "${dist}"
-sha256sum "${dist}/mzansi-demo-app.exe" "${dist}/mzansi-msi-app.exe" "${dist}/mzansi-demo-setup.exe" "${dist}/mzansi-demo.msi"
+sha256sum "${dist}/mzansi-demo-app.exe" "${dist}/mzansi-msi-app.exe" "${dist}/mzansi-demo-setup.exe" "${dist}/mzansi-demo.msi" "${dist}/mzansi-slow-setup.exe"
