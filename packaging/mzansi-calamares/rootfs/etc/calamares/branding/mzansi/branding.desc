@@ -8,13 +8,8 @@ windowExpanding: normal
 windowSize: 1024px,660px
 windowPlacement: center
 
-sidebar:
-  show: true
-  textPosition: center
-  background: "#0a1c2f"
-  text: "#f4f1de"
-  highlight: "#f4b942"
-  highlightText: "#081827"
+sidebar: widget
+navigation: widget
 
 style:
   SidebarBackground: "#0a1c2f"
