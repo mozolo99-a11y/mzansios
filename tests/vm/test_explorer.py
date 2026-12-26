@@ -51,14 +51,13 @@ from test_start_menu import (  # noqa: E402
 # list header 116..150; rows are 38 px high normally and 48 px for search hits.
 DOCUMENTS_ROW = (500, 207)      # second folder row (Desktop, Documents, ...)
 NEW_FOLDER_BUTTON = (317, 91)
-LOCATION_BAR = (600, 31)
 SEARCH_BOX = (1100, 31)
 FIRST_RESULT_ROW = (500, 174)
 
-REQUIRED_BINARIES = ["mzansi-explorer", "ark", "kate", "gwenview", "kio-fuse"]
+REQUIRED_BINARIES = ["mzansi-explorer", "ark", "kate", "gwenview"]
 REQUIRED_WORKERS = ["kio_file.so", "kio_remote.so", "baloosearch.so", "sftp.so", "smb.so", "mtp.so", "archive.so", "kio_filenamesearch.so"]
 
-QCHORDS = {" ": ["spc"], "/": ["slash"], ".": ["period"], "-": ["minus"], "_": ["shift", "minus"], ":": ["shift", "semicolon"], "~": ["shift", "grave"]}
+QCHORDS = {" ": ["spc"], "/": ["slash"], ".": ["dot"], "-": ["minus"], "_": ["shift", "minus"], ":": ["shift", "semicolon"], "~": ["shift", "grave"]}
 
 
 def send_combo(qmp: QmpClient, keys: list[str]) -> None:
@@ -89,6 +88,15 @@ def double_click(qmp: QmpClient, x: int, y: int) -> None:
             ]
         },
     )
+
+
+def goto_location(qmp: QmpClient, text: str) -> None:
+    """Open the editable location field with Ctrl+L, type a location and press Enter."""
+    send_combo(qmp, ["ctrl", "l"])
+    time.sleep(0.7)
+    type_text(qmp, text)
+    time.sleep(0.3)
+    send_combo(qmp, ["ret"])
 
 
 def make_usb_image(path: Path, seed_dir: Path) -> bool:
@@ -225,11 +233,14 @@ def main() -> int:
         # ---- 1. Probe binaries and KIO workers -------------------------------
         ok, output = console.command(
             "for b in " + " ".join(REQUIRED_BINARIES) + "; do printf 'BIN %s %s\\n' \"$b\" \"$(command -v $b || echo missing)\"; done; "
+            "if [ -x /usr/lib/x86_64-linux-gnu/libexec/kio-fuse ]; then echo KIOFUSE_OK; else echo KIOFUSE_MISSING; fi; "
             "ls /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kio 2>/dev/null | tr '\\n' ' '; echo; "
             "echo '--- mimeapps ---'; cat /etc/xdg/mimeapps.list 2>/dev/null | head -4"
         )
         result["probe"] = output
         missing_bins = [b for b in REQUIRED_BINARIES if f"BIN {b} " in output and "missing" in output.split(f"BIN {b} ")[1].splitlines()[0]]
+        if "KIOFUSE_OK" not in output:
+            missing_bins.append("kio-fuse")
         missing_workers = [w for w in REQUIRED_WORKERS if w not in output]
         result["missing_binaries"] = missing_bins
         result["missing_workers"] = missing_workers
@@ -303,9 +314,7 @@ def main() -> int:
         time.sleep(4.0)
         shot = screenshot(qmp, out / "04-search.png")
         shots["search"] = str(shot) if shot else None
-        click_at(qmp, *FIRST_RESULT_ROW)
-        time.sleep(0.5)
-        send_combo(qmp, ["ret"])
+        double_click(qmp, *FIRST_RESULT_ROW)
         time.sleep(5.0)
         shot = screenshot(qmp, out / "05-opened-file.png")
         shots["opened_file"] = str(shot) if shot else None
@@ -320,42 +329,26 @@ def main() -> int:
         time.sleep(1.0)
 
         # ---- 7. Permission denied: /root/mzansi-secret -----------------------
-        click_at(qmp, *LOCATION_BAR)
-        time.sleep(0.6)
-        type_text(qmp, "/root/mzansi-secret")
-        time.sleep(0.3)
-        send_combo(qmp, ["ret"])
+        goto_location(qmp, "/root/mzansi-secret")
         time.sleep(3.0)
         shot = screenshot(qmp, out / "06-permission-denied.png")
         shots["permission_denied"] = str(shot) if shot else None
 
         # ---- 8. Unreachable sftp location ------------------------------------
-        click_at(qmp, *LOCATION_BAR)
-        time.sleep(0.6)
-        type_text(qmp, "sftp://127.0.0.1/")
-        time.sleep(0.3)
-        send_combo(qmp, ["ret"])
+        goto_location(qmp, "sftp://127.0.0.1/")
         time.sleep(5.0)
         shot = screenshot(qmp, out / "07-sftp-error.png")
         shots["sftp_error"] = str(shot) if shot else None
 
         # ---- 9. remote:/ network locations -----------------------------------
-        click_at(qmp, *LOCATION_BAR)
-        time.sleep(0.6)
-        type_text(qmp, "remote:/")
-        time.sleep(0.3)
-        send_combo(qmp, ["ret"])
+        goto_location(qmp, "remote:/")
         time.sleep(4.0)
         shot = screenshot(qmp, out / "08-remote.png")
         shots["remote"] = str(shot) if shot else None
 
         # ---- 10. USB volume contents -----------------------------------------
         if usb_mount:
-            click_at(qmp, *LOCATION_BAR)
-            time.sleep(0.6)
-            type_text(qmp, usb_mount)
-            time.sleep(0.3)
-            send_combo(qmp, ["ret"])
+            goto_location(qmp, usb_mount)
             time.sleep(3.0)
             shot = screenshot(qmp, out / "09-usb-volume.png")
             shots["usb_volume"] = str(shot) if shot else None

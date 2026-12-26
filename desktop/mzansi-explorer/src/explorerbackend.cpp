@@ -1307,9 +1307,19 @@ void ExplorerBackend::rebuildPlaces()
         if (iconName.isEmpty()) {
             iconName = m_placesModel->isDevice(index) ? QStringLiteral("drive-harddisk") : QStringLiteral("folder");
         }
+        QString text = m_placesModel->text(index).trimmed();
+        if (text.isEmpty()) {
+            text = url.fileName();
+        }
+        if (text.isEmpty()) {
+            text = url.toDisplayString();
+        }
+        if (text.isEmpty()) {
+            continue;
+        }
         QVariantMap place;
         place.insert(QStringLiteral("kind"), QStringLiteral("place"));
-        place.insert(QStringLiteral("text"), m_placesModel->text(index));
+        place.insert(QStringLiteral("text"), text);
         place.insert(QStringLiteral("url"), url.toString());
         place.insert(QStringLiteral("icon"), iconName);
         place.insert(QStringLiteral("isDevice"), m_placesModel->isDevice(index));

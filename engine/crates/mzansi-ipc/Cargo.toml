@@ -1,0 +1,17 @@
+[package]
+name = "mzansi-ipc"
+description = "Shared D-Bus helpers, health payloads, polkit authorization and validation for Mzansi OS services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+mzansi-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+zbus.workspace = true
+
+[lints]
+workspace = true

@@ -257,10 +257,14 @@ def main() -> int:
         ok, input_info = console.command("cat /proc/bus/input/devices | grep -iE -B1 -A7 'tablet|virtio|mouse' | head -60; ls /dev/input")
         result["input_devices"] = input_info
         click_at(qmp, 34, 776)
-        time.sleep(3.5)
+        # The first cold start of the Qt/QML menu can take several seconds on
+        # the live VM (icon/font caches, KIO, baloo indexing), so poll instead
+        # of checking after a fixed short delay.
         ok, output = console.command(
-            "if pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_ALIVE; else echo MZSTART_DEAD; fi; "
-            "echo '--- mzansi-start log ---'; cat /tmp/mzansi-start.log 2>/dev/null || true"
+            "for i in $(seq 1 30); do if pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_ALIVE; break; fi; sleep 0.5; done; "
+            "if ! pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_DEAD; fi; "
+            "echo '--- mzansi-start log ---'; cat /tmp/mzansi-start.log 2>/dev/null || true",
+            timeout=40.0,
         )
         result["serial_panel_click_output"] = output
         result["panel_click_launched"] = "MZSTART_ALIVE" in output
@@ -278,9 +282,11 @@ def main() -> int:
             log("journal after panel click:\n" + diag.strip())
             log("panel Start button did not launch mzansi-start; starting it from the session shell for diagnostics")
             ok, fallback = console.command(
-                "nohup mzansi-start >/tmp/mzansi-start.log 2>&1 & sleep 3; "
-                "if pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_ALIVE; else echo MZSTART_DEAD; fi; "
-                "echo '--- mzansi-start log ---'; cat /tmp/mzansi-start.log 2>/dev/null || true"
+                "nohup mzansi-start >/tmp/mzansi-start.log 2>&1 & "
+                "for i in $(seq 1 30); do if pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_ALIVE; break; fi; sleep 0.5; done; "
+                "if ! pgrep -u mzansi -x mzansi-start >/dev/null; then echo MZSTART_DEAD; fi; "
+                "echo '--- mzansi-start log ---'; cat /tmp/mzansi-start.log 2>/dev/null || true",
+                timeout=40.0,
             )
             result["serial_start_output"] = fallback
             result["start_running"] = "MZSTART_ALIVE" in fallback

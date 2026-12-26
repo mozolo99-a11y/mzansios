@@ -48,7 +48,18 @@ QImage ThemeImageProvider::requestImage(const QString &id, QSize *size, const QS
         iconName = QStringLiteral("application-x-executable");
     }
 
-    QIcon icon = QIcon::fromTheme(iconName);
+    // KFilePlacesModel and KFileItem often report monochrome "-symbolic" icon
+    // names (meant to be recoloured by the widget style). On the dark Mzansi
+    // surfaces those glyphs are nearly invisible, so prefer the regular
+    // coloured icon of the same name and only fall back to the symbolic one.
+    QString lookupName = iconName;
+    if (lookupName.endsWith(QLatin1String("-symbolic"))) {
+        lookupName.chop(9);
+    }
+    QIcon icon = QIcon::fromTheme(lookupName);
+    if (icon.isNull()) {
+        icon = QIcon::fromTheme(iconName);
+    }
     if (icon.isNull()) {
         icon = QIcon::fromTheme(QStringLiteral("mzansi-logo"));
     }
@@ -58,7 +69,13 @@ QImage ThemeImageProvider::requestImage(const QString &id, QSize *size, const QS
 
     QImage image;
     if (!icon.isNull()) {
-        image = icon.pixmap(QSize(pixels, pixels)).toImage();
+        // Ask for a reasonably large pixmap so the icon theme's coloured
+        // variant is selected, then scale down smoothly for list/sidebar use.
+        const int requestPixels = qMax(pixels, 64);
+        image = icon.pixmap(QSize(requestPixels, requestPixels)).toImage();
+        if (!image.isNull() && requestPixels != pixels) {
+            image = image.scaled(pixels, pixels, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        }
     }
     if (image.isNull()) {
         image = placeholder(pixels, iconName.left(1).toUpper());
