@@ -6,6 +6,7 @@ These fixtures are original Mzansi OS test installers built from the sources in 
 | --- | --- | --- |
 | `dist/mzansi-demo-setup.exe` | NSIS 3.10 (`scripts/build/m4-fixtures.sh`) | PE32 GUI x86, NSIS installer, unsigned (no Authenticode certificate table), installs `payload.txt` to `%LOCALAPPDATA%\\MzansiDemo`, creates a Start Menu `.lnk` and an uninstaller |
 | `dist/mzansi-demo.msi` | wixl 0.106 (`msitools`) | Windows Installer database, per-user install of `payload.txt`, SummaryInformation: Author `Mzansi OS Test Fixtures`, Template `Intel;1033`, product subject `Mzansi Demo MSI`, package-code GUID, embedded `demo.cab` |
+| `dist/mzansi-demo.lnk` | Captured from the NSIS installer run under Wine 10 (host spike) | Start Menu shortcut created by the fixture: UTF-16 shell link with ID list, LinkInfo, working directory `C:\\users\\root\\AppData\\Local\\MzansiDemo` |
 
 SHA-256 at generation time (2026-12-26):
 
@@ -30,6 +31,6 @@ Parser tests validate the fixtures directly:
 | (a) Bubblewrap + AppArmor + systemd user scope + Wine 10 on Plasma Wayland/X11 | **Host-level PASS; VM pending** | Host spike: Wine 10 `wine64` (experimental WoW64) ran the 32-bit NSIS EXE and 64-bit `msiexec` MSI silently inside `bwrap --unshare-all --unshare-net` with no host home/root visible and network denied (see `docs/testing/evidence/m4/spike-notes.md`). Live ISO run as the desktop user inside a `systemd-run --user` scope with AppArmor, Plasma Wayland, GUI wizard and cancellation is still pending; `wine32` is not in the archive so x86 depends on WoW64. |
 | (b) NSIS/WiX fixture observation and discovery | **Partially done** | Real NSIS EXE and wixl MSI fixtures build reproducibly; `mzansi-winpe`/`mzansi-msi` recognise them. Installer *execution* and prefix discovery under Wine are still pending. |
 | (c) Embedded Authenticode vs catalog-signed MSI verification | **Not started** | `mzansi-winpe` reports certificate-table presence only; verification is not implemented and no claim is made. |
-| (d) Icon/metadata extraction | **Partially done** | MSI SummaryInformation metadata and PE headers/importer hints are parsed; `.lnk` and icon extraction are not implemented. |
+| (d) Icon/metadata extraction | **Partially done** | MSI SummaryInformation metadata, PE headers/certificate-table entries and `.lnk` metadata (`mzansi-lnk`, validated against the Wine-generated fixture shortcut) are parsed; PE icon/resource extraction is not implemented. |
 
 No M4 gate (G4) criterion is met yet; the EXE/MSI engine, sandbox, registry, App Installer GUI and acceptance tests remain to be built.

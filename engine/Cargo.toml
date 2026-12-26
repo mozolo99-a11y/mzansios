@@ -11,6 +11,7 @@ members = [
     "crates/mzansi-msi",
     "crates/mzansi-sandbox",
     "crates/mzansi-compat",
+    "crates/mzansi-lnk",
 ]
 
 [workspace.package]
