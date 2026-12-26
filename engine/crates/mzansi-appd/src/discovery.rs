@@ -180,6 +180,14 @@ pub fn discover_prefix(prefix: &Path) -> PrefixDiscovery {
         {
             continue;
         }
+        // Windows' own files (including syswow64/uninstaller.exe) and temp
+        // files are never application executables or vendor uninstallers.
+        if lower.starts_with("drive_c/windows/")
+            || lower.contains("/appdata/local/temp/")
+            || lower.contains("/start menu/")
+        {
+            continue;
+        }
         let file_name = file.file_name().map_or_else(String::new, |name| {
             name.to_string_lossy().to_ascii_lowercase()
         });
@@ -187,12 +195,6 @@ pub fn discover_prefix(prefix: &Path) -> PrefixDiscovery {
             if discovery.uninstaller.is_none() {
                 discovery.uninstaller = Some(relative);
             }
-            continue;
-        }
-        if lower.starts_with("drive_c/windows/")
-            || lower.contains("/appdata/local/temp/")
-            || lower.contains("/start menu/")
-        {
             continue;
         }
         let priority = if lower.contains("/appdata/local/") {
@@ -253,6 +255,7 @@ mod tests {
             b"MZ",
         );
         touch(&prefix.join("windows/system32/notepad.exe"), b"MZ");
+        touch(&prefix.join("windows/syswow64/uninstaller.exe"), b"MZ");
         touch(
             &prefix.join("users/alice/AppData/Local/MzansiDemo/data.txt"),
             b"hi",
@@ -283,7 +286,7 @@ mod tests {
                 .any(|path| path.contains("system32"))
         );
         assert!(discovery.prefix_size_bytes >= 6);
-        assert_eq!(discovery.files, 4);
+        assert_eq!(discovery.files, 5);
         if fixture.exists() {
             assert_eq!(discovery.shortcuts.len(), 1);
             assert_eq!(discovery.shortcuts[0].name, "Mzansi Demo");

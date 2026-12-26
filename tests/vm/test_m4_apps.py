@@ -252,7 +252,9 @@ def main() -> int:
             "sudo -n mkdir -p /home/mzansi/.local/share/mzansi/apps; "
             "DEVAPPS=$(sudo -n blkid -L MZANSIAPPS | head -1); echo \"DEVAPPS=$DEVAPPS\"; "
             "if [ -n \"$DEVAPPS\" ]; then sudo -n mount \"$DEVAPPS\" /home/mzansi/.local/share/mzansi/apps && "
-            "sudo -n chown mzansi:mzansi /home/mzansi/.local/share/mzansi/apps && echo APPS_MOUNT_OK; fi; "
+            "sudo -n chown mzansi:mzansi /home/mzansi/.local/share/mzansi/apps && "
+            "(systemctl --user restart mzansi-appd 2>/dev/null || pkill -f '/usr/libexec/mzansi/mzansi-appd' || true) && "
+            "sleep 1 && echo APPS_MOUNT_OK; fi; "
             "df -h /home/mzansi/.local/share/mzansi/apps | tail -1",
             timeout=45,
         )
@@ -366,12 +368,12 @@ def main() -> int:
         launch_out = shell.text(
             f"rm -f '{log1}'; mzansi-launch {app1_id}; "
             "for i in $(seq 1 80); do "
-            "  line=$(pgrep -af '/usr/bin/bwrap' | grep -v pgrep | head -1); "
+            "  line=$(pgrep -ax bwrap | head -1); "
             "  if [ -n \"$line\" ]; then pid=${line%% *}; echo \"BWRAP=$line\"; echo \"BWRAP_USER=$(ps -o user= -p $pid | tr -d ' ')\"; break; fi; "
             "  sleep 0.2; done; "
             f"for i in $(seq 1 80); do [ -s '{log1}' ] && break; sleep 0.5; done; "
             f"echo LOG_BEGIN; cat '{log1}' 2>/dev/null; echo LOG_END; "
-            f"for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
+            f"for i in $(seq 1 40); do pgrep -x bwrap >/dev/null || break; sleep 0.5; done",
             timeout=90,
         )
         details["launch_exe"] = launch_out.strip()[-2200:]
@@ -393,14 +395,14 @@ def main() -> int:
         # ---- 7. Network permission toggle --------------------------------------
         net_out = shell.text(
             f"mzansi-apps set-network {app1_id} true; rm -f '{log1}'; mzansi-launch {app1_id}; "
-            "for i in $(seq 1 80); do line=$(pgrep -af '/usr/bin/bwrap' | grep -v pgrep | head -1); if [ -n \"$line\" ]; then echo \"BWRAP_NET=$line\"; break; fi; sleep 0.2; done; "
+            "for i in $(seq 1 80); do line=$(pgrep -ax bwrap | head -1); if [ -n \"$line\" ]; then echo \"BWRAP_NET=$line\"; break; fi; sleep 0.2; done; "
             f"for i in $(seq 1 80); do [ -s '{log1}' ] && break; sleep 0.5; done; cat '{log1}' 2>/dev/null; "
-            "for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
+            "for i in $(seq 1 40); do pgrep -x bwrap >/dev/null || break; sleep 0.5; done",
             timeout=90,
         )
         net_bw = [line for line in net_out.splitlines() if line.startswith("BWRAP_NET=")]
         details["network_toggle_evidence"] = {"bwrap": net_bw, "log": net_out.strip()[-800:]}
-        checks["network_toggle_share_net"] = bool(net_bw) and "--share-net" in net_bw[0] and "--unshare-all" in net_bw[0]
+        checks["network_toggle_share_net"] = bool(net_bw) and "Network access for" in net_out and "--share-net" in net_bw[0] and "--unshare-all" in net_bw[0]
         shell.run(f"mzansi-apps set-network {app1_id} false", timeout=30)
         log(f"network toggle share-net={checks['network_toggle_share_net']}")
 
@@ -411,7 +413,7 @@ def main() -> int:
             f"mzansi-apps grant {app1_id} /home/mzansi/Documents Documents; rm -f '{log1}'; "
             f"mzansi-launch {app1_id} /home/mzansi/Documents/mzansi-m4-note.txt; "
             f"for i in $(seq 1 100); do grep -q 'arg_read=' '{log1}' 2>/dev/null && break; sleep 0.5; done; cat '{log1}' 2>/dev/null; "
-            "for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
+            "for i in $(seq 1 40); do pgrep -x bwrap >/dev/null || break; sleep 0.5; done",
             timeout=120,
         )
         details["file_association"] = out.strip()[-1600:]
@@ -431,7 +433,7 @@ def main() -> int:
         apps, _, _ = shell.json("mzansi-apps list --json", timeout=30)
         app2 = next((app for app in apps or [] if app.get("installer_type") == "msi"), None)
         details["app_msi"] = app2
-        checks["msi_registered"] = bool(app2) and app2.get("app_id") == "mzansi-41e24c8ab0e1" and app2.get("display_name") == "Mzansi Demo MSI" and app2.get("installer_sha256") == "41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357" and app2.get("architecture") == "x64"
+        checks["msi_registered"] = bool(app2) and app2.get("app_id") == "mzansi-41e24c8ab0e1" and app2.get("display_name") == "Mzansi Demo MSI" and app2.get("installer_sha256") == "41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357" and app2.get("architecture") == "x86" and app2.get("uninstaller") is None
         log(f"msi install={checks['install_msi_authorized']} registered={checks['msi_registered']}")
         if not checks["msi_registered"]:
             raise RuntimeError("WiX MSI fixture was not registered")
@@ -442,7 +444,7 @@ def main() -> int:
         out = shell.text(
             f"rm -f '{log2}'; mzansi-launch {app2_id}; "
             f"for i in $(seq 1 100); do [ -s '{log2}' ] && break; sleep 0.5; done; cat '{log2}' 2>/dev/null; "
-            "for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
+            "for i in $(seq 1 40); do pgrep -x bwrap >/dev/null || break; sleep 0.5; done",
             timeout=120,
         )
         details["launch_msi"] = out.strip()[-1400:]
@@ -510,7 +512,7 @@ def main() -> int:
             f"rm -f '{log1}'; mzansi-launch {app1_id}; "
             f"for i in $(seq 1 100); do [ -s '{log1}' ] && break; sleep 0.5; done; echo LAUNCH_AFTER_STOP=$(test -s '{log1}' && echo yes || echo no); "
             "echo APPD_AFTER=$(pgrep -f '/usr/libexec/mzansi/mzansi-appd' | wc -l); "
-            "for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
+            "for i in $(seq 1 40); do pgrep -x bwrap >/dev/null || break; sleep 0.5; done",
             timeout=120,
         )
         details["appd_restart"] = react_out.strip()[-500:]

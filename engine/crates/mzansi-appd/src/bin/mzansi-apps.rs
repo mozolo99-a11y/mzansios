@@ -105,9 +105,17 @@ enum Commands {
         windows_dir: String,
     },
     /// Enable or disable network access for an application
-    SetNetwork { id: String, enabled: bool },
+    SetNetwork {
+        id: String,
+        #[arg(action = clap::ArgAction::Set)]
+        enabled: bool,
+    },
     /// Enable or disable the desktop shortcut for an application
-    SetDesktop { id: String, enabled: bool },
+    SetDesktop {
+        id: String,
+        #[arg(action = clap::ArgAction::Set)]
+        enabled: bool,
+    },
     /// Show recent installer records
     History {
         #[arg(long)]
