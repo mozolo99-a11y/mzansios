@@ -88,6 +88,9 @@ pub struct MsiInfo {
     pub streams: Vec<String>,
     /// Summary metadata when the summary stream exists and parses.
     pub summary: MsiSummary,
+    /// Best product display name: for MSI databases the summary title is often
+    /// the generic "Installation Database" and the subject holds the product.
+    pub product_name: String,
     /// Architecture hint derived from the template (`x64`, `x86`, `arm64`, `any`).
     pub architecture: String,
 }
@@ -447,15 +450,32 @@ pub fn parse_msi(data: &[u8]) -> Result<MsiInfo, MsiError> {
         Some(bytes) => parse_summary(&bytes).unwrap_or_default(),
         None => MsiSummary::default(),
     };
-    // A Windows Installer database is identified by the database string pool
-    // stream (`!_StringPool` or its localized variant) plus database tables.
-    let is_msi = streams.iter().any(|name| name == "!_StringPool" || name.ends_with("_StringPool") || name == "!_StringData")
-        || streams.iter().any(|name| name == "_Tables" || name == "!_Tables");
+    // A Windows Installer database is identified by its database streams
+    // (`!_StringPool`/`_Tables`, when exposed by the writer) or by a SummaryInformation
+    // stream whose template carries a platform/language pair and whose revision is a
+    // package-code GUID with an installer creator/title signature.
+    let has_database_streams = streams
+        .iter()
+        .any(|name| name == "!_StringPool" || name.ends_with("_StringPool") || name == "!_StringData" || name == "_Tables" || name == "!_Tables");
+    let looks_like_installer_summary = summary.template.contains(';')
+        && summary.revision.starts_with('{')
+        && summary.revision.ends_with('}')
+        && (summary.title.eq_ignore_ascii_case("Installation Database")
+            || summary.app_name.to_ascii_lowercase().contains("installer")
+            || summary.app_name.to_ascii_lowercase().contains("msitools")
+            || summary.keywords.to_ascii_lowercase().contains("installer"));
+    let is_msi = has_database_streams || looks_like_installer_summary;
+    let product_name = if summary.title.eq_ignore_ascii_case("Installation Database") && !summary.subject.is_empty() {
+        summary.subject.clone()
+    } else {
+        summary.title.clone()
+    };
     let architecture = architecture_from_template(&summary.template);
     Ok(MsiInfo {
         is_msi,
         streams,
         summary,
+        product_name,
         architecture,
     })
 }

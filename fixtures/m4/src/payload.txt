@@ -1,0 +1,2 @@
+Mzansi OS M4 installer fixture payload.
+This file is installed by the in-project NSIS/WiX test installers.
