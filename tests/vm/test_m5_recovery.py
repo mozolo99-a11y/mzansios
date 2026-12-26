@@ -188,11 +188,12 @@ def main() -> int:
         log(f"status ok={checks['status_json']} restic={checks.get('status_backup_restic')} nonbtrfs={checks.get('status_non_btrfs_refusal')} active={checks['service_active']} apparmor={checks['service_apparmor']}")
 
         # Non-root mutations denied without side effects.
+        shell.text("printf '%s\\n' 'mzansi-m5-passphrase-9f3a' > /home/mzansi/.m5-pass; chmod 600 /home/mzansi/.m5-pass", timeout=20)
         denied = {}
         for name, command in {
             "snapshot": "mzansi-recovery snapshot-create --reason unauthorized",
             "diagnostics": "mzansi-recovery diagnostics",
-            "backup": "mzansi-recovery backup --repo /home/mzansi/unauth-repo --password-file /dev/null /home/mzansi/Documents",
+            "backup": "mzansi-recovery backup --repo /home/mzansi/unauth-repo --password-file /home/mzansi/.m5-pass /home/mzansi/Documents",
             "repair_boot": "mzansi-recovery repair-boot",
             "recovery_usb": "mzansi-recovery recovery-usb /dev/null",
         }.items():
@@ -212,12 +213,13 @@ def main() -> int:
         diag_path = diag.get("path", "") if isinstance(diag, dict) else ""
         if diag_path:
             bundle_out = shell.text(
-                f"stat -c '%a %U' '{diag_path}'; tar -tzf '{diag_path}' | sort | tr '\\n' ' '; echo; "
-                f"if tar -xzOf '{diag_path}' | grep -q root:.*:0:0:; then echo SHADOW_FOUND; else echo SHADOW_GREP_DONE; fi",
+                f"sudo -n stat -c '%a %U' '{diag_path}'; sudo -n tar -tzf '{diag_path}' | sort | tr '\\n' ' '; echo; "
+                f"if sudo -n tar -xzOf '{diag_path}' | grep -qE '^root:[^:]*:0:0:'; then echo SHADOW_FOUND; else echo SHADOW_GREP_DONE; fi; "
+                f"echo DIR_MODE=$(sudo -n stat -c '%a' /var/lib/mzansi/recd/diagnostics)",
                 timeout=45,
             )
             details["diagnostics_bundle"] = bundle_out.strip()[-1200:]
-            checks["diagnostics_private"] = "600 root" in bundle_out
+            checks["diagnostics_private"] = "600 root" in bundle_out and "DIR_MODE=755" in bundle_out or ("600 root" in bundle_out and "DIR_MODE=700" in bundle_out)
             checks["diagnostics_members"] = all(name in bundle_out for name in ("./os-release.txt", "./health.txt", "./hardware-inventory.txt", "./security-status.txt", "./updates.txt", "./journal-boot.txt"))
             checks["diagnostics_no_shadow_file"] = "shadow" not in bundle_out.lower()
         else:
@@ -267,12 +269,12 @@ def main() -> int:
         checks["restore_succeeded"] = rcode == 0 and isinstance(restore, dict) and restore.get("target") == "/home/mzansi/m5-restore"
         restored_out = shell.text("find /home/mzansi/m5-restore -name m5-restore-test.txt -type f | head -1 | xargs -r cat", timeout=30)
         checks["restore_content_matches"] = source_content.strip() in restored_out
-        wrong, wcode, wraw = shell.json(
+        wcode, wraw = shell.run(
             "sudo -n mzansi-recovery restore --repo /home/mzansi/m5-backup-repo --target /home/mzansi/restore-wrong --password-file /home/mzansi/.m5-pass-wrong",
             timeout=90,
         )
         details["wrong_passphrase"] = {"exit": wcode, "output": wraw.strip()[-500:]}
-        checks["wrong_passphrase_fails"] = wcode == 1 and not isinstance(wrong, dict)
+        checks["wrong_passphrase_fails"] = wcode == 1 and "wrong password" in wraw.lower() and "restored" not in wraw.lower()
         checks["passphrase_not_in_error"] = secret not in wraw and "wrong-passphrase" not in wraw
         # Restored hierarchy is under target; repo is encrypted (config exists, data files).
         repo_list = shell.text("ls /home/mzansi/m5-backup-repo | tr '\\n' ' '; grep -c . /home/mzansi/.m5-pass", timeout=20)
@@ -306,8 +308,9 @@ def main() -> int:
         log(f"gui loaded={checks['gui_loaded']} clean={checks['gui_no_qml_errors']}")
 
         # Journal start-up line and no AppArmor denials for mzansi-recd.
-        log_out = shell.text("journalctl -u mzansi-recd -b --no-pager 2>/dev/null | grep -c 'recovery service ready'; journalctl -k -b --no-pager 2>/dev/null | grep -i 'apparmor.*DENIED.*mzansi-recd' | wc -l", timeout=30)
-        details["journal"] = log_out.strip()[-200:]
+        shell.text("journalctl -k -b --no-pager 2>/dev/null | grep -i 'apparmor.*DENIED.*mzansi-recd' | tail -3 > /home/mzansi/m5-denials.txt || true", timeout=30)
+        log_out = shell.text("journalctl -u mzansi-recd -b --no-pager 2>/dev/null | grep -c 'recovery service ready'; journalctl -k -b --no-pager 2>/dev/null | grep -i 'apparmor.*DENIED.*mzansi-recd' | wc -l; echo DENIALS; cat /home/mzansi/m5-denials.txt", timeout=30)
+        details["journal"] = log_out.strip()[-1200:]
         checks["journal_ready_line"] = bool(re.match(r"\s*[1-9]\d*", log_out))
         lines = [line.strip() for line in log_out.splitlines() if line.strip().isdigit()]
         checks["no_apparmor_denials"] = bool(lines) and lines[-1] == "0"

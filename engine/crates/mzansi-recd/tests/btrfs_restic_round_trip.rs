@@ -10,8 +10,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use mzansi_recd::backend::{CommandOutput, MountEntry, RealRunner, RecoveryPaths, SystemRunner};
 use mzansi_recd::RecoveryService;
+use mzansi_recd::backend::{CommandOutput, MountEntry, RealRunner, RecoveryPaths, SystemRunner};
 
 /// Real command execution with a loopback Btrfs root reported to the service.
 struct LoopbackRunner {
@@ -48,7 +48,9 @@ impl SystemRunner for LoopbackRunner {
 }
 
 fn env_path(name: &str) -> Option<PathBuf> {
-    std::env::var_os(name).map(PathBuf::from).filter(|path| !path.as_os_str().is_empty())
+    std::env::var_os(name)
+        .map(PathBuf::from)
+        .filter(|path| !path.as_os_str().is_empty())
 }
 
 #[test]
@@ -82,8 +84,12 @@ fn real_btrfs_snapshot_prune_and_restic_round_trip() {
         }),
     );
     // Real Btrfs read-only snapshot of the mounted Btrfs subvolume.
-    let created: serde_json::Value =
-        serde_json::from_str(&service.create_snapshot_inner("host btrfs integration", "host-test").unwrap()).unwrap();
+    let created: serde_json::Value = serde_json::from_str(
+        &service
+            .create_snapshot_inner("host btrfs integration", "host-test")
+            .unwrap(),
+    )
+    .unwrap();
     let name = created["snapshot"]["name"].as_str().unwrap().to_string();
     let snapshot_path = snapshots.join(&name);
     assert!(snapshot_path.is_dir(), "snapshot directory was not created");
@@ -93,7 +99,10 @@ fn real_btrfs_snapshot_prune_and_restic_round_trip() {
     );
     // A read-only snapshot cannot be modified through the host path either.
     let read_only_probe = snapshot_path.join("should-not-exist.txt");
-    assert!(std::fs::write(&read_only_probe, b"x").is_err(), "snapshot must be read-only");
+    assert!(
+        std::fs::write(&read_only_probe, b"x").is_err(),
+        "snapshot must be read-only"
+    );
     let listed: serde_json::Value = serde_json::from_str(&service.snapshots_json_inner()).unwrap();
     assert_eq!(listed["snapshots"][0]["name"], name);
     let pruned: serde_json::Value =
@@ -104,16 +113,28 @@ fn real_btrfs_snapshot_prune_and_restic_round_trip() {
     // Real restic encrypted backup and restore of test data.
     let data = base.join("data");
     std::fs::create_dir_all(data.join("nested")).unwrap();
-    std::fs::write(data.join("nested/backup.txt"), b"real restic round trip content\n").unwrap();
+    std::fs::write(
+        data.join("nested/backup.txt"),
+        b"real restic round trip content\n",
+    )
+    .unwrap();
     let repo = base.join("repo");
     let passphrase = "integration-passphrase-7c1e";
     let backup: serde_json::Value = serde_json::from_str(
         &service
-            .create_backup_inner(&serde_json::json!([data]).to_string(), &repo.to_string_lossy(), passphrase, "host-test")
+            .create_backup_inner(
+                &serde_json::json!([data]).to_string(),
+                &repo.to_string_lossy(),
+                passphrase,
+                "host-test",
+            )
             .unwrap(),
     )
     .unwrap();
-    assert_ne!(backup["snapshot_id"], "latest", "restic did not report a snapshot id");
+    assert_ne!(
+        backup["snapshot_id"], "latest",
+        "restic did not report a snapshot id"
+    );
     assert!(repo.join("config").is_file());
     // Encrypted repository files must not contain the plaintext test data.
     let repo_json = std::fs::read(repo.join("config")).unwrap();
@@ -121,7 +142,12 @@ fn real_btrfs_snapshot_prune_and_restic_round_trip() {
     let target = base.join("restore");
     let restored: serde_json::Value = serde_json::from_str(
         &service
-            .restore_backup_inner(&repo.to_string_lossy(), &target.to_string_lossy(), passphrase, "host-test")
+            .restore_backup_inner(
+                &repo.to_string_lossy(),
+                &target.to_string_lossy(),
+                passphrase,
+                "host-test",
+            )
             .unwrap(),
     )
     .unwrap();
@@ -133,7 +159,12 @@ fn real_btrfs_snapshot_prune_and_restic_round_trip() {
     );
     // Wrong passphrase fails and does not leak the secret.
     let error = service
-        .restore_backup_inner(&repo.to_string_lossy(), &base.join("wrong").to_string_lossy(), "wrong", "host-test")
+        .restore_backup_inner(
+            &repo.to_string_lossy(),
+            &base.join("wrong").to_string_lossy(),
+            "wrong",
+            "host-test",
+        )
         .expect_err("wrong passphrase must fail");
     assert!(!error.to_string().contains(passphrase));
     let history = service.history_json_inner();

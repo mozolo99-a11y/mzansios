@@ -442,8 +442,23 @@ impl RecoveryService {
         Ok(json!({ "schema": 1, "deleted": name }).to_string())
     }
 
-    fn restic_password_env(passphrase: &str) -> Vec<(String, String)> {
-        vec![("RESTIC_PASSWORD".to_string(), passphrase.to_string())]
+    fn restic_env(&self, passphrase: &str) -> Vec<(String, String)> {
+        // Keep restic's cache inside the service state directory instead of
+        // /root (which the AppArmor profile denies); the passphrase is only
+        // ever passed through the child environment.
+        let cache = self.paths.state_dir.join("restic-cache");
+        let _ = fs::create_dir_all(&cache);
+        vec![
+            ("RESTIC_PASSWORD".to_string(), passphrase.to_string()),
+            (
+                "HOME".to_string(),
+                self.paths.state_dir.to_string_lossy().into_owned(),
+            ),
+            (
+                "XDG_CACHE_HOME".to_string(),
+                cache.to_string_lossy().into_owned(),
+            ),
+        ]
     }
 
     fn ensure_repository(&self, repository: &Path, passphrase: &str) -> zbus::fdo::Result<()> {
@@ -465,7 +480,7 @@ impl RecoveryService {
             .run(
                 &self.paths.restic_bin.to_string_lossy(),
                 &args,
-                &Self::restic_password_env(passphrase),
+                &self.restic_env(passphrase),
                 120,
             )
             .map_err(|error| {
@@ -575,7 +590,7 @@ impl RecoveryService {
         let output = match self.runner.run(
             &self.paths.restic_bin.to_string_lossy(),
             &args,
-            &Self::restic_password_env(passphrase),
+            &self.restic_env(passphrase),
             3600,
         ) {
             Ok(output) => output,
@@ -681,7 +696,7 @@ impl RecoveryService {
         let output = match self.runner.run(
             &self.paths.restic_bin.to_string_lossy(),
             &args,
-            &Self::restic_password_env(passphrase),
+            &self.restic_env(passphrase),
             3600,
         ) {
             Ok(output) => output,
