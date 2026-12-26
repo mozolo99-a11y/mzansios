@@ -1173,7 +1173,7 @@ Window {
         Text {
             id: errorText
             anchors.centerIn: parent
-            width: Math.min(implicitWidth, parent.parent.width - 140)
+            width: Math.min(implicitWidth, root.width - 140)
             text: backend.errorMessage
             color: root.colText
             font.family: root.fontFamily

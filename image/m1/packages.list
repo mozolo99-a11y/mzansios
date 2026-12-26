@@ -60,7 +60,16 @@ xserver-xorg
 # Mzansi desktop applications (M2 foundation)
 mzansi-start
 mzansi-settings
+mzansi-explorer
 # KDE KCM backends needed by the Mzansi Settings hub (Bluetooth, Printers, Screen Locking)
 bluedevil
 print-manager
 kde-config-screenlocker
+# Mzansi Explorer backends: network/archive KIO workers, archive manager, editor, image viewer
+kio-extras
+kio-fuse
+ark
+kate
+gwenview
+unzip
+zip

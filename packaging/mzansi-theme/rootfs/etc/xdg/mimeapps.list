@@ -1,0 +1,14 @@
+[Default Applications]
+inode/directory=mzansi-explorer.desktop
+text/plain=kate.desktop
+text/csv=kate.desktop
+image/png=gwenview.desktop
+image/jpeg=gwenview.desktop
+image/gif=gwenview.desktop
+image/webp=gwenview.desktop
+application/zip=ark.desktop
+application/x-tar=ark.desktop
+application/x-compressed-tar=ark.desktop
+application/x-7z-compressed=ark.desktop
+application/x-rar=ark.desktop
+application/gzip=ark.desktop

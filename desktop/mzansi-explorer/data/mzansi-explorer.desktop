@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi Explorer
+GenericName=File Manager
+Comment=Browse files, folders, devices and network locations
+Exec=mzansi-explorer
+Icon=mzansi-logo
+Terminal=false
+Categories=System;FileTools;FileManager;Utility;
+Keywords=files;folders;explorer;manager;browse;documents;downloads;network;
+StartupNotify=true
+StartupWMClass=mzansi-explorer

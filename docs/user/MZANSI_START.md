@@ -30,7 +30,7 @@ On Plasma Wayland, Mzansi Start attaches through `LayerShellQt` as an overlay la
 
 ### Default pinned applications
 
-`org.kde.dolphin.desktop` (Dolphin file manager), `org.kde.konsole.desktop` (Konsole) and `systemsettings.desktop` (System Settings). Pinned and recent state is stored per user in `~/.config/mzansi-startrc`.
+`mzansi-explorer.desktop` (Mzansi Explorer file manager), `org.kde.konsole.desktop` (Konsole), `mzansi-settings.desktop` (Mzansi Settings) and `systemsettings.desktop` (KDE System Settings). Dolphin remains installed and searchable. Pinned and recent state is stored per user in `~/.config/mzansi-startrc`.
 
 ## Application discovery
 
@@ -52,8 +52,8 @@ Entries are skipped when they are not `Type=Application`, are `NoDisplay=true`/`
 
 ## Desktop and panel integration (M2 foundation)
 
-- The Mzansi panel layout (`org.mzansi.desktop/contents/layout.js`) replaces the default Kickoff button with the Mzansi Start Plasma applet, keeps the virtual-desktop pager, adds a labelled Task Manager, system tray, clock and Show Desktop, and pins Dolphin, Konsole and System Settings.
-- Default desktop shortcuts are created for new live users: **Mzansi Start**, **Dolphin**, **Konsole** and **System Settings**.
+- The Mzansi panel layout (`org.mzansi.desktop/contents/layout.js`) replaces the default Kickoff button with the Mzansi Start Plasma applet, keeps the virtual-desktop pager, adds a labelled Task Manager, system tray, clock and Show Desktop, and pins Mzansi Explorer, Konsole and Mzansi Settings.
+- Default desktop shortcuts are created for new live users: **Mzansi Start**, **Mzansi Explorer**, **Konsole** and **Mzansi Settings**.
 - The Mzansi logo icon is provided by the original `mzansi-theme` package.
 
 ## Current limits and testing notes

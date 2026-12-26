@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>icons/back.png</file>
+        <file>icons/eject.png</file>
+        <file>icons/forward.png</file>
+        <file>icons/home.png</file>
+        <file>icons/mzansi.png</file>
+        <file>icons/newfolder.png</file>
+        <file>icons/refresh.png</file>
+        <file>icons/search.png</file>
+        <file>icons/terminal.png</file>
+        <file>icons/up.png</file>
+    </qresource>
+</RCC>

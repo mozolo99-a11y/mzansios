@@ -49,7 +49,7 @@ QString StartBackend::settingsPath()
 QStringList StartBackend::defaultPinned()
 {
     return {
-        QStringLiteral("org.kde.dolphin.desktop"),
+        QStringLiteral("mzansi-explorer.desktop"),
         QStringLiteral("org.kde.konsole.desktop"),
         QStringLiteral("mzansi-settings.desktop"),
         QStringLiteral("systemsettings.desktop"),

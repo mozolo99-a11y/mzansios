@@ -79,23 +79,32 @@ Window {
         }
     }
 
+    // Only close on focus loss after the menu has actually been active once.
+    // When launched from the panel button the Wayland layer surface can be
+    // shown a moment before the compositor gives it keyboard focus; closing on
+    // that first inactive frame made the menu vanish immediately on slower boots.
+    property bool activatedSinceShown: false
     onVisibleChanged: {
         if (visible) {
+            activatedSinceShown = active;
             openAnimation.restart();
             searchInput.forceActiveFocus();
+        } else {
+            deactivateClose.stop();
         }
     }
     onActiveChanged: {
-        if (!active && visible && !testMode) {
-            deactivateClose.restart();
-        } else {
+        if (active) {
+            activatedSinceShown = true;
             deactivateClose.stop();
+        } else if (visible && activatedSinceShown && !testMode) {
+            deactivateClose.restart();
         }
     }
 
     Timer {
         id: deactivateClose
-        interval: 160
+        interval: 220
         onTriggered: Qt.quit()
     }
 

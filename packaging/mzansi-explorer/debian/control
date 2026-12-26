@@ -1,0 +1,17 @@
+Source: mzansi-explorer
+Section: kde
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, qt6-base-dev, qt6-declarative-dev, libkf6kio-dev, libkf6solid-dev, libkf6baloo-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-explorer
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, qml6-module-qtquick, qml6-module-qtquick-window, kio6, kio-extras, ark, fonts-noto-core
+Recommends: kate, gwenview, kio-fuse, unzip, zip
+Description: Mzansi OS file manager built on KIO, Solid and Baloo
+ Mzansi Explorer is a dedicated file manager that browses local, external,
+ network and archive locations through KIO workers, lists places and devices
+ from KFilePlacesModel/Solid, searches with Baloo (with a bounded KIO
+ filename scan fallback), and opens files with their default applications.

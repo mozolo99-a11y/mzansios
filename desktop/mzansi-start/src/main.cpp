@@ -28,6 +28,7 @@ QString instanceSocketName()
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
+    qInfo("mzansi-start: launching (pid %lld)", static_cast<long long>(::getpid()));
 
     // Offscreen visual-regression aid: --screenshot <file> renders the menu,
     // saves the window as PNG, and exits. Not used in normal desktop sessions.

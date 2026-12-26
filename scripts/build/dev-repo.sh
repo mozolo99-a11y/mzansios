@@ -16,7 +16,7 @@ work_dir="${build_root}/repo-work"
 gnupg_home="${MZANSI_DEV_GNUPGHOME:-${HOME}/.config/mzansi/dev-gnupg}"
 key_uid="${MZANSI_DEV_KEY_UID:-Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>}"
 keyring="${work_dir}/mzansi-archive-keyring.gpg"
-packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings")
+packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer")
 
 if [[ "${EUID}" -eq 0 && "${MZANSI_ALLOW_ROOT:-0}" != "1" ]]; then
     echo "error: run dev-repo.sh as the non-root builder account (for example: su - mzansi -c '...')" >&2
@@ -118,6 +118,10 @@ build_package() {
         mzansi-settings)
             install -d -m 0755 "${stage}/src"
             cp -a "${repo_root}/desktop/mzansi-settings/." "${stage}/src/"
+            ;;
+        mzansi-explorer)
+            install -d -m 0755 "${stage}/src"
+            cp -a "${repo_root}/desktop/mzansi-explorer/." "${stage}/src/"
             ;;
         *)
             echo "error: no staged build recipe for package ${pkg}" >&2

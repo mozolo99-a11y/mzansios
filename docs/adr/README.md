@@ -25,6 +25,7 @@ Architecture Decision Records (ADRs) capture decisions that are costly to revers
 | [0008](0008-arm64-separate-milestone.md) | ARM64 as a separate build, compatibility and validation track | Accepted for planning |
 | [0009](0009-mzansi-start-menu.md) | Mzansi Start as a standalone Qt/QML app with a minimal Plasma applet | Accepted for M2 foundation |
 | [0010](0010-mzansi-settings-hub.md) | Mzansi Settings as a curated hub over KDE control modules | Accepted for the M2 settings slice |
+| [0011](0011-mzansi-explorer-kio-qml.md) | Mzansi Explorer as a dedicated KIO/Solid/Baloo desktop application | Accepted for the M2 Explorer slice |
 
 ## Adding or changing an ADR
 
