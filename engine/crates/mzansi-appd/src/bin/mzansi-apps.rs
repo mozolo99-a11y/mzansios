@@ -385,10 +385,21 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if wait {
                 let job = wait_for_job(&proxy, &job_id, timeout)?;
                 if job["state"] == "succeeded" {
+                    if let Some(summary) = job["summary"]
+                        .as_str()
+                        .filter(|summary| !summary.is_empty())
+                    {
+                        println!("{summary}");
+                    }
                     return Ok(ExitCode::SUCCESS);
                 }
-                if !job["detail"].as_str().unwrap_or("").is_empty() {
-                    eprintln!("{}", job["detail"].as_str().unwrap_or(""));
+                if let Some(detail) = job["detail"].as_str().filter(|detail| !detail.is_empty()) {
+                    eprintln!("{detail}");
+                } else if let Some(summary) = job["summary"]
+                    .as_str()
+                    .filter(|summary| !summary.is_empty())
+                {
+                    eprintln!("{summary}");
                 }
                 return Ok(ExitCode::FAILURE);
             }

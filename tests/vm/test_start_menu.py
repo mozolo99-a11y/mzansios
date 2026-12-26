@@ -87,9 +87,17 @@ class SerialConsole:
         while time.monotonic() < end:
             self.pump(0.3)
             if marker in bytes(self.buffer[start_len:]) and bytes(self.buffer[start_len:]).count(marker) >= 1:
-                # Make sure the marker is an actual output line (prefix after newline)
+                # Make sure the marker is an actual output line. Bash shell
+                # integration (OSC 3008) emits an ST terminator (ESC \) right
+                # before the first output of a command, so accept that prefix
+                # as a line boundary too.
                 segment = bytes(self.buffer[start_len:])
-                if b"\n" + marker in segment or segment.startswith(marker):
+                if (
+                    b"\n" + marker in segment
+                    or b"\x1b\\" + marker in segment
+                    or b"\x07" + marker in segment
+                    or segment.startswith(marker)
+                ):
                     return True, segment.decode("utf-8", "replace")
         return False, bytes(self.buffer[start_len:]).decode("utf-8", "replace")
 

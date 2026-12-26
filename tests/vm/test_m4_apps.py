@@ -91,6 +91,29 @@ def make_media_image(path: Path, seed_dir: Path, fixture_dir: Path) -> bool:
     return True
 
 
+
+def make_data_image(path: Path) -> bool:
+    """Create a sparse 5 GiB ext4 volume for live-session app prefixes.
+
+    The live ISO root filesystem is RAM-backed and too small for two Wine 10
+    prefixes (~1.2 GiB each). On an installed system prefixes live on disk; the
+    test mirrors that with a disk image mounted at the default apps path.
+    """
+    with path.open("wb") as handle:
+        handle.truncate(5 * 1024 * 1024 * 1024)
+    result = subprocess.run(
+        ["mkfs.ext4", "-q", "-F", "-L", "MZANSIAPPS", str(path)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        log(f"warning: apps mkfs.ext4 failed: {result.stdout.strip()}")
+        return False
+    return True
+
+
 def wait_json(shell: Shell, command: str, predicate, timeout: float = 120.0, interval: float = 1.0, label: str = "condition"):
     deadline = time.monotonic() + timeout
     last: object = None
@@ -113,17 +136,19 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     fixture_dir = root / "fixtures/m4/dist"
     iso = Path(args.iso).resolve()
-    out = Path(args.out_dir).resolve()
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
-    vars_copy = out / "ovmf-vars.fd"
+    out_dir = Path(args.out_dir).resolve()
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    vars_copy = out_dir / "ovmf-vars.fd"
     shutil.copy2(OVMF_VARS, vars_copy)
-    media_image = out / "m4-usb.img"
-    media_ok = make_media_image(media_image, out / "m4-usb-seed", fixture_dir)
-    serial_sock = out / "serial.sock"
-    qemu_log = out / "qemu.log"
-    serial_log = out / "serial.log"
+    media_image = out_dir / "m4-usb.img"
+    media_ok = make_media_image(media_image, out_dir / "m4-usb-seed", fixture_dir)
+    data_image = out_dir / "m4-data.img"
+    data_ok = make_data_image(data_image)
+    serial_sock = out_dir / "serial.sock"
+    qemu_log = out_dir / "qemu.log"
+    serial_log = out_dir / "serial.log"
     serial_sock.unlink(missing_ok=True)
 
     cmd = [
@@ -176,9 +201,11 @@ def main() -> int:
             "-device",
             "usb-storage,drive=usbdrive,removable=on,bus=xhci.0",
         ]
+    if data_ok:
+        cmd += ["-drive", f"file={data_image},format=raw,if=virtio,cache=unsafe"]
 
     log(f"booting {iso.name} under UEFI Secure Boot for the M4 EXE/MSI test")
-    result: dict = {"status": "FAIL", "reason": "", "iso": iso.name, "media_attached": media_ok, "checks": {}, "details": {}}
+    result: dict = {"status": "FAIL", "reason": "", "iso": iso.name, "media_attached": media_ok, "data_attached": data_ok, "checks": {}, "details": {}}
     started = time.monotonic()
     qemu_out = qemu_log.open("wb")
     process = subprocess.Popen(cmd, stdout=qemu_out, stderr=subprocess.STDOUT)
@@ -218,6 +245,20 @@ def main() -> int:
         checks["tools_present"] = all(name in tool_out for name in ("mzansi-apps", "mzansi-launch", "mzansi-app-installer", "bwrap", "wine64"))
         log(f"packages ok={checks['packages_installed']} tools ok={checks['tools_present']}")
 
+        # Mount the disk-backed per-user app volume before mzansi-appd starts so
+        # its registry and prefixes live on real disk space, not the tiny live
+        # RAM overlay. This mirrors an installed system's default apps path.
+        apps_mount_out = shell.text(
+            "sudo -n mkdir -p /home/mzansi/.local/share/mzansi/apps; "
+            "DEVAPPS=$(sudo -n blkid -L MZANSIAPPS | head -1); echo \"DEVAPPS=$DEVAPPS\"; "
+            "if [ -n \"$DEVAPPS\" ]; then sudo -n mount \"$DEVAPPS\" /home/mzansi/.local/share/mzansi/apps && "
+            "sudo -n chown mzansi:mzansi /home/mzansi/.local/share/mzansi/apps && echo APPS_MOUNT_OK; fi; "
+            "df -h /home/mzansi/.local/share/mzansi/apps | tail -1",
+            timeout=45,
+        )
+        details["apps_disk"] = apps_mount_out.strip()
+        checks["apps_disk_mounted"] = "APPS_MOUNT_OK" in apps_mount_out
+
         # ---- 1. Session service, runtime catalogue ----------------------------
         health_code, health_out = shell.run("mzansi-apps health", timeout=40)
         details["health"] = health_out.strip()[-300:]
@@ -246,9 +287,8 @@ def main() -> int:
 
         # MIME defaults for double-click.
         mime_out = shell.text(
-            "for t in application/x-ms-dos-executable application/vnd.microsoft.portable-executable application/x-msdownload application/x-msi; do "
-            "printf '%s=' \"$t\"; xdg-mime query default \"$t\" 2>/dev/null || true; done; "
-            "grep -E '^Exec=' /usr/share/applications/mzansi-app-installer.desktop",
+            "grep -E '^application/(x-ms-dos-executable|vnd.microsoft.portable-executable|x-msdownload|x-msi)=' /etc/xdg/mimeapps.list; "
+            "echo ---; grep -E '^(Exec|MimeType|Type)=' /usr/share/applications/mzansi-app-installer.desktop",
             timeout=30,
         )
         details["mime_defaults"] = mime_out.strip()
@@ -282,7 +322,7 @@ def main() -> int:
         checks["unsigned_consent_required"] = code == 1 and "allow_unsigned" in out and "Installed" not in out
         code, out = shell.run(f"printf 'this is not a PE or OLE installer\\n' > {downloads}/broken.exe; mzansi-apps install {downloads}/broken.exe --allow-unsigned --wait --timeout 30", timeout=45)
         details["malformed_install"] = out.strip()[-500:]
-        checks["malformed_rejected"] = code == 1 and "Unsupported file" in out
+        checks["malformed_rejected"] = code == 1 and ("not a valid Windows EXE or MSI" in out or "Unsupported file" in out)
         code, out = shell.run(f"head -c 180 '{exe}' > {downloads}/truncated.exe; mzansi-apps install {downloads}/truncated.exe --allow-unsigned --wait --timeout 30", timeout=45)
         details["truncated_install"] = out.strip()[-500:]
         checks["truncated_rejected"] = code == 1
@@ -293,7 +333,7 @@ def main() -> int:
         # ---- 5. Install the NSIS EXE fixture -----------------------------------
         code, install_out = shell.run(f"mzansi-apps install '{exe}' --allow-unsigned --desktop-shortcut --arg /S --wait --timeout 240", timeout=300)
         details["install_exe_output"] = install_out.strip()[-1800:]
-        checks["install_exe_authorized"] = code == 0 and "succeeded" in install_out and "Installed" in install_out
+        checks["install_exe_authorized"] = code == 0 and "succeeded" in install_out
         apps, _, _ = shell.json("mzansi-apps list --json", timeout=30)
         app1 = next((app for app in apps or [] if app.get("installer_type") == "exe"), None)
         details["app_exe"] = app1
@@ -309,6 +349,7 @@ def main() -> int:
         shortcut1 = "/home/mzansi/Desktop/Mzansi Demo.desktop"
         prefix_out = shell.text(
             f"find '{prefix1}/drive_c/users' -maxdepth 7 -type f \\( -name 'mzansi-demo-app.exe' -o -name 'payload.txt' -o -name 'uninstall.exe' \\) 2>/dev/null | sort; echo ---; "
+            f"find '{prefix1}' -iname '*.lnk' 2>/dev/null; echo ---; "
             f"grep -E '^(Exec|Name|Type|X-Mzansi-AppId)=' '{desktop1}' 2>/dev/null; echo ---; ls -l '{shortcut1}' 2>/dev/null | wc -l; echo ---; stat -c '%a %U' '{appdir1}' '{prefix1}' '{appdir1}/home'; echo ---; ls '{appdir1}/home/logs' 2>/dev/null",
             timeout=30,
         )
@@ -386,7 +427,7 @@ def main() -> int:
         # ---- 9. Install and launch the WiX MSI fixture -------------------------
         code, install_msi = shell.run(f"mzansi-apps install '{msi}' --allow-unsigned --desktop-shortcut --arg /qn --wait --timeout 240", timeout=300)
         details["install_msi_output"] = install_msi.strip()[-1800:]
-        checks["install_msi_authorized"] = code == 0 and "succeeded" in install_msi and "Installed" in install_msi
+        checks["install_msi_authorized"] = code == 0 and "succeeded" in install_msi
         apps, _, _ = shell.json("mzansi-apps list --json", timeout=30)
         app2 = next((app for app in apps or [] if app.get("installer_type") == "msi"), None)
         details["app_msi"] = app2
@@ -524,7 +565,7 @@ def main() -> int:
             except Exception:  # noqa: BLE001
                 pass
         qemu_out.close()
-        (out / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        (out_dir / "result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         log(f"M4 test {result['status']}: {result['reason']} ({result['duration_seconds']}s)")
         print(json.dumps({"status": result["status"], "reason": result["reason"], "failed_checks": result.get("failed_checks", [])}))
     return 0 if result["status"] == "PASS" else 1

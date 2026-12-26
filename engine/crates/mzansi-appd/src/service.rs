@@ -1520,11 +1520,23 @@ fn file_stem_name(file_name: &str) -> String {
         .strip_suffix("-setup")
         .or_else(|| lower.strip_suffix("_setup"))
         .or_else(|| lower.strip_suffix("-installer"))
-        .unwrap_or(&stem);
-    if trimmed.is_empty() {
+        .or_else(|| lower.strip_suffix("_installer"))
+        .unwrap_or(&lower);
+    let words: Vec<String> = trimmed
+        .split(['-', '_', ' '])
+        .filter(|word| !word.is_empty())
+        .map(|word| {
+            let mut chars = word.chars();
+            match chars.next() {
+                Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+                None => String::new(),
+            }
+        })
+        .collect();
+    if words.is_empty() {
         "Windows Application".to_string()
     } else {
-        trimmed.to_string()
+        words.join(" ")
     }
 }
 
