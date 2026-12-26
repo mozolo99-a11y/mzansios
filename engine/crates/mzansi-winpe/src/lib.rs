@@ -135,6 +135,19 @@ impl Subsystem {
     }
 }
 
+/// One entry of the PE attribute certificate table (WIN_CERTIFICATE).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct WinCertificate {
+    /// Total entry length in bytes (including the 8-byte header).
+    pub length: u32,
+    /// WIN_CERT_REVISION value (`0x0100` legacy, `0x0200` current).
+    pub revision: u16,
+    /// WIN_CERT_TYPE value (`0x0001` X.509, `0x0002` PKCS#7 SignedData).
+    pub certificate_type: u16,
+    /// Whether this entry carries a PKCS#7 SignedData blob (Authenticode).
+    pub is_pkcs7_signed_data: bool,
+}
+
 /// One section header.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct SectionInfo {
@@ -357,6 +370,47 @@ pub fn parse_pe(data: &[u8]) -> Result<PeInfo, PeError> {
         image_base,
         entry_point_rva,
     })
+}
+
+/// Parse the WIN_CERTIFICATE entries of the attribute certificate table.
+///
+/// This only decodes the outer table structure (bounded, at most 32 entries);
+/// the PKCS#7 payload is not parsed or cryptographically verified here.
+pub fn parse_certificate_table(data: &[u8], pe: &PeInfo) -> Result<Vec<WinCertificate>, PeError> {
+    let Some((offset, size)) = pe.certificate_table else {
+        return Ok(Vec::new());
+    };
+    let start = usize::try_from(offset).map_err(|_| PeError::Truncated("certificate table"))?;
+    let size = usize::try_from(size).map_err(|_| PeError::Truncated("certificate table"))?;
+    if size == 0 {
+        return Ok(Vec::new());
+    }
+    let end = start.checked_add(size).ok_or(PeError::Truncated("certificate table"))?;
+    let table = data.get(start..end).ok_or(PeError::Truncated("certificate table"))?;
+    let mut entries = Vec::new();
+    let mut cursor = 0_usize;
+    while cursor + 8 <= table.len() && entries.len() < 32 {
+        let length = read_u32(table, cursor).ok_or(PeError::Truncated("certificate entry"))?;
+        if length == 0 {
+            break; // zero padding after the last entry
+        }
+        let length_usize = usize::try_from(length).map_err(|_| PeError::Truncated("certificate entry"))?;
+        if length_usize < 8 || cursor.checked_add(length_usize).is_none_or(|entry_end| entry_end > table.len()) {
+            return Err(PeError::Truncated("certificate entry"));
+        }
+        let revision = read_u16(table, cursor + 4).ok_or(PeError::Truncated("certificate entry"))?;
+        let certificate_type = read_u16(table, cursor + 6).ok_or(PeError::Truncated("certificate entry"))?;
+        entries.push(WinCertificate {
+            length,
+            revision,
+            certificate_type,
+            is_pkcs7_signed_data: certificate_type == 0x0002,
+        });
+        // WIN_CERTIFICATE entries are padded to 8-byte boundaries.
+        let advance = length_usize.checked_add(7).map(|value| value & !7).ok_or(PeError::Truncated("certificate entry"))?;
+        cursor = cursor.checked_add(advance.max(8)).ok_or(PeError::Truncated("certificate entry"))?;
+    }
+    Ok(entries)
 }
 
 fn contains_ascii(haystack: &[u8], needle: &[u8]) -> bool {
@@ -590,6 +644,46 @@ mod tests {
         assert_eq!(unknown.installer_hint, InstallerHint::Unknown);
         assert!(!unknown.is_ole_compound);
         assert!(unknown.pe.is_none());
+    }
+
+    #[test]
+    fn parses_attribute_certificate_table_entries() {
+        let mut data = build_pe(0x8664, true, 2, false, true, b"");
+        let pe = parse_pe(&data).expect("PE with certificate directory");
+        let (offset, size) = pe.certificate_table.expect("certificate table");
+        assert_eq!(offset as usize, data.len() + 64);
+        assert_eq!(size, 128);
+        data.extend_from_slice(&[0_u8; 64]); // reach the declared certificate offset
+        let mut table = [0_u8; 128];
+        // Entry 1: PKCS#7 SignedData, length 48, revision 0x0200, type 0x0002.
+        table[0..4].copy_from_slice(&48_u32.to_le_bytes());
+        table[4..6].copy_from_slice(&0x0200_u16.to_le_bytes());
+        table[6..8].copy_from_slice(&0x0002_u16.to_le_bytes());
+        // Entry 2 at offset 48: X.509, length 16, revision 0x0100, type 0x0001.
+        table[48..52].copy_from_slice(&16_u32.to_le_bytes());
+        table[52..54].copy_from_slice(&0x0100_u16.to_le_bytes());
+        table[54..56].copy_from_slice(&0x0001_u16.to_le_bytes());
+        data.extend_from_slice(&table);
+        let entries = parse_certificate_table(&data, &pe).expect("certificate entries");
+        assert_eq!(entries.len(), 2);
+        assert_eq!(entries[0].length, 48);
+        assert_eq!(entries[0].revision, 0x0200);
+        assert!(entries[0].is_pkcs7_signed_data);
+        assert_eq!(entries[1].length, 16);
+        assert!(!entries[1].is_pkcs7_signed_data);
+
+        // A truncated certificate table or malformed entry length fails cleanly.
+        let short = &data[..data.len() - 16];
+        assert!(matches!(parse_certificate_table(short, &pe), Err(PeError::Truncated(_))));
+        let mut bad = data.clone();
+        let table_start = offset as usize;
+        bad[table_start..table_start + 4].copy_from_slice(&4_u32.to_le_bytes());
+        assert!(matches!(parse_certificate_table(&bad, &pe), Err(PeError::Truncated(_))));
+
+        // Signed-less images return an empty list.
+        let unsigned = build_pe(0x8664, true, 2, false, false, b"");
+        let unsigned_pe = parse_pe(&unsigned).unwrap();
+        assert!(parse_certificate_table(&unsigned, &unsigned_pe).unwrap().is_empty());
     }
 
     #[test]

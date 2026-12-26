@@ -9,6 +9,7 @@ members = [
     "crates/mzansi-cli",
     "crates/mzansi-winpe",
     "crates/mzansi-msi",
+    "crates/mzansi-sandbox",
 ]
 
 [workspace.package]

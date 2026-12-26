@@ -27,7 +27,7 @@ Parser tests validate the fixtures directly:
 
 | Spike | Status | Notes |
 | --- | --- | --- |
-| (a) Bubblewrap + AppArmor + systemd user scope + Wine 10 on Plasma Wayland/X11 | **Pending** | Ubuntu 26.04 archive provides `wine64`/`libwine` 10.0, `bubblewrap` 0.11.1, `xdg-dbus-proxy` 0.1.7; `wine32` is not available in the archive, so 32-bit x86 installers depend on Wine's WoW64 support and must be proven in the spike before any x86 compatibility claim. Needs a Wine-enabled M4 ISO and a live-session test. |
+| (a) Bubblewrap + AppArmor + systemd user scope + Wine 10 on Plasma Wayland/X11 | **Host-level PASS; VM pending** | Host spike: Wine 10 `wine64` (experimental WoW64) ran the 32-bit NSIS EXE and 64-bit `msiexec` MSI silently inside `bwrap --unshare-all --unshare-net` with no host home/root visible and network denied (see `docs/testing/evidence/m4/spike-notes.md`). Live ISO run as the desktop user inside a `systemd-run --user` scope with AppArmor, Plasma Wayland, GUI wizard and cancellation is still pending; `wine32` is not in the archive so x86 depends on WoW64. |
 | (b) NSIS/WiX fixture observation and discovery | **Partially done** | Real NSIS EXE and wixl MSI fixtures build reproducibly; `mzansi-winpe`/`mzansi-msi` recognise them. Installer *execution* and prefix discovery under Wine are still pending. |
 | (c) Embedded Authenticode vs catalog-signed MSI verification | **Not started** | `mzansi-winpe` reports certificate-table presence only; verification is not implemented and no claim is made. |
 | (d) Icon/metadata extraction | **Partially done** | MSI SummaryInformation metadata and PE headers/importer hints are parsed; `.lnk` and icon extraction are not implemented. |

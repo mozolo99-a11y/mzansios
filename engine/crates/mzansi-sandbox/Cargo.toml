@@ -1,0 +1,13 @@
+[package]
+name = "mzansi-sandbox"
+description = "Bubblewrap sandbox invocation builder for Mzansi OS Windows-app isolation (M4.5)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true
