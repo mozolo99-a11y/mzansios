@@ -1,0 +1,58 @@
+# AppArmor profile for the Mzansi OS recovery service (mzansi-recd).
+# The service is intentionally privileged: it creates Btrfs snapshots, runs
+# restic backups/restores and writes diagnostics bundles for administrators
+# after polkit authorization. Account secrets and other Mzansi service state
+# remain denied; entries read for backups are written by restic/tar children
+# inherited into this profile. Tightening with child profiles is tracked for
+# the M7 security audit.
+abi <abi/5.0>,
+
+#include <tunables/global>
+
+profile mzansi-recd /usr/libexec/mzansi/mzansi-recd flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  unix (connect, send, receive) type=stream peer=(label=unconfined),
+  unix (send, receive) type=dgram peer=(label=unconfined),
+  dbus,
+  network,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability chown,
+  capability fsetid,
+  capability mknod,
+
+  deny /etc/shadow r,
+  deny /etc/gshadow r,
+  deny /etc/sudoers r,
+  deny /etc/sudoers.d/** r,
+  deny /root/** rwklm,
+  deny /var/lib/mzansi/secd/** rwklm,
+  deny /var/lib/mzansi/pkgd/** rwklm,
+  deny /var/lib/mzansi/apps/** rwklm,
+
+  /usr/libexec/mzansi/mzansi-recd mr,
+  /usr/lib/** mr,
+  /usr/lib64/** mr,
+  /lib/** mr,
+  /lib64/** mr,
+  /usr/** r,
+  /usr/bin/** rix,
+  /usr/sbin/** rix,
+  /usr/libexec/** rix,
+  /bin/** rix,
+  /sbin/** rix,
+  /etc/** r,
+  /home/** rwklm,
+  /var/lib/mzansi/** rwklm,
+  /mnt/** rwklm,
+  /media/** rwklm,
+  /run/media/** rwklm,
+  /run/** rwkl,
+  /proc/** r,
+  /sys/** r,
+  /dev/** rwklm,
+  /tmp/** rwklm,
+  /var/tmp/** rwklm,
+}

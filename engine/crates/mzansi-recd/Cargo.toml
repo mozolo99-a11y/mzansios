@@ -1,0 +1,28 @@
+[package]
+name = "mzansi-recd"
+description = "Mzansi OS recovery service (os.mzansi.Recovery1): Btrfs root snapshots, restic backups, diagnostics and M6 recovery hooks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "mzansi-recd"
+path = "src/main.rs"
+
+[[bin]]
+name = "mzansi-recovery"
+path = "src/bin/mzansi-recovery.rs"
+
+[dependencies]
+clap.workspace = true
+mzansi-core.workspace = true
+mzansi-ipc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true
+
+[lints]
+workspace = true

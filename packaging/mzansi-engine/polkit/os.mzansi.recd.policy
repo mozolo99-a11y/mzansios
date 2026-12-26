@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Mzansi OS</vendor>
+  <vendor_url>https://mzansi.invalid/</vendor_url>
+  <action id="os.mzansi.recd.snapshot.create">
+    <description>Create a Btrfs root snapshot</description>
+    <message>Authentication is required to create a read-only root snapshot</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.snapshot.delete">
+    <description>Delete a Btrfs root snapshot</description>
+    <message>Authentication is required to delete a root snapshot</message>
+    <icon_name>user-trash</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.backup">
+    <description>Create an encrypted backup</description>
+    <message>Authentication is required to back up files with restic</message>
+    <icon_name>document-save</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.restore">
+    <description>Restore an encrypted backup</description>
+    <message>Authentication is required to restore files from a backup</message>
+    <icon_name>document-revert</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.diagnostics">
+    <description>Create a diagnostics bundle</description>
+    <message>Authentication is required to export system diagnostics and recent boot logs</message>
+    <icon_name>utilities-system-monitor</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.boot.repair">
+    <description>Repair boot loader (validated in M6)</description>
+    <message>Authentication is required to repair the boot loader</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="os.mzansi.recd.recovery_usb">
+    <description>Create a recovery USB (validated in M6)</description>
+    <message>Authentication is required to write a recovery USB device</message>
+    <icon_name>drive-removable-media</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+</policyconfig>

@@ -58,6 +58,18 @@ override_dh_auto_install:
 	install -m 0755 build/release/mzansi debian/mzansi-cli/usr/bin/mzansi
 	printf '%s\n' 'mzansi is the command line client for the Mzansi OS system services.' 'See docs/developer/M3_SERVICES.md in the source tree for the API and commands.' > debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
 	chmod 0644 debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+	# mzansi-recd (system recovery service and CLI)
+	install -d debian/mzansi-recd/usr/libexec/mzansi debian/mzansi-recd/usr/bin \
+		debian/mzansi-recd/usr/lib/systemd/system debian/mzansi-recd/usr/share/dbus-1/system.d \
+		debian/mzansi-recd/usr/share/dbus-1/system-services debian/mzansi-recd/usr/share/polkit-1/actions \
+		debian/mzansi-recd/etc/apparmor.d
+	install -m 0755 build/release/mzansi-recd debian/mzansi-recd/usr/libexec/mzansi/mzansi-recd
+	install -m 0755 build/release/mzansi-recovery debian/mzansi-recd/usr/bin/mzansi-recovery
+	install -m 0644 units/mzansi-recd.service debian/mzansi-recd/usr/lib/systemd/system/
+	install -m 0644 dbus/os.mzansi.Recovery.conf debian/mzansi-recd/usr/share/dbus-1/system.d/
+	install -m 0644 dbus-services/os.mzansi.Recovery.service debian/mzansi-recd/usr/share/dbus-1/system-services/
+	install -m 0644 polkit/os.mzansi.recd.policy debian/mzansi-recd/usr/share/polkit-1/actions/
+	install -m 0644 apparmor/mzansi-recd debian/mzansi-recd/etc/apparmor.d/mzansi-recd
 	# mzansi-appd (per-user session service, launcher and CLI)
 	install -d debian/mzansi-appd/usr/libexec/mzansi debian/mzansi-appd/usr/bin \
 		debian/mzansi-appd/usr/lib/systemd/user debian/mzansi-appd/usr/share/dbus-1/services \

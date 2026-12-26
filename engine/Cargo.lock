@@ -745,6 +745,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mzansi-recd"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "mzansi-core",
+ "mzansi-ipc",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "mzansi-sandbox"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=os.mzansi.Recovery
+Exec=/usr/libexec/mzansi/mzansi-recd
+SystemdService=mzansi-recd.service

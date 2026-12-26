@@ -84,3 +84,7 @@ mzansi-wine-runtime
 mzansi-appd
 mzansi-app-installer
 bubblewrap
+# Mzansi OS recovery engine (M5.1): snapshots, encrypted backups, diagnostics.
+mzansi-recd
+btrfs-progs
+restic

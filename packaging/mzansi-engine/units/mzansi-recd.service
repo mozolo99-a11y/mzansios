@@ -1,0 +1,30 @@
+[Unit]
+Description=Mzansi OS Recovery Service
+Documentation=https://mzansi.invalid/docs/m5
+After=dbus.service local-fs.target
+Before=graphical.target
+ConditionPathExists=/usr/libexec/mzansi/mzansi-recd
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/mzansi/mzansi-recd
+Restart=on-failure
+RestartSec=2
+WatchdogSec=30
+NotifyAccess=main
+StateDirectory=mzansi/recd
+StateDirectoryMode=0700
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mzansi /home /mnt /media /run/media /var/tmp
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

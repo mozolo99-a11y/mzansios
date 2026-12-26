@@ -38,6 +38,16 @@ Description: Mzansi OS command line client
  Command line client for the Mzansi OS system services (health, hardware,
  security and package commands).
 
+Package: mzansi-recd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus, polkitd, btrfs-progs, restic, tar
+Description: Mzansi OS recovery service
+ System recovery service (os.mzansi.Recovery1): read-only Btrfs root
+ snapshots with an explicit user-data caveat, encrypted restic backup and
+ restore, administrator diagnostics bundles, and typed polkit-protected
+ boot-repair/recovery-USB hooks that stay disabled until M6 validation.
+ Includes the mzansi-recovery command line client.
+
 Package: mzansi-appd
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, dbus-user-session, bubblewrap, systemd

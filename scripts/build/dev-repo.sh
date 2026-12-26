@@ -157,7 +157,7 @@ build_package() {
 
     local binaries=("${pkg}")
     if [[ "${pkg}" == "mzansi-engine" ]]; then
-        binaries=("mzansi-hwd" "mzansi-secd" "mzansi-pkgd" "mzansi-cli" "mzansi-appd")
+        binaries=("mzansi-hwd" "mzansi-secd" "mzansi-pkgd" "mzansi-cli" "mzansi-appd" "mzansi-recd")
     fi
     local binary deb found
     for binary in "${binaries[@]}"; do
