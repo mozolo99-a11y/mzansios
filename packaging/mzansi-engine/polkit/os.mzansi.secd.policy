@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Mzansi OS</vendor>
+  <vendor_url>https://mzansi.invalid/</vendor_url>
+  <action id="os.mzansi.secd.firewall.enable">
+    <description>Enable the Mzansi OS firewall</description>
+    <message>Authentication is required to enable the firewall</message>
+    <icon_name>firewall</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="os.mzansi.secd.firewall.disable">
+    <description>Disable the Mzansi OS firewall</description>
+    <message>Authentication is required to turn off the firewall. Disabling the firewall leaves this computer without network connection filtering.</message>
+    <icon_name>firewall</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

@@ -1,0 +1,7 @@
+mzansi-engine (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi OS system engine packages: mzansi-hwd, mzansi-secd,
+    mzansi-pkgd and mzansi-cli with systemd units, D-Bus policies, polkit
+    actions and AppArmor profiles.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000

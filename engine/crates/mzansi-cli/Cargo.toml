@@ -6,6 +6,10 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[[bin]]
+name = "mzansi"
+path = "src/main.rs"
+
 [dependencies]
 mzansi-core.workspace = true
 mzansi-ipc.workspace = true

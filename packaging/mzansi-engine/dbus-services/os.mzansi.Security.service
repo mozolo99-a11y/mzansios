@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=os.mzansi.Security
+Exec=/usr/libexec/mzansi/mzansi-secd
+User=root
+SystemdService=mzansi-secd.service

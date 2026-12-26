@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -d debian/mzansi-testpkg/usr/share/mzansi/testpkg
+	printf 'Mzansi OS package transaction test package 0.1.0\n' > debian/mzansi-testpkg/usr/share/mzansi/testpkg/MARKER
+	chmod 0644 debian/mzansi-testpkg/usr/share/mzansi/testpkg/MARKER

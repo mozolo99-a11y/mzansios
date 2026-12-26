@@ -73,3 +73,8 @@ kate
 gwenview
 unzip
 zip
+# Mzansi OS system engine (M3): hardware, security and package services + CLI
+mzansi-hwd
+mzansi-secd
+mzansi-pkgd
+mzansi-cli

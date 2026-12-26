@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=os.mzansi.Packages
+Exec=/usr/libexec/mzansi/mzansi-pkgd
+User=root
+SystemdService=mzansi-pkgd.service

@@ -1,0 +1,6 @@
+mzansi-testpkg (0.1.0) unstable; urgency=medium
+
+  * Test package used by G3 package-transaction tests (not installed in the
+    default image).
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000

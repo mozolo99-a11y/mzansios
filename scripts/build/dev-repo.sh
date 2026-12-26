@@ -16,7 +16,7 @@ work_dir="${build_root}/repo-work"
 gnupg_home="${MZANSI_DEV_GNUPGHOME:-${HOME}/.config/mzansi/dev-gnupg}"
 key_uid="${MZANSI_DEV_KEY_UID:-Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>}"
 keyring="${work_dir}/mzansi-archive-keyring.gpg"
-packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer")
+packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer" "mzansi-engine" "mzansi-testpkg")
 
 if [[ "${EUID}" -eq 0 && "${MZANSI_ALLOW_ROOT:-0}" != "1" ]]; then
     echo "error: run dev-repo.sh as the non-root builder account (for example: su - mzansi -c '...')" >&2
@@ -123,6 +123,13 @@ build_package() {
             install -d -m 0755 "${stage}/src"
             cp -a "${repo_root}/desktop/mzansi-explorer/." "${stage}/src/"
             ;;
+        mzansi-engine)
+            # The Rust workspace is copied next to the Debian packaging tree;
+            # debian/rules builds all crates and installs the four binary packages.
+            cp -a "${repo_root}/engine/." "${stage}/"
+            ;;
+        mzansi-testpkg)
+            ;;
         *)
             echo "error: no staged build recipe for package ${pkg}" >&2
             exit 1
@@ -143,19 +150,25 @@ build_package() {
         dpkg-buildpackage -us -uc -b
     )
 
-    local deb
-    local found=0
-    for deb in "${work_dir}/pkgbuild/${pkg}_"*.deb; do
-        [[ -e "${deb}" ]] || continue
-        local letter="${pkg:0:1}"
-        install -d -m 0755 "${repo_dir}/pool/main/${letter}/${pkg}"
-        install -m 0644 "${deb}" "${repo_dir}/pool/main/${letter}/${pkg}/"
-        found=$((found + 1))
-    done
-    if [[ "${found}" -ne 1 ]]; then
-        echo "error: expected exactly one built .deb for ${pkg}, found ${found}" >&2
-        exit 1
+    local binaries=("${pkg}")
+    if [[ "${pkg}" == "mzansi-engine" ]]; then
+        binaries=("mzansi-hwd" "mzansi-secd" "mzansi-pkgd" "mzansi-cli")
     fi
+    local binary deb found
+    for binary in "${binaries[@]}"; do
+        found=0
+        for deb in "${work_dir}/pkgbuild/${binary}_"*.deb; do
+            [[ -e "${deb}" ]] || continue
+            local letter="${binary:0:1}"
+            install -d -m 0755 "${repo_dir}/pool/main/${letter}/${binary}"
+            install -m 0644 "${deb}" "${repo_dir}/pool/main/${letter}/${binary}/"
+            found=$((found + 1))
+        done
+        if [[ "${found}" -ne 1 ]]; then
+            echo "error: expected exactly one built .deb for ${binary}, found ${found}" >&2
+            exit 1
+        fi
+    done
 }
 
 for package in "${packages[@]}"; do

@@ -1420,7 +1420,7 @@ Window {
                         font.family: root.fontFamily
                         font.pixelSize: 13
                         wrapMode: Text.WordWrap
-                        visible: text.length > 0
+                        visible: text.length > 0 && backend.errorMessage.length === 0
                     }
                 }
             }

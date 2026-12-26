@@ -315,15 +315,22 @@ def main() -> int:
         shot = screenshot(qmp, out / "04-search.png")
         shots["search"] = str(shot) if shot else None
         double_click(qmp, *FIRST_RESULT_ROW)
-        time.sleep(5.0)
+        # Kate is a large KDE application and its cold start on the live VM can
+        # take several seconds, so poll for the process and its file argument.
+        ok, output = console.command(
+            "for i in $(seq 1 50); do "
+            "for p in $(pgrep -u mzansi -x kate 2>/dev/null); do "
+            "cmd=$(tr '\\0' ' ' < /proc/$p/cmdline 2>/dev/null); "
+            "case \"$cmd\" in *mzansi-plan.txt*) echo KATE_READY; echo \"$cmd\"; break 2;; esac; "
+            "done; sleep 0.5; done; echo KATE_CHECK_DONE",
+            timeout=40.0,
+        )
+        time.sleep(1.5)
         shot = screenshot(qmp, out / "05-opened-file.png")
         shots["opened_file"] = str(shot) if shot else None
-        ok, output = console.command(
-            "for p in $(pgrep -u mzansi -x kate 2>/dev/null); do tr '\\0' ' ' < /proc/$p/cmdline; echo; done"
-        )
-        kate_lines = [line for line in output.splitlines() if "kate" in line and "/proc" not in line]
+        kate_lines = [line.strip() for line in output.splitlines() if "kate" in line and "mzansi-plan.txt" in line and "/proc" not in line and "case " not in line]
         result["kate_cmdline"] = "\n".join(kate_lines)
-        result["kate_opened_file"] = any("mzansi-plan.txt" in line for line in kate_lines)
+        result["kate_opened_file"] = "KATE_READY" in output and any("mzansi-plan.txt" in line for line in kate_lines)
         log("after opening the search hit: " + (result["kate_cmdline"] or "<kate not running>"))
         console.command("pkill -u mzansi -x kate 2>/dev/null || true; echo KILLED")
         time.sleep(1.0)

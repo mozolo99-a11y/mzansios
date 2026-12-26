@@ -1,0 +1,15 @@
+Source: mzansi-testpkg
+Section: misc
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-testpkg
+Architecture: all
+Depends: ${misc:Depends}
+Description: Mzansi OS package transaction test package
+ Small marker package published in the signed local repository and installed
+ or removed by the G3 mzansi-pkgd transaction tests. It is not part of the
+ default package seed.

@@ -1,0 +1,60 @@
+#!/usr/bin/make -f
+
+export CARGO_TARGET_DIR=$(CURDIR)/build
+export CARGO_NET_RETRY=3
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	@true
+
+override_dh_auto_build:
+	if [ -d vendor ]; then \
+		mkdir -p .cargo; \
+		printf '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "vendor"\n' > .cargo/config.toml; \
+	fi
+	cargo build --release --locked --workspace
+
+override_dh_auto_test:
+	@true
+
+override_dh_auto_install:
+	# mzansi-hwd
+	install -d debian/mzansi-hwd/usr/libexec/mzansi debian/mzansi-hwd/usr/lib/systemd/system \
+		debian/mzansi-hwd/usr/share/dbus-1/system.d debian/mzansi-hwd/usr/share/dbus-1/system-services \
+		debian/mzansi-hwd/etc/apparmor.d
+	install -m 0755 build/release/mzansi-hwd debian/mzansi-hwd/usr/libexec/mzansi/mzansi-hwd
+	install -m 0644 units/mzansi-hwd.service debian/mzansi-hwd/usr/lib/systemd/system/
+	install -m 0644 dbus/os.mzansi.Hardware.conf debian/mzansi-hwd/usr/share/dbus-1/system.d/
+	install -m 0644 dbus-services/os.mzansi.Hardware.service debian/mzansi-hwd/usr/share/dbus-1/system-services/
+	install -m 0644 apparmor/mzansi-hwd debian/mzansi-hwd/etc/apparmor.d/mzansi-hwd
+	# mzansi-secd
+	install -d debian/mzansi-secd/usr/libexec/mzansi debian/mzansi-secd/usr/lib/systemd/system \
+		debian/mzansi-secd/usr/share/dbus-1/system.d debian/mzansi-secd/usr/share/dbus-1/system-services \
+		debian/mzansi-secd/usr/share/polkit-1/actions debian/mzansi-secd/etc/apparmor.d
+	install -m 0755 build/release/mzansi-secd debian/mzansi-secd/usr/libexec/mzansi/mzansi-secd
+	install -m 0644 units/mzansi-secd.service debian/mzansi-secd/usr/lib/systemd/system/
+	install -m 0644 dbus/os.mzansi.Security.conf debian/mzansi-secd/usr/share/dbus-1/system.d/
+	install -m 0644 dbus-services/os.mzansi.Security.service debian/mzansi-secd/usr/share/dbus-1/system-services/
+	install -m 0644 polkit/os.mzansi.secd.policy debian/mzansi-secd/usr/share/polkit-1/actions/
+	install -m 0644 apparmor/mzansi-secd debian/mzansi-secd/etc/apparmor.d/mzansi-secd
+	# mzansi-pkgd
+	install -d debian/mzansi-pkgd/usr/libexec/mzansi debian/mzansi-pkgd/usr/lib/systemd/system \
+		debian/mzansi-pkgd/usr/share/dbus-1/system.d debian/mzansi-pkgd/usr/share/dbus-1/system-services \
+		debian/mzansi-pkgd/usr/share/polkit-1/actions debian/mzansi-pkgd/etc/apparmor.d
+	install -m 0755 build/release/mzansi-pkgd debian/mzansi-pkgd/usr/libexec/mzansi/mzansi-pkgd
+	install -m 0644 units/mzansi-pkgd.service debian/mzansi-pkgd/usr/lib/systemd/system/
+	install -m 0644 dbus/os.mzansi.Packages.conf debian/mzansi-pkgd/usr/share/dbus-1/system.d/
+	install -m 0644 dbus-services/os.mzansi.Packages.service debian/mzansi-pkgd/usr/share/dbus-1/system-services/
+	install -m 0644 polkit/os.mzansi.pkgd.policy debian/mzansi-pkgd/usr/share/polkit-1/actions/
+	install -m 0644 apparmor/mzansi-pkgd debian/mzansi-pkgd/etc/apparmor.d/mzansi-pkgd
+	# mzansi-cli
+	install -d debian/mzansi-cli/usr/bin debian/mzansi-cli/usr/share/doc/mzansi-cli
+	install -m 0755 build/release/mzansi debian/mzansi-cli/usr/bin/mzansi
+	printf '%s\n' 'mzansi is the command line client for the Mzansi OS system services.' 'See docs/developer/M3_SERVICES.md in the source tree for the API and commands.' > debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+	chmod 0644 debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+
+override_dh_auto_clean:
+	rm -rf build .cargo/config.toml
+	dh_auto_clean

@@ -1,0 +1,30 @@
+[Unit]
+Description=Mzansi OS Package and Update Service
+Documentation=https://mzansi.invalid/docs/m3
+After=dbus.service network-online.target
+Wants=network-online.target
+Before=graphical.target
+ConditionPathExists=/usr/libexec/mzansi/mzansi-pkgd
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/mzansi/mzansi-pkgd
+Restart=on-failure
+RestartSec=2
+WatchdogSec=30
+NotifyAccess=main
+StateDirectory=mzansi/pkgd
+StateDirectoryMode=0755
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

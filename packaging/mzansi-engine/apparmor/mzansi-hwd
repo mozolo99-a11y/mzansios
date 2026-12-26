@@ -1,0 +1,59 @@
+# AppArmor profile for the Mzansi OS hardware inventory service (mzansi-hwd).
+# The service only reads /sys, /proc and a few /etc files and never writes
+# outside /run or /tmp. It needs no capabilities and only the system bus.
+abi <abi/5.0>,
+
+#include <tunables/global>
+
+profile mzansi-hwd /usr/libexec/mzansi/mzansi-hwd flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Connect to the system bus (dbus-daemon runs unconfined) and allow D-Bus.
+  unix (connect, send, receive) type=stream peer=(label=unconfined),
+  dbus,
+
+  deny /etc/shadow r,
+  deny /etc/gshadow r,
+  deny /etc/sudoers r,
+  deny /etc/sudoers.d/** r,
+  deny /root/** rwklm,
+  deny /home/** rwklm,
+  deny /var/lib/mzansi/** rwklm,
+
+  /usr/libexec/mzansi/mzansi-hwd mr,
+  /usr/lib/x86_64-linux-gnu/** mr,
+  /lib/x86_64-linux-gnu/** mr,
+  /usr/lib/locale/** r,
+  /usr/share/** r,
+  /etc/ld.so.cache r,
+  /etc/ld.so.preload r,
+  /etc/os-release r,
+  /etc/hostname r,
+  /etc/localtime r,
+  /etc/cups/printers.conf r,
+  /run/cups/printers.conf r,
+  /run/dbus/system_bus_socket rw,
+  /proc/sys/kernel/hostname r,
+  /proc/cpuinfo r,
+  /proc/meminfo r,
+  /proc/mounts r,
+  /proc/[0-9]*/mountinfo r,
+  /proc/[0-9]*/comm r,
+  /sys/devices/system/cpu/online r,
+  /sys/class/dmi/id/** r,
+  /sys/class/net/** r,
+  /sys/class/block/** r,
+  /sys/class/sound/** r,
+  /sys/class/drm/** r,
+  /sys/class/bluetooth/** r,
+  /sys/class/tpm/** r,
+  /sys/class/power_supply/** r,
+  /sys/bus/usb/devices/** r,
+  /sys/bus/pci/devices/** r,
+  /sys/firmware/efi/efivars/** r,
+  /sys/module/** r,
+  /sys/hypervisor/** r,
+  /dev/null rw,
+  /dev/urandom r,
+  /tmp/** rw,
+}

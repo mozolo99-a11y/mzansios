@@ -1,0 +1,39 @@
+Source: mzansi-engine
+Section: admin
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cargo, rustc, libc6-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-hwd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus
+Description: Mzansi OS hardware inventory service
+ Read-only hardware inventory and capability profile service (mzansi-hwd)
+ implementing os.mzansi.Hardware1 on the system bus, with fwupd delegation
+ for firmware updates, a hardened systemd unit and an AppArmor profile.
+
+Package: mzansi-secd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus, polkitd, ufw
+Description: Mzansi OS security posture service
+ Security posture service (mzansi-secd) implementing os.mzansi.Security1:
+ Secure Boot, AppArmor, UFW firewall, LUKS/crypttab and pending-update state,
+ with polkit-protected firewall enable/disable and an explicit no-antivirus
+ statement.
+
+Package: mzansi-pkgd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus, polkitd, apt
+Description: Mzansi OS package and update service
+ Package catalogue, update check and transaction service (mzansi-pkgd)
+ implementing os.mzansi.Packages1 over a controlled APT backend with polkit
+ authorization, job progress signals and persisted history.
+
+Package: mzansi-cli
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus
+Description: Mzansi OS command line client
+ Command line client for the Mzansi OS system services (health, hardware,
+ security and package commands).

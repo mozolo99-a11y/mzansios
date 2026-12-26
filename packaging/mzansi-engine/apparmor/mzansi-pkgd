@@ -1,0 +1,50 @@
+# AppArmor profile for the Mzansi OS package service (mzansi-pkgd).
+# The service drives apt-get/dpkg (inherited into this profile) to manage
+# packages, so it needs broad write access to package and system paths. The
+# profile denies account secrets, user home directories and other Mzansi
+# service state; tightening maintainer-script confinement with child profiles
+# is tracked for the M7 security audit.
+abi <abi/5.0>,
+
+#include <tunables/global>
+
+profile mzansi-pkgd /usr/libexec/mzansi/mzansi-pkgd flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  unix (connect, send, receive) type=stream peer=(label=unconfined),
+  dbus,
+  network,
+  capability,
+  mount,
+  umount,
+  pivot_root,
+  signal,
+
+  deny /etc/shadow r,
+  deny /etc/gshadow r,
+  deny /etc/sudoers r,
+  deny /etc/sudoers.d/** r,
+  deny /root/** rwklm,
+  deny /home/** rwklm,
+  deny /var/lib/mzansi/secd/** rwklm,
+
+  /usr/libexec/mzansi/mzansi-pkgd mr,
+  /usr/bin/** rix,
+  /usr/sbin/** rix,
+  /bin/** rix,
+  /sbin/** rix,
+  /usr/lib/** rm,
+  /lib/** rm,
+  /usr/share/** rwk,
+  /usr/libexec/** rix,
+  /usr/src/** r,
+  /opt/** rwk,
+  /etc/** rwk,
+  /var/** rwk,
+  /run/** rwk,
+  /proc/** r,
+  /sys/** r,
+  /dev/** rwk,
+  /tmp/** rwk,
+  /var/tmp/** rwk,
+}

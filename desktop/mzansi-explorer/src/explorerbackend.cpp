@@ -1309,10 +1309,9 @@ void ExplorerBackend::rebuildPlaces()
         }
         QString text = m_placesModel->text(index).trimmed();
         if (text.isEmpty()) {
+            // Some pseudo places (for example the bare root filesystem) have no
+            // label; use the URL's last path component and drop unlabelled entries.
             text = url.fileName();
-        }
-        if (text.isEmpty()) {
-            text = url.toDisplayString();
         }
         if (text.isEmpty()) {
             continue;
