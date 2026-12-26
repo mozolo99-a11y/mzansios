@@ -1,0 +1,23 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>data/catalog.json</file>
+        <file>icons/accessibility.png</file>
+        <file>icons/appearance.png</file>
+        <file>icons/apps.png</file>
+        <file>icons/bluetooth.png</file>
+        <file>icons/display.png</file>
+        <file>icons/hardware.png</file>
+        <file>icons/input.png</file>
+        <file>icons/mzansi.png</file>
+        <file>icons/network.png</file>
+        <file>icons/notifications.png</file>
+        <file>icons/power.png</file>
+        <file>icons/printer.png</file>
+        <file>icons/privacy.png</file>
+        <file>icons/region.png</file>
+        <file>icons/search.png</file>
+        <file>icons/sound.png</file>
+        <file>icons/users.png</file>
+    </qresource>
+</RCC>

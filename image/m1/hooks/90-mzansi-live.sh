@@ -114,7 +114,7 @@ fi
 
 # --- 3c. Default desktop shortcuts for new live users ------------------------
 install -d -m 0755 /etc/skel/Desktop
-for desktop_file in mzansi-start.desktop org.kde.dolphin.desktop org.kde.konsole.desktop systemsettings.desktop; do
+for desktop_file in mzansi-start.desktop org.kde.dolphin.desktop org.kde.konsole.desktop mzansi-settings.desktop; do
     if [[ -r "/usr/share/applications/${desktop_file}" ]]; then
         install -m 0755 "/usr/share/applications/${desktop_file}" "/etc/skel/Desktop/${desktop_file}"
     fi

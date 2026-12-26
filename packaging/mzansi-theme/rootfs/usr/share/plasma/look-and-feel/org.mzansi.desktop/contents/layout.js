@@ -19,7 +19,7 @@ panel.addWidget("org.kde.plasma.pager")
 // installed in this image (for example Discover).
 var tasks = panel.addWidget("org.kde.plasma.taskmanager")
 tasks.currentConfigGroup = ["General"]
-tasks.writeConfig("launchers", "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop")
+tasks.writeConfig("launchers", "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:mzansi-settings.desktop")
 tasks.reloadConfig()
 
 panel.addWidget("org.kde.plasma.marginsseparator")

@@ -51,6 +51,7 @@ QStringList StartBackend::defaultPinned()
     return {
         QStringLiteral("org.kde.dolphin.desktop"),
         QStringLiteral("org.kde.konsole.desktop"),
+        QStringLiteral("mzansi-settings.desktop"),
         QStringLiteral("systemsettings.desktop"),
     };
 }

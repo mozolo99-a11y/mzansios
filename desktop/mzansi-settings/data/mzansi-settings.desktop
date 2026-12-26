@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi Settings
+GenericName=System Settings
+Comment=Configure display, sound, network, appearance and Mzansi OS
+Exec=mzansi-settings
+Icon=mzansi-logo
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=settings;preferences;configuration;control;system;
+StartupNotify=true
+StartupWMClass=mzansi-settings

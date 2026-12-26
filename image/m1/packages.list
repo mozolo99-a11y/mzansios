@@ -57,5 +57,10 @@ plymouth-label
 # X11 server used by SDDM's default X11 greeter (Plasma session remains Wayland)
 xserver-xorg
 #
-# Mzansi desktop application (M2 foundation)
+# Mzansi desktop applications (M2 foundation)
 mzansi-start
+mzansi-settings
+# KDE KCM backends needed by the Mzansi Settings hub (Bluetooth, Printers, Screen Locking)
+bluedevil
+print-manager
+kde-config-screenlocker

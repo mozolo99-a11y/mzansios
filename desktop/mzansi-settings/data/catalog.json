@@ -1,0 +1,226 @@
+{
+  "groups": [
+    { "id": "system", "title": "System" },
+    { "id": "personalisation", "title": "Personalisation" },
+    { "id": "mzansi", "title": "Mzansi OS" }
+  ],
+  "pages": [
+    {
+      "id": "display",
+      "group": "system",
+      "title": "Display",
+      "subtitle": "Monitors, scaling, orientation and night light",
+      "icon": "display",
+      "keywords": "display monitor screen resolution refresh rate scaling orientation rotation night light",
+      "overview": "Arrange your monitors, choose resolution and scaling, and keep the screen comfortable at night. Changes are applied by KScreen and stay active across logins.",
+      "modules": [
+        { "id": "kcm_kscreen", "title": "Display Configuration", "description": "Arrange monitors, set resolution, refresh rate, scale, orientation and enable or disable outputs.", "keywords": "monitor screen resolution scaling refresh orientation multiple displays" },
+        { "id": "kcm_nightlight", "title": "Night Light", "description": "Warm the screen colour after sunset to reduce blue light in the evening.", "keywords": "night light blue light warmth sunset schedule" }
+      ]
+    },
+    {
+      "id": "sound",
+      "group": "system",
+      "title": "Sound",
+      "subtitle": "Output devices, input devices and volume levels",
+      "icon": "sound",
+      "keywords": "sound audio volume speaker headphones microphone input output",
+      "overview": "Choose speakers, headphones or microphones, adjust volume levels and test audio devices through PipeWire and Plasma's sound settings.",
+      "modules": [
+        { "id": "kcm_pulseaudio", "title": "Sound Devices & Volume", "description": "Select output and input devices, set volume and balance, and configure audio profiles.", "keywords": "audio volume speaker headphones microphone input output mute" }
+      ]
+    },
+    {
+      "id": "network",
+      "group": "system",
+      "title": "Network & Internet",
+      "subtitle": "Wi-Fi, wired connections, VPN and proxy",
+      "icon": "network",
+      "keywords": "network wifi wi-fi wireless wired ethernet vpn proxy connection",
+      "overview": "Connect to Wi-Fi and wired networks, manage VPN profiles and proxy settings. Connections are handled by NetworkManager through Plasma's network settings.",
+      "modules": [
+        { "id": "kcm_networkmanagement", "title": "Wi-Fi & Networking", "description": "Join wireless networks, configure wired connections, VPN profiles, proxy and connection priorities.", "keywords": "wifi wireless wired ethernet vpn proxy networkmanager connection" }
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "group": "system",
+      "title": "Bluetooth",
+      "subtitle": "Pair and manage Bluetooth devices",
+      "icon": "bluetooth",
+      "keywords": "bluetooth pair headset mouse keyboard speaker device",
+      "overview": "Turn the Bluetooth adapter on or off, pair headphones, mice, keyboards and other devices, and manage trusted devices. Settings are provided by Bluedevil over BlueZ.",
+      "modules": [
+        { "id": "kcm_bluetooth", "title": "Bluetooth Devices", "description": "Enable the adapter, pair new devices, connect or disconnect and remove paired devices.", "keywords": "bluetooth pair headset mouse keyboard speaker device adapter" }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "group": "system",
+      "title": "Keyboard",
+      "subtitle": "Layouts, key repeat and shortcuts",
+      "icon": "input",
+      "keywords": "keyboard layout input method repeat rate shortcuts keys",
+      "overview": "Add keyboard layouts, switch between them with a shortcut, tune key repeat and review or change application shortcuts.",
+      "modules": [
+        { "id": "kcm_keyboard", "title": "Keyboard", "description": "Configure layouts, switching shortcuts, key repeat delay and rate, and the numeric keypad.", "keywords": "keyboard layout language switching repeat delay rate numlock" },
+        { "id": "kcm_keys", "title": "Shortcuts", "description": "Review and customise keyboard shortcuts for Plasma, KWin and applications.", "keywords": "shortcuts hotkeys keys global bindings" }
+      ]
+    },
+    {
+      "id": "mouse",
+      "group": "system",
+      "title": "Mouse & Touchpad",
+      "subtitle": "Pointing devices, touchpad gestures and tablets",
+      "icon": "input",
+      "keywords": "mouse touchpad trackpad pointer acceleration scroll tablet game controller joystick",
+      "overview": "Tune pointer speed and scrolling, configure touchpad taps and gestures, and manage drawing tablets and game controllers.",
+      "modules": [
+        { "id": "kcm_mouse", "title": "Mouse", "description": "Set pointer speed, acceleration, handedness, scroll behaviour and button mapping.", "keywords": "mouse pointer cursor speed acceleration scroll natural handed" },
+        { "id": "kcm_touchpad", "title": "Touchpad", "description": "Configure tap-to-click, tap-and-drag, two-finger scrolling and palm detection.", "keywords": "touchpad trackpad tap click scroll gestures palm" },
+        { "id": "kcm_tablet", "title": "Drawing Tablet", "description": "Map drawing tablet areas, buttons and pressure sensitivity.", "keywords": "tablet stylus pen drawing wacom" },
+        { "id": "kcm_gamecontroller", "title": "Game Controller", "description": "Inspect connected controllers and remap their buttons and axes.", "keywords": "game controller gamepad joystick buttons axes" }
+      ]
+    },
+    {
+      "id": "printers",
+      "group": "system",
+      "title": "Printers",
+      "subtitle": "Printers, queues and printing jobs",
+      "icon": "printer",
+      "keywords": "printer print cups queue scanner",
+      "overview": "Add network or USB printers, choose drivers, pause queues and manage print jobs through the KDE printer manager backed by CUPS.",
+      "modules": [
+        { "id": "kcm_printer_manager", "title": "Printers", "description": "Add and remove printers, set the default printer, configure drivers and manage print jobs.", "keywords": "printer print cups queue driver default jobs" }
+      ]
+    },
+    {
+      "id": "users",
+      "group": "system",
+      "title": "Users",
+      "subtitle": "Accounts, passwords and sign-in",
+      "icon": "users",
+      "keywords": "users accounts account password login avatar auto login administrator profile",
+      "overview": "Manage the people who use this computer: account names, avatars, passwords, account types and automatic sign-in. Changes to other accounts require administrator authentication.",
+      "modules": [
+        { "id": "kcm_users", "title": "User Accounts", "description": "Change your account name, avatar and password; add, remove or edit other user accounts.", "keywords": "users accounts user password avatar login administrator profile" }
+      ]
+    },
+    {
+      "id": "power",
+      "group": "system",
+      "title": "Power",
+      "subtitle": "Power profiles, battery and screen locking",
+      "icon": "power",
+      "keywords": "power battery energy saving suspend hibernate screen lock lock screen",
+      "overview": "Choose how the system balances performance and battery life, set automatic suspend and screen dimming, and protect your session with screen locking.",
+      "modules": [
+        { "id": "kcm_powerdevilprofilesconfig", "title": "Power Management", "description": "Set energy saving, balanced or performance profiles, automatic suspend and battery critical actions.", "keywords": "power battery energy saving suspend hibernate dim screen profile" },
+        { "id": "kcm_screenlocker", "title": "Screen Locking", "description": "Choose when the screen locks automatically and configure lock screen appearance and shortcuts.", "keywords": "screen lock lockscreen lock screen timeout auto lock" }
+      ]
+    },
+    {
+      "id": "region",
+      "group": "system",
+      "title": "Region & Language",
+      "subtitle": "Language, formats, time zone and clock",
+      "icon": "region",
+      "keywords": "region language locale formats time zone date clock numbers currency",
+      "overview": "Set your language, regional number and date formats, time zone and the clock shown in the panel.",
+      "modules": [
+        { "id": "kcm_regionandlang", "title": "Region & Language", "description": "Choose language, regional formats, time zone, measurement units and weekday settings.", "keywords": "language region locale formats time zone numbers currency measurements" },
+        { "id": "kcm_clock", "title": "Date & Time", "description": "Set the date and time, time zone and clock display options.", "keywords": "date time clock timezone calendar" }
+      ]
+    },
+    {
+      "id": "appearance",
+      "group": "personalisation",
+      "title": "Appearance",
+      "subtitle": "Theme, colours, wallpaper, fonts and window behaviour",
+      "icon": "appearance",
+      "keywords": "appearance theme look and feel colours colors wallpaper fonts icons cursors window decoration desktop effects animations splash",
+      "overview": "Shape how Mzansi OS looks and feels: global theme, colours, wallpaper, icons, fonts, window decorations, desktop effects and animations.",
+      "modules": [
+        { "id": "kcm_lookandfeel", "title": "Global Theme", "description": "Apply a complete desktop look and feel, or reset to the Mzansi default theme.", "keywords": "global theme look and feel desktop theme overall" },
+        { "id": "kcm_colors", "title": "Colours", "description": "Choose the colour scheme used by applications and Plasma.", "keywords": "colours colors scheme palette theme accent" },
+        { "id": "kcm_desktoptheme", "title": "Plasma Style", "description": "Change the style of Plasma panels, popups and widgets.", "keywords": "plasma style widgets theme panel" },
+        { "id": "kcm_wallpaper", "title": "Wallpaper", "description": "Choose a desktop background and its positioning or slide show.", "keywords": "wallpaper background image desktop picture slide show" },
+        { "id": "kcm_icons", "title": "Icons", "description": "Choose the icon theme and adjust icon sizes.", "keywords": "icons theme size symbols" },
+        { "id": "kcm_cursortheme", "title": "Cursors", "description": "Choose pointer themes and their size.", "keywords": "cursor pointer mouse theme size" },
+        { "id": "kcm_fonts", "title": "Fonts", "description": "Choose fonts and sizes for windows, menus, toolbars and fixed-width text.", "keywords": "font text typography size family" },
+        { "id": "kcm_style", "title": "Application Style", "description": "Choose the widget style used by applications.", "keywords": "application style widgets breeze fusion" },
+        { "id": "kcm_kwindecoration", "title": "Window Decorations", "description": "Choose the title bar and window border theme and its buttons.", "keywords": "window decoration title bar border buttons theme" },
+        { "id": "kcm_kwin_effects", "title": "Desktop Effects", "description": "Enable or disable compositing effects such as blur, wobbly windows and overview.", "keywords": "desktop effects compositor animation blur" },
+        { "id": "kcm_splashscreen", "title": "Splash Screen", "description": "Choose the boot splash shown while the desktop starts.", "keywords": "splash screen boot startup loading" },
+        { "id": "kcm_animations", "title": "Animations", "description": "Control animation speed and reduce motion for accessibility or performance.", "keywords": "animations speed motion reduce effects" }
+      ]
+    },
+    {
+      "id": "notifications",
+      "group": "personalisation",
+      "title": "Notifications",
+      "subtitle": "Notification behaviour and Quick Settings layout",
+      "icon": "notifications",
+      "keywords": "notifications alerts popups do not disturb quick settings landing page",
+      "overview": "Control how applications notify you, whether popups appear, and which settings appear in the Quick Settings page opened from the panel.",
+      "modules": [
+        { "id": "kcm_notifications", "title": "Notifications", "description": "Choose notification presentation, per-application settings and the Do Not Disturb behaviour.", "keywords": "notifications alerts popups do not disturb apps" },
+        { "id": "kcm_landingpage", "title": "Quick Settings", "description": "Choose which settings and shortcuts appear on the Quick Settings page opened from the panel.", "keywords": "quick settings landing page shortcuts panel" }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "group": "personalisation",
+      "title": "Accessibility",
+      "subtitle": "Screen reader, magnifier, contrast and keyboard aids",
+      "icon": "accessibility",
+      "keywords": "accessibility screen reader magnifier zoom contrast colour blind sticky keys bounce keys",
+      "overview": "Configure assistive technologies: screen reader, magnifier, screen filtering, high contrast, sticky and bounce keys, and on-screen keyboard options.",
+      "modules": [
+        { "id": "kcm_access", "title": "Accessibility", "description": "Enable and configure the screen reader, magnifier, screen filters, keyboard and mouse aids.", "keywords": "accessibility screen reader magnifier zoom contrast colour blind sticky keys bounce keys on-screen keyboard" }
+      ]
+    },
+    {
+      "id": "apps",
+      "group": "personalisation",
+      "title": "Applications",
+      "subtitle": "Default apps, file associations and startup",
+      "icon": "apps",
+      "keywords": "applications default apps associations file types autostart startup",
+      "overview": "Choose which applications open web pages, email, files and other content, refine per-file-type associations, and manage applications that start with your session.",
+      "modules": [
+        { "id": "kcm_componentchooser", "title": "Default Applications", "description": "Choose default web browser, email client, file manager, terminal and other roles.", "keywords": "default applications browser email file manager terminal roles" },
+        { "id": "kcm_filetypes", "title": "File Associations", "description": "Choose which applications open each file type and configure the order of preference.", "keywords": "file associations types mime extensions open with" },
+        { "id": "kcm_autostart", "title": "Autostart", "description": "Choose applications and scripts that start automatically when you log in.", "keywords": "autostart startup login applications scripts" }
+      ]
+    },
+    {
+      "id": "privacy",
+      "group": "mzansi",
+      "title": "Privacy",
+      "subtitle": "Local activity, file search and feedback",
+      "icon": "privacy",
+      "kind": "privacy",
+      "keywords": "privacy recent files file search baloo feedback background services device actions activity",
+      "overview": "Review and clear recent activity, manage file indexing and choose whether to send user feedback.",
+      "notice": "Mzansi privacy controls are being built around the Mzansi security service in milestone M3. The KDE privacy settings below are live today and are not placeholders.",
+      "modules": [
+        { "id": "kcm_recentFiles", "title": "Recent Files", "description": "Review and clear the list of recently used documents and applications.", "keywords": "recent files history activity clear" },
+        { "id": "kcm_baloofile", "title": "File Search", "description": "Control the Baloo indexer that powers desktop file search, and choose which folders are indexed.", "keywords": "file search baloo index indexer folders" },
+        { "id": "kcm_feedback", "title": "User Feedback", "description": "Choose whether KDE user feedback and debugging data is sent.", "keywords": "feedback telemetry user data kde" },
+        { "id": "kcm_solid_actions", "title": "Device Actions", "description": "Choose which applications launch for removable devices and media.", "keywords": "device actions removable media auto mount actions" }
+      ]
+    },
+    {
+      "id": "about",
+      "group": "mzansi",
+      "title": "About Mzansi OS",
+      "subtitle": "Version, kernel, session and hardware",
+      "icon": "mzansi",
+      "kind": "about",
+      "keywords": "about version kernel system hardware operating system mzansi os-release",
+      "overview": "Mzansi OS is an Ubuntu 26.04 LTS based desktop distribution built around KDE Plasma and a Rust system engine. This page reports live information from the running system.",
+      "modules": []
+    }
+  ]
+}
