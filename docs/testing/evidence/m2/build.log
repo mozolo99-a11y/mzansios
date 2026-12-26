@@ -1,0 +1,229 @@
+== Step 1/2: build development packages and signed local repository (as mzansi) ==
+== Development archive key (NON-PRODUCTION) ==
+reusing existing development signing key in /home/mzansi/.config/mzansi/dev-gnupg
+development key fingerprint: 5496BACCF592110D99E679BF2225A0688ABA8EA9 (NOT a production key)
+
+== Preparing signed repository tree ==
+building mzansi-release 0.1.0
+dpkg-buildpackage: info: source package mzansi-release
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture amd64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-release'
+install -d debian/mzansi-release
+cp -a rootfs/. debian/mzansi-release/
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-release'
+   dh_installdocs
+   dh_installchangelogs
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-release' in '../mzansi-release_0.1.0_all.deb'.
+ dpkg-genbuildinfo --build=binary -O../mzansi-release_0.1.0_amd64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-release_0.1.0_amd64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+branding assets rendered into /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-theme/rootfs
+building mzansi-theme 0.1.0
+dpkg-buildpackage: info: source package mzansi-theme
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture amd64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-theme'
+install -d debian/mzansi-theme
+cp -a rootfs/. debian/mzansi-theme/
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-theme'
+   dh_installdocs
+   dh_installchangelogs
+   dh_icons
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-theme' in '../mzansi-theme_0.1.0_all.deb'.
+ dpkg-genbuildinfo --build=binary -O../mzansi-theme_0.1.0_amd64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-theme_0.1.0_amd64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+building mzansi-start 0.1.0
+dpkg-buildpackage: info: source package mzansi-start
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture amd64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+rm -rf build debian/mzansi-start
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /usr/include
+-- Configuring done (11.6s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/build
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+cmake --build build
+[1/9] Automatic MOC for target mzansi-start
+[2/9] Automatic RCC for resources.qrc
+[3/9] Building CXX object CMakeFiles/mzansi-start.dir/mzansi-start_autogen/EWIEGA46WW/qrc_resources.cpp.o
+[4/9] Building CXX object CMakeFiles/mzansi-start.dir/mzansi-start_autogen/mocs_compilation.cpp.o
+[5/9] Building CXX object CMakeFiles/mzansi-start.dir/src/desktopentry.cpp.o
+[6/9] Building CXX object CMakeFiles/mzansi-start.dir/src/themeimageprovider.cpp.o
+[7/9] Building CXX object CMakeFiles/mzansi-start.dir/src/main.cpp.o
+[8/9] Building CXX object CMakeFiles/mzansi-start.dir/src/startbackend.cpp.o
+[9/9] Linking CXX executable mzansi-start
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+DESTDIR=/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start cmake --install build
+-- Install configuration: "Release"
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/bin/mzansi-start
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/applications/mzansi-start.desktop
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/metadata.json
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents/ui
+-- Installing: /home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents/ui/main.qml
+make[1]: Leaving directory '/home/mzansi/mzansi-build/m1/repo-work/pkgbuild/mzansi-start'
+   dh_installdocs
+   dh_installchangelogs
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+f468edf33837a55df89f69010da2a2f5e76893f5
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-start' in '../mzansi-start_0.1.0_amd64.deb'.
+dpkg-deb: building package 'mzansi-start-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-start/mzansi-start-dbgsym_0.1.0_amd64.deb'.
+	Renaming mzansi-start-dbgsym_0.1.0_amd64.deb to mzansi-start-dbgsym_0.1.0_amd64.ddeb
+ dpkg-genbuildinfo --build=binary -O../mzansi-start_0.1.0_amd64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-start_0.1.0_amd64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+
+== Publishing signed APT metadata ==
+
+development repository ready: /home/mzansi/mzansi-build/m1/repo
+  suite: mzansi-stable
+  key fingerprint: 5496BACCF592110D99E679BF2225A0688ABA8EA9
+  package: main/m/mzansi-release/mzansi-release_0.1.0_all.deb
+  package: main/m/mzansi-start/mzansi-start_0.1.0_amd64.deb
+  package: main/m/mzansi-theme/mzansi-theme_0.1.0_all.deb
+
+== Step 2/2: build Mzansi OS AMD64 development ISO (as root) ==
+[07:27:34] validated inputs: version=0.1.0 arch=amd64 snapshot=20261224T000000Z commit=ff8f5751926a
+[07:27:34] repository: /home/mzansi/mzansi-build/m1/repo
+[07:27:34] reusing existing rootfs (skipping debootstrap)
+[07:27:34] === Stage: install Mzansi OS package seed from pinned snapshot + signed local repo ===
+[07:27:34] apt-update: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none apt-get update
+[07:27:54] apt-update: done (log: /home/mzansi/mzansi-build/m1/logs/01-apt-update.log)
+[07:27:54] apt-install: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::Retries=3 casper linux-image-generic locales console-setup kbd sudo ca-certificates dbus-user-session libpam-systemd polkitd pkexec network-manager systemd-resolved pipewire pipewire-pulse wireplumber alsa-ucm-conf libgl1-mesa-dri libegl-mesa0 libgles2 xwayland apparmor ufw plasma-desktop plasma-workspace plasma-session-wayland sddm sddm-theme-breeze plasma-nm plasma-pa systemsettings kscreen dolphin konsole powerdevil kde-config-gtk-style xdg-user-dirs breeze-icon-theme breeze-cursor-theme fonts-dejavu-core fonts-noto-core plymouth plymouth-label xserver-xorg
+[07:27:55] apt-install: done (log: /home/mzansi/mzansi-build/m1/logs/02-apt-install.log)
+[07:27:55] apt-install-mzansi: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::Retries=3 mzansi-start mzansi-release mzansi-theme
+[07:28:10] apt-install-mzansi: done (log: /home/mzansi/mzansi-build/m1/logs/03-apt-install-mzansi.log)
+[07:28:10] apt-install-mzansi-reinstall: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::Retries=3 --reinstall mzansi-start mzansi-release mzansi-theme
+[07:28:21] apt-install-mzansi-reinstall: done (log: /home/mzansi/mzansi-build/m1/logs/04-apt-install-mzansi-reinstall.log)
+[07:28:21] === Stage: Mzansi live configuration hook ===
+[07:28:22] live-hook: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none MZANSI_VERSION=0.1.0 MZANSI_VERSION_ID=0.1 MZANSI_EDITION=Development MZANSI_ARCH=amd64 MZANSI_UBUNTU_SERIES=resolute MZANSI_UBUNTU_SNAPSHOT=20261224T000000Z MZANSI_BUILD_DATE=2026-12-26T07:27:33Z MZANSI_BUILD_HOOKS=/opt/mzansi-build-hooks MZANSI_BUILD_OVERLAY=/opt/mzansi-build-overlay MZANSI_REPO_SUITE=mzansi-stable MZANSI_REPO_COMPONENT=main /bin/bash /opt/mzansi-build-hooks/90-mzansi-live.sh
+[07:28:57] live-hook: done (log: /home/mzansi/mzansi-build/m1/logs/05-live-hook.log)
+[07:28:57] === Stage: clean rootfs for live image ===
+[07:28:57] === Stage: collect package manifest ===
+[07:28:57] manifest contains 1046 packages
+[07:28:57] === Stage: prepare ISO tree and boot files ===
+[07:28:58] mkfs-vfat-efi: mkfs.vfat -F 16 -n MZANSIEFI /home/mzansi/mzansi-build/m1/iso/boot/grub/efi.img
+[07:28:58] mkfs-vfat-efi: done (log: /home/mzansi/mzansi-build/m1/logs/06-mkfs-vfat-efi.log)
+[07:28:59] built UEFI El Torito FAT image: efi.img (16777216 bytes)
+[07:28:59] grub-mkimage-bios: grub-mkimage -O i386-pc-eltorito -o /home/mzansi/mzansi-build/m1/iso/boot/grub/i386-pc/eltorito.img -p /boot/grub -c /home/mzansi/mzansi-build/m1/work/grub-early.cfg -d /usr/lib/grub/i386-pc biosdisk iso9660 part_gpt part_msdos normal configfile linux search search_fs_file search_label echo test all_video video video_fb vbe vga gfxterm png font gfxmenu
+[07:28:59] grub-mkimage-bios: done (log: /home/mzansi/mzansi-build/m1/logs/07-grub-mkimage-bios.log)
+[07:28:59] === Stage: build squashfs root filesystem ===
+[07:28:59] mksquashfs: mksquashfs /home/mzansi/mzansi-build/m1/rootfs /home/mzansi/mzansi-build/m1/iso/casper/filesystem.squashfs -noappend -comp zstd -Xcompression-level 15 -b 1M -processors 4 -no-progress
+[07:32:22] mksquashfs: done (log: /home/mzansi/mzansi-build/m1/logs/08-mksquashfs.log)
+[07:32:23] kernel: vmlinuz-7.0.0-56-generic; initrd: initrd.img-7.0.0-56-generic; squashfs: 1692930048 bytes; rootfs.size=3308310528
+[07:32:23] === Stage: write ISO md5sum manifest for casper-md5check ===
+[07:32:41] md5sum.txt covers 326 ISO files
+[07:32:41] === Stage: master hybrid BIOS/UEFI ISO with xorriso ===
+[07:32:41] xorriso: xorriso -as mkisofs -r -V MZANSI_OS -J -joliet-long -l -iso-level 3 --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -c boot/boot.cat -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info -eltorito-alt-boot -eltorito-platform efi -e boot/grub/efi.img -no-emul-boot -isohybrid-gpt-basdat -o /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso /home/mzansi/mzansi-build/m1/iso
+[07:32:56] xorriso: done (log: /home/mzansi/mzansi-build/m1/logs/09-xorriso.log)
+[07:32:56] === Stage: write checksums, manifests, SBOM and build info ===
+[07:33:24] ISO SHA-256: c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512
+[07:33:24] === BUILD COMPLETE ===
+[07:33:24] ISO: /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+[07:33:24] SHA-256: c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512
+[07:33:24] Artifacts: /home/mzansi/mzansi-build/m1/out
+[07:33:24] total build time: 350.4s

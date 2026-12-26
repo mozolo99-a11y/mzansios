@@ -1,6 +1,7 @@
 # Milestone 1 Test Report — AMD64 Development ISO
 
 **Date:** 2026-12-26 (UTC build date 2026-12-25)  
+**Historical note:** this report covers the M1 foundation ISO (`…20261225…`). The latest development image adds the M2 Mzansi Start desktop foundation and is documented in [`M2_TEST_REPORT.md`](M2_TEST_REPORT.md). `M1-Q1` remains open in the project status.  
 **Milestone:** M1 — Operating System Foundation  
 **Overall result:** **QEMU boot matrix PASS in all three firmware modes**; implementation complete, with one G1 evidence qualification (clean-from-empty rebuild not re-run after final fixes) and several explicitly untested items listed in section 8.  
 **Final development ISO:** `Mzansi-OS-0.1.0-dev.20261225-amd64.iso`  

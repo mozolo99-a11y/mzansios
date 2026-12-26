@@ -1,6 +1,6 @@
 # Ubuntu Foundation
 
-**Status:** Baseline selected for planning; M1 validation update (2026-12-26): Ubuntu 26.04 LTS at snapshot `20261224T000000Z` booted a Plasma 6 Wayland live image under UEFI Secure Boot, UEFI and BIOS in QEMU. See [M1 Test Report](../testing/M1_TEST_REPORT.md); the clean-from-empty rebuild qualification `M1-Q1` remains open.  
+**Status:** Baseline selected for planning; validation update (2026-12-26): Ubuntu 26.04 LTS at snapshot `20261224T000000Z` booted a Plasma 6 Wayland live image under UEFI Secure Boot, UEFI and BIOS in QEMU, and the M2 desktop-foundation image with Mzansi Start passes the boot matrix and interactive desktop test. See [M1 Test Report](../testing/M1_TEST_REPORT.md) and [M2 Test Report](../testing/M2_TEST_REPORT.md); the clean-from-empty rebuild qualification `M1-Q1` remains open.  
 **Decision record:** [ADR-0001](../adr/0001-ubuntu-2604-lts-base.md)
 
 ## 1. Base decision

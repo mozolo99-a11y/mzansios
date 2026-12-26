@@ -1,0 +1,18 @@
+[09:33:31] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for interactive Mzansi Start test
+[09:34:56] session environment: ]3008;start=fc8fa46e-dd9c-467e-83d2-a79aae4a1810;type=command;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\SESSION_ENV wayland=wayland-0 xdg=/run/user/1000 dbus=unix:path=/run/user/1000/bus
+[09:36:17] panel-click output:
+[?2004l
+]3008;start=b3aa88bd-56c3-4251-ac12-a56a666d1a0b;type=command;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\MZSTART_ALIVE
+--- mzansi-start log ---
+]3008;end=b3aa88bd-56c3-4251-ac12-a56a666d1a0b;exit=success\]3008;start=a3d3e8f9-34ab-4b86-b135-4d0fba1e8a12;type=shell;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3a7b7cbb-99a7-4411-a2ab-4a522daa21cd;type=command;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\__MZCMD_4__
+]3008;end=3a7b7cbb-99a7-4411-a2ab-4a522daa21cd;exit=success\]3008;start=a3d3e8f9-34ab-4b86-b135-4d0fba1e8a12;type=shell;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[09:36:52] after launch:
+[?2004l
+]3008;start=c2f6d4cd-f3df-4190-b699-29a782192695;type=command;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\--- procs ---
+1485 /usr/bin/dolphin
+--- start log ---
+]3008;end=c2f6d4cd-f3df-4190-b699-29a782192695;exit=success\]3008;start=a3d3e8f9-34ab-4b86-b135-4d0fba1e8a12;type=shell;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3f96c554-baa5-447b-b518-ca8a581e870c;type=command;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\__MZCMD_5__
+]3008;end=3f96c554-baa5-447b-b518-ca8a581e870c;exit=success\]3008;start=a3d3e8f9-34ab-4b86-b135-4d0fba1e8a12;type=shell;machineid=799c75ef999843ceab38589ce85fceec;user=mzansi;hostname=mzansi-live;bootid=66f80cd9-a854-4a9c-8433-a7b4fa16a9d5;pid=1056;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[09:36:53] result: PASS (Panel Start button opened Mzansi Start; search + Enter launched Dolphin) in 202.1s

@@ -1,12 +1,12 @@
-# Building the Mzansi OS M1 AMD64 Development Image
+# Building the Mzansi OS AMD64 Development Image
 
-**Status:** Current build instructions for Milestone 1 (development image), verified 2026-12-26.  
+**Status:** Current build instructions for the M1 foundation and M2 desktop-foundation development image, verified 2026-12-26.  
 **Not yet defined here:** production signing, installer ISO and recovery ISO build (Milestones 6–7).  
-**Verified results and open qualifications:** [`docs/testing/M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md).
+**Verified results and open qualifications:** [`M2_TEST_REPORT.md`](../testing/M2_TEST_REPORT.md) · [`M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md).
 
-This document describes how the M1 AMD64 development live image is built from an Ubuntu 26.04 LTS builder using only version-controlled scripts and the repository contents.
+This document describes how the AMD64 development live image is built from an Ubuntu 26.04 LTS builder using only version-controlled scripts and the repository contents.
 
-> **Verified M1 build:** from source commit `b645b7300d72dc193fd29bbab54e8a96179718ae`, the pipeline produced `Mzansi-OS-0.1.0-dev.20261225-amd64.iso` (SHA-256 `e95fc70dbb12ac11f6ee4814e11c35013adddd70bf526e196557b8df7dcffcd6`), which passed QEMU boot + live self-test in UEFI Secure Boot, UEFI and BIOS modes. The final validation build used `--reuse-rootfs`; a clean-from-empty rerun of the final scripts is the one open G1 evidence qualification (`M1-Q1`).
+> **Verified latest build (M2 desktop foundation):** from source commit `ff8f5751926ad2973cb9357afc37d1d4451cd78a`, the pipeline produced `Mzansi-OS-0.1.0-dev.20261226-amd64.iso` (SHA-256 `c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512`; 1046 packages, 1.71 GiB). It passed the QEMU boot + live self-test matrix (UEFI Secure Boot, UEFI, BIOS) and the interactive Mzansi Start test (taskbar button → menu → search `dolphin` → Enter → Dolphin running). The earlier M1 build from commit `b645b73` (`…20261225…`, SHA-256 `e95fc70d…ffcd6`) passed the same boot matrix. Both validation passes used `--reuse-rootfs`; a clean-from-empty rerun of the final scripts remains the open G1 evidence qualification (`M1-Q1`).
 
 ## 1. What the build produces
 
@@ -16,10 +16,11 @@ The build creates a **development-only** live image. It contains:
 - KDE Plasma 6 (`plasma-desktop` / `plasma-workspace` 6.6.7), SDDM and a basic desktop application set
 - a casper live session with the Mzansi live user/autologin created by casper at boot
 - original Mzansi OS development branding (Plymouth, SDDM, GRUB, Plasma look-and-feel/colour scheme, wallpaper, mark)
-- the signed local Mzansi development repository and its two M1 packages (`mzansi-release`, `mzansi-theme`)
+- the signed local Mzansi development repository and its packages: `mzansi-release`, `mzansi-theme`, and (from M2) `mzansi-start` — the custom Mzansi Start menu, its Plasma panel button and embedded original icons
+- the Mzansi panel layout, desktop shortcuts and first-login wallpaper setup
 - a development-only serial/self-test timer used by the QEMU harness
 
-It does **not** contain Calamares, Mzansi Start/Explorer/Settings, Rust services, Wine or the EXE/MSI engine. It is not a release artifact and is signed only with a clearly non-production development key.
+It does **not** contain Calamares, Mzansi Explorer, the Mzansi Settings hub or other Mzansi applications, Rust product services, Wine or the EXE/MSI engine. It is not a release artifact and is signed only with a clearly non-production development key.
 
 Artifacts are written to an out-of-tree directory (default `/home/mzansi/mzansi-build/m1/out`):
 
@@ -115,7 +116,7 @@ The Ubuntu snapshot is pinned to `20261224T000000Z` and serves `resolute`, `reso
 2. `debootstrap --variant=minbase` Ubuntu 26.04 AMD64 from the pinned snapshot into `/home/mzansi/mzansi-build/m1/rootfs`.
 3. Write Ubuntu snapshot `sources.list` entries and install the Mzansi public keyring, APT source and repository into the rootfs.
 4. Mount `/proc`, `/sys`, `/dev`, `/dev/pts`, tmpfs `/run`; run `apt-get update`; install the package seed plus `mzansi-release` and `mzansi-theme` with policy-rc.d preventing service start during install.
-5. Run `90-mzansi-live.sh` in the chroot: apply `/etc/os-release`/`/etc/issue`/`/etc/lsb-release`, hostname/hosts/locale, casper live identity, overlay, pre-apply the Mzansi Plasma look-and-feel into `/etc/skel/.config`, SDDM display-manager links, service enablement, UFW enabled flag, Plymouth theme registration (`plymouthd.conf` + `default.plymouth` alternative), development self-test timer, and rebuild the initramfs (which includes casper, Plymouth binaries/theme and the overlay module).
+5. Run `90-mzansi-live.sh` in the chroot: apply `/etc/os-release`/`/etc/issue`/`/etc/lsb-release`, hostname/hosts/locale, casper live identity, overlay, pre-apply the Mzansi Plasma look-and-feel into `/etc/skel/.config`, install the Mzansi panel layout over the `defaultPanel` template (replaces Kickoff with the Mzansi Start applet; M2 workaround documented in ADR-0009), create `/etc/skel/Desktop` shortcuts (Mzansi Start, Dolphin, Konsole, System Settings), SDDM display-manager links, service enablement, UFW enabled flag, Plymouth theme registration (`plymouthd.conf` + `default.plymouth` alternative), development self-test timer, and rebuild the initramfs (which includes casper, Plymouth binaries/theme and the overlay module).
 6. Clean the rootfs: apt lists/cache, logs, machine-id, random-seed, build-only hook/overlay files; set `/etc/resolv.conf` to the systemd-resolved stub symlink; refresh the offline repo under `/opt/mzansi/repo`.
 7. Collect the exact dpkg package manifest from the rootfs.
 8. Prepare the ISO tree: casper kernel/initrd, squashfs (`zstd`, level 15), filesystem size/manifest, `.disk/info` and `.disk/mzansi-release`.
@@ -164,13 +165,24 @@ Expected live self-test markers on the serial log:
 
 The self-test waits up to four minutes for `plasmashell` in the `mzansi` user session and checks SDDM, KWin Wayland, logind session type, NetworkManager + IPv4 address (with a short DHCP grace wait), PipeWire, WirePlumber, a sound card, Mzansi `/etc/os-release` branding and failed systemd units. It also emits coarse baseline metadata (`firmware`, `secure_boot`, guest `memory`; `boot_analyze` is currently `unavailable` because `systemd-analyze` is not present in the image). On failure it appends warning-priority journal lines and SDDM logs to the serial console.
 
-**Verified matrix (final M1 ISO, KVM, 3 GiB RAM, 2 vCPU):**
+**Verified matrix (latest M2 ISO `…20261226…` built from `ff8f575`, KVM, 3 GiB RAM, 2 vCPU):**
 
 | Mode | Result | Duration (to PASS + screenshot delay) | Guest Secure Boot |
 | --- | --- | --- | --- |
-| `uefi-sb` | PASS | 79.06 s | `secure_boot=1` |
-| `uefi` | PASS | 73.27 s | not enforcing |
-| `bios` | PASS | 80.44 s | not applicable |
+| `uefi-sb` | PASS | 67.33 s | `secure_boot=1` |
+| `uefi` | PASS | 80.64 s | not enforcing |
+| `bios` | PASS | 99.21 s | not applicable |
+
+Interactive Mzansi Start test (also on the latest M2 ISO, UEFI Secure Boot, KVM):
+
+```bash
+python3 "$REPO/tests/vm/test_start_menu.py" \
+    --iso "$ISO" --out-dir "$BUILD/start-menu-tests" --accel kvm
+```
+
+It clicks the Mzansi Start button on the taskbar via QMP absolute pointer events, confirms `mzansi-start` is running, captures the menu and search state, types `dolphin`, presses Enter, and verifies Dolphin is running afterwards (with screenshots). Latest result: **PASS** in 202.1 s. See [`M2_TEST_REPORT.md`](../testing/M2_TEST_REPORT.md).
+
+The final M1 matrix (previous ISO `…20261225…`) also passed: `uefi-sb` 79.06 s, `uefi` 73.27 s, `bios` 80.44 s.
 
 `--accel tcg` is available as a slow software-emulation fallback if KVM is unavailable; TCG timing was not measured in M1. Results, screenshots and the exact checks are in [`docs/testing/M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md) and [`docs/testing/evidence/m1/`](../testing/evidence/m1/); the project status document carries the current state.
 
@@ -186,9 +198,11 @@ python3 "$REPO/tools/mzansi_image/collect_m1_evidence.py"
 ## 6. Reproducibility notes and limits
 
 - Ubuntu package versions are pinned by snapshot timestamp; resolved versions are recorded in `package-manifest.txt` and `build-info.json`.
-- Mzansi packages are built from the working tree; the build info records the Git commit when one exists, otherwise `uncommitted`. The final M1 ISO records commit `b645b7300d72dc193fd29bbab54e8a96179718ae`; documentation/evidence updates arrived in a later commit and do not alter the image.
-- ISO timestamps and live filesystem contents include installation timestamps; the M1 image is **not claimed to be bit-for-bit reproducible** yet. A deterministic rebuild comparison is a later Milestone 1/7 task.
-- **M1-Q1 open qualification:** the final validation pass re-used the existing rootfs (`--reuse-rootfs`). A clean-from-empty end-to-end rebuild of the final scripts (which re-downloads ~1.4 GB of pinned packages) has not been repeated; closing it is required before treating G1 as unqualified.
+- Mzansi packages are built from the working tree; the build info records the Git commit when one exists, otherwise `uncommitted`. The latest M2 ISO records commit `ff8f5751926ad2973cb9357afc37d1d4451cd78a`; the M1 ISO recorded `b645b7300d72dc193fd29bbab54e8a96179718ae`. Documentation/evidence updates after a build do not alter the image.
+- `--install-packages` now installs base packages, installs the Mzansi-built packages from the local repo, and then reinstalls those Mzansi packages (`apt-get --reinstall`) so rebuilt packages with the same version are actually replaced in a reused rootfs. Without `--install-packages`, `--reuse-rootfs` does not reinstall changed `.deb`s.
+- ISO timestamps and live filesystem contents include installation timestamps; the image is **not claimed to be bit-for-bit reproducible** yet. A deterministic rebuild comparison is a later Milestone task.
+- **M1-Q1 open qualification:** both the M1 and M2 validation passes re-used an existing rootfs (`--reuse-rootfs`). A clean-from-empty end-to-end rebuild of the final scripts (which re-downloads ~1.4 GB of pinned packages) has not been repeated; closing it is required before treating G1 as unqualified.
+- Build durations vary significantly on the WSL2 host (mksquashfs stage 3–13 minutes observed); this is a host performance characteristic, not a measured release benchmark.
 - `build-info.json` records whether development key material was used; production signing is not part of M1. On a new builder the development key is regenerated, so rebuilt package metadata/signatures and ISO hashes will differ even with identical inputs.
 - The generated ISO is large (~1.7 GiB) because `linux-image-generic` pulls Ubuntu's kernel modules and hardware firmware packages. This is intentional for hardware enablement; sizing/optimisation belongs to later milestones.
 - The initramfs is currently gzip-compressed because `zstd` is not installed in the target rootfs (build-time warning from `update-initramfs`); it boots correctly. Installing `zstd` for smaller/faster initramfs is a possible follow-up, not an M1 requirement.
