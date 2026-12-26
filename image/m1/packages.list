@@ -99,6 +99,7 @@ mzansi-calamares
 # formatting, LUKS2/cryptsetup, EFI/BIOS GRUB and NVRAM tools.
 dosfstools
 squashfs-tools
+rsync
 os-prober
 cryptsetup
 cryptsetup-initramfs
