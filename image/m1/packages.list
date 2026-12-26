@@ -95,3 +95,14 @@ polkit-kde-agent-1
 # Mzansi OS installer (M6.1 prototype): Calamares config, branding and
 # offline squashfs installation. Not release-ready until G6 validation.
 mzansi-calamares
+# Installer storage/boot dependencies for the Calamares target: FAT32 ESP
+# formatting, LUKS2/cryptsetup, EFI/BIOS GRUB and NVRAM tools.
+dosfstools
+cryptsetup
+cryptsetup-initramfs
+lvm2
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+grub-pc-bin
+efibootmgr
