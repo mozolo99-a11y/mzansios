@@ -240,8 +240,9 @@ def main() -> int:
             "mkdir -p ~/Documents/Projects; printf 'Mzansi plan from the VM\\n' > ~/Documents/Projects/mzansi-plan.txt; "
             "sudo mkdir -p /root/mzansi-secret && sudo chmod 700 /root/mzansi-secret && echo top-secret | sudo tee /root/mzansi-secret/secret.txt >/dev/null; "
             "lsblk -o NAME,SIZE,LABEL,MOUNTPOINT 2>/dev/null | head -12; "
-            "MOUNT=$(findmnt -n -o TARGET /dev/sda1 2>/dev/null || true); "
-            "if [ -z \"$MOUNT\" ] && [ -b /dev/sda1 ]; then sudo mkdir -p /mnt/mzansi-usb && sudo mount /dev/sda1 /mnt/mzansi-usb 2>/dev/null && MOUNT=/mnt/mzansi-usb; fi; "
+            "DEV=$(sudo blkid -L MZANSIUSB 2>/dev/null | head -1); echo \"USB_DEV=$DEV\"; "
+            "MOUNT=$([ -n \"$DEV\" ] && findmnt -n -o TARGET \"$DEV\" 2>/dev/null || true); "
+            "if [ -z \"$MOUNT\" ] && [ -n \"$DEV\" ]; then sudo mkdir -p /mnt/mzansi-usb && sudo mount \"$DEV\" /mnt/mzansi-usb 2>/dev/null && MOUNT=/mnt/mzansi-usb; fi; "
             "echo \"USB_MOUNT=$MOUNT\"; ls \"$MOUNT\" 2>/dev/null || true",
             timeout=40.0,
         )
