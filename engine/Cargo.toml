@@ -7,6 +7,8 @@ members = [
     "crates/mzansi-secd",
     "crates/mzansi-pkgd",
     "crates/mzansi-cli",
+    "crates/mzansi-winpe",
+    "crates/mzansi-msi",
 ]
 
 [workspace.package]
