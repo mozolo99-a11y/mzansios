@@ -1,0 +1,13 @@
+[mzansi-live-hook] applied Mzansi OS 0.1.0 (Development) release identity
+[mzansi-live-hook] configured casper live identity (user=mzansi, host=mzansi-live)
+[mzansi-live-hook] applied live overlay from /opt/mzansi-build-overlay
+[mzansi-live-hook] pre-applied Plasma look-and-feel org.mzansi.desktop into /etc/skel/.config
+Synchronizing state of sddm.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable sddm
+[mzansi-live-hook] enabled SDDM display manager
+[mzansi-live-hook] default target: /usr/lib/systemd/system/graphical.target
+[mzansi-live-hook] Plymouth theme mzansi registered as default.plymouth and selected
+[mzansi-live-hook] enabled development live self-test timer
+update-initramfs: Generating /boot/initrd.img-7.0.0-56-generic
+W: No zstd in /usr/bin:/sbin:/bin, using gzip
+[mzansi-live-hook] initramfs rebuild complete

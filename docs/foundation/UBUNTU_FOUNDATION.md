@@ -1,6 +1,6 @@
 # Ubuntu Foundation
 
-**Status:** Baseline selected for planning; validation gates are listed in section 7.  
+**Status:** Baseline selected for planning; M1 validation update (2026-12-26): Ubuntu 26.04 LTS at snapshot `20261224T000000Z` booted a Plasma 6 Wayland live image under UEFI Secure Boot, UEFI and BIOS in QEMU. See [M1 Test Report](../testing/M1_TEST_REPORT.md); the clean-from-empty rebuild qualification `M1-Q1` remains open.  
 **Decision record:** [ADR-0001](../adr/0001-ubuntu-2604-lts-base.md)
 
 ## 1. Base decision
@@ -86,7 +86,7 @@ The full signing and channel design is in [ADR-0007](../adr/0007-release-signing
 
 ## 7. Validation gates before the foundation is "locked"
 
-These are Milestone 1 obligations, not completed facts:
+These were Milestone 1 obligations. The M1 test report records the evidence and the one open qualification (`M1-Q1`, clean-from-empty rebuild rerun):
 
 | Gate | What must be proven | Evidence |
 | --- | --- | --- |

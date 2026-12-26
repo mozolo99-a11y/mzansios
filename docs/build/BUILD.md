@@ -1,9 +1,12 @@
 # Building the Mzansi OS M1 AMD64 Development Image
 
-**Status:** Current build instructions for Milestone 1 (development image).  
-**Not yet defined here:** production signing, installer ISO and recovery ISO build (Milestones 6–7).
+**Status:** Current build instructions for Milestone 1 (development image), verified 2026-12-26.  
+**Not yet defined here:** production signing, installer ISO and recovery ISO build (Milestones 6–7).  
+**Verified results and open qualifications:** [`docs/testing/M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md).
 
-This document describes how the M1 AMD64 development live image is built from a clean Ubuntu 26.04 LTS builder using only version-controlled scripts and the repository contents.
+This document describes how the M1 AMD64 development live image is built from an Ubuntu 26.04 LTS builder using only version-controlled scripts and the repository contents.
+
+> **Verified M1 build:** from source commit `b645b7300d72dc193fd29bbab54e8a96179718ae`, the pipeline produced `Mzansi-OS-0.1.0-dev.20261225-amd64.iso` (SHA-256 `e95fc70dbb12ac11f6ee4814e11c35013adddd70bf526e196557b8df7dcffcd6`), which passed QEMU boot + live self-test in UEFI Secure Boot, UEFI and BIOS modes. The final validation build used `--reuse-rootfs`; a clean-from-empty rerun of the final scripts is the one open G1 evidence qualification (`M1-Q1`).
 
 ## 1. What the build produces
 
@@ -68,11 +71,19 @@ REPO="/mnt/c/MzOS/Mzansi OS"
 su - mzansi -c "bash '$REPO/scripts/build/dev-repo.sh'"
 python3 "$REPO/tools/mzansi_image/build_image.py"
 
-# Or both steps in sequence:
+# Or both steps in sequence (rebuilds the repo/packages as mzansi, then the ISO as root):
 bash "$REPO/scripts/build/run-m1-pipeline.sh"
 ```
 
-`run-m1-pipeline.sh` rebuilds the development `.deb` packages and signed local repository as `mzansi`, then runs the image builder as root. Extra arguments are passed to the image builder, for example `--reuse-rootfs`.
+`run-m1-pipeline.sh` rebuilds the development `.deb` packages and signed local repository as `mzansi`, then runs the image builder as root. Extra arguments are passed to the image builder.
+
+To add newly seeded packages to an existing rootfs without rebuilding from scratch (used during M1 when `xserver-xorg`, `plymouth-label` and `systemd-resolved` were added):
+
+```bash
+bash "$REPO/scripts/build/run-m1-pipeline.sh" --reuse-rootfs --install-packages
+```
+
+`--install-packages` requires `--reuse-rootfs`; it temporarily provides a working resolver in the chroot, runs `apt-get update`, installs the full `packages.list` plus the Mzansi packages, restores the systemd-resolved stub symlink, then re-runs the live hook/cleanup and rebuilds the ISO.
 
 ### 4.1 Inputs
 
@@ -104,13 +115,13 @@ The Ubuntu snapshot is pinned to `20261224T000000Z` and serves `resolute`, `reso
 2. `debootstrap --variant=minbase` Ubuntu 26.04 AMD64 from the pinned snapshot into `/home/mzansi/mzansi-build/m1/rootfs`.
 3. Write Ubuntu snapshot `sources.list` entries and install the Mzansi public keyring, APT source and repository into the rootfs.
 4. Mount `/proc`, `/sys`, `/dev`, `/dev/pts`, tmpfs `/run`; run `apt-get update`; install the package seed plus `mzansi-release` and `mzansi-theme` with policy-rc.d preventing service start during install.
-5. Run `90-mzansi-live.sh` in the chroot: apply `/etc/os-release`/`/etc/issue`/`/etc/lsb-release`, hostname/hosts, casper live identity, overlay, SDDM display-manager links, service enablement, UFW enabled flag, Plymouth theme, development self-test timer, and rebuild the initramfs (which includes casper).
+5. Run `90-mzansi-live.sh` in the chroot: apply `/etc/os-release`/`/etc/issue`/`/etc/lsb-release`, hostname/hosts/locale, casper live identity, overlay, pre-apply the Mzansi Plasma look-and-feel into `/etc/skel/.config`, SDDM display-manager links, service enablement, UFW enabled flag, Plymouth theme registration (`plymouthd.conf` + `default.plymouth` alternative), development self-test timer, and rebuild the initramfs (which includes casper, Plymouth binaries/theme and the overlay module).
 6. Clean the rootfs: apt lists/cache, logs, machine-id, random-seed, build-only hook/overlay files; set `/etc/resolv.conf` to the systemd-resolved stub symlink; refresh the offline repo under `/opt/mzansi/repo`.
 7. Collect the exact dpkg package manifest from the rootfs.
 8. Prepare the ISO tree: casper kernel/initrd, squashfs (`zstd`, level 15), filesystem size/manifest, `.disk/info` and `.disk/mzansi-release`.
-9. Boot files: UEFI uses Canonical-signed shim (`BOOTX64.EFI`) and Canonical-signed GRUB (`grubx64.efi`) with copies of `grub.cfg` under `/EFI/BOOT`, `/EFI/ubuntu` and `/boot/grub`; BIOS uses a generated `i386-pc-eltorito` GRUB image with an embedded early config that finds `/.disk/mzansi-release` and loads `/boot/grub/grub.cfg`.
-10. Master the hybrid ISO with xorriso (`--grub2-mbr`, El Torito BIOS and EFI entries, GPT hybrid).
-11. Emit `package-manifest.txt`, `sbom.spdx.json`, `build-info.json`, `SHA256SUMS`.
+9. Boot files: UEFI uses a FAT16 El Torito image (`boot/grub/efi.img`) containing Canonical-signed shim (`EFI/BOOT/BOOTX64.EFI`), Canonical-signed GRUB (`grubx64.efi`), config copies and MOK manager; Canonical-signed GRUB, config copies and the Ubuntu `x86_64-efi` modules are also placed in the ISO9660 tree at `/EFI/ubuntu`. BIOS uses a generated `i386-pc-eltorito` GRUB image with an embedded early config that finds `/.disk/mzansi-release` and loads `/boot/grub/grub.cfg`. `grub.cfg` starts with the same marker search so paths resolve when loaded from the FAT image.
+10. Write `/md5sum.txt` over the ISO tree so `casper-md5check.service` passes, then master the hybrid ISO with xorriso (`--grub2-mbr`, El Torito BIOS and UEFI entries, GPT hybrid, explicit `-eltorito-platform efi`).
+11. Emit `/md5sum.txt`-consistent ISO, `package-manifest.txt`, `sbom.spdx.json`, `build-info.json`, `SHA256SUMS`.
 
 If any stage fails, the builder exits non-zero and prints the tail of the failing step log. Logs are retained under `<build-root>/logs/`.
 
@@ -151,17 +162,37 @@ Expected live self-test markers on the serial log:
 - `MZANSI_SELFTEST_CHECK <name>=PASS|FAIL <detail>`
 - `MZANSI_SELFTEST_DONE status=PASS checks_failed=0`
 
-The self-test waits up to four minutes for `plasmashell` in the `mzansi` user session and checks SDDM, KWin Wayland, logind session type, NetworkManager + IPv4 address, PipeWire, WirePlumber, a sound card, Mzansi `/etc/os-release` branding and failed systemd units.
+The self-test waits up to four minutes for `plasmashell` in the `mzansi` user session and checks SDDM, KWin Wayland, logind session type, NetworkManager + IPv4 address (with a short DHCP grace wait), PipeWire, WirePlumber, a sound card, Mzansi `/etc/os-release` branding and failed systemd units. It also emits coarse baseline metadata (`firmware`, `secure_boot`, guest `memory`; `boot_analyze` is currently `unavailable` because `systemd-analyze` is not present in the image). On failure it appends warning-priority journal lines and SDDM logs to the serial console.
 
-`--accel tcg` is available as a slow software-emulation fallback if KVM is unavailable. Recorded results and interpretations live in `docs/testing/M1_TEST_REPORT.md`; the latest verified results are summarised in the project status document.
+**Verified matrix (final M1 ISO, KVM, 3 GiB RAM, 2 vCPU):**
+
+| Mode | Result | Duration (to PASS + screenshot delay) | Guest Secure Boot |
+| --- | --- | --- | --- |
+| `uefi-sb` | PASS | 79.06 s | `secure_boot=1` |
+| `uefi` | PASS | 73.27 s | not enforcing |
+| `bios` | PASS | 80.44 s | not applicable |
+
+`--accel tcg` is available as a slow software-emulation fallback if KVM is unavailable; TCG timing was not measured in M1. Results, screenshots and the exact checks are in [`docs/testing/M1_TEST_REPORT.md`](../testing/M1_TEST_REPORT.md) and [`docs/testing/evidence/m1/`](../testing/evidence/m1/); the project status document carries the current state.
+
+Artifact validation and evidence collection:
+
+```bash
+python3 "$REPO/tools/mzansi_image/verify_artifacts.py" "$BUILD/out"
+python3 "$REPO/tools/mzansi_image/collect_m1_evidence.py"
+```
+
+`verify_artifacts.py` checks checksums, build-info consistency, package/SBOM counts, ISO9660 magic and both El Torito boot images. It intentionally fails if `source_commit` is `uncommitted` or the key status does not say `NON-PRODUCTION`.
 
 ## 6. Reproducibility notes and limits
 
 - Ubuntu package versions are pinned by snapshot timestamp; resolved versions are recorded in `package-manifest.txt` and `build-info.json`.
-- Mzansi packages are built from the working tree; the build info records the Git commit when one exists, otherwise `uncommitted`.
+- Mzansi packages are built from the working tree; the build info records the Git commit when one exists, otherwise `uncommitted`. The final M1 ISO records commit `b645b7300d72dc193fd29bbab54e8a96179718ae`; documentation/evidence updates arrived in a later commit and do not alter the image.
 - ISO timestamps and live filesystem contents include installation timestamps; the M1 image is **not claimed to be bit-for-bit reproducible** yet. A deterministic rebuild comparison is a later Milestone 1/7 task.
-- `build-info.json` records whether development key material was used; production signing is not part of M1.
-- The generated ISO is large because `linux-image-generic` pulls Ubuntu's hardware firmware packages. This is intentional for hardware enablement; sizing/optimisation belongs to later milestones.
+- **M1-Q1 open qualification:** the final validation pass re-used the existing rootfs (`--reuse-rootfs`). A clean-from-empty end-to-end rebuild of the final scripts (which re-downloads ~1.4 GB of pinned packages) has not been repeated; closing it is required before treating G1 as unqualified.
+- `build-info.json` records whether development key material was used; production signing is not part of M1. On a new builder the development key is regenerated, so rebuilt package metadata/signatures and ISO hashes will differ even with identical inputs.
+- The generated ISO is large (~1.7 GiB) because `linux-image-generic` pulls Ubuntu's kernel modules and hardware firmware packages. This is intentional for hardware enablement; sizing/optimisation belongs to later milestones.
+- The initramfs is currently gzip-compressed because `zstd` is not installed in the target rootfs (build-time warning from `update-initramfs`); it boots correctly. Installing `zstd` for smaller/faster initramfs is a possible follow-up, not an M1 requirement.
+- Non-fatal boot log noise: casper's apt cache refresh may warn while DNS is not yet available; PipeWire/WirePlumber log absent optional RTKit/snapd services; SDDM logs a harmless `utmpx` warning; the development self-test timer is included only for automated validation.
 
 ## 7. Troubleshooting
 

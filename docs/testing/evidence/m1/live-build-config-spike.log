@@ -1,0 +1,3 @@
+[2026-12-26 00:16:55] lb_config --mode ubuntu --distribution resolute --archive-areas main universe restricted multiverse --binary-images iso-hybrid --bootloader grub2 --debian-installer none --iso-application Mzansi OS --iso-preparer Mzansi OS --iso-publisher Mzansi OS --iso-volume MZANSI_OS --checksums sha256 --memtest none
+[1;37mP[0m: Considering defaults defined in /etc/live/build.conf
+P: Creating config tree for a ubuntu/amd64 system

@@ -2,12 +2,15 @@
 
 **Status:** M1 seed. Not a legal clearance. The full package-level license audit is a Milestone 7 gate (G7).
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 The M1 build emits `sbom.spdx.json` from the installed dpkg database. Every package is
 listed with its exact version, architecture and package URL. License fields in that
 machine-generated SBOM are deliberately `NOASSERTION` until each package's
 `/usr/share/doc/<package>/copyright` is reviewed and mapped to an SPDX expression.
+
+The final M1 development image contains **1045 installed packages**; its SBOM has 1046
+entries (the ISO plus 1045 packages): [`sbom.spdx.json`](../testing/evidence/m1/sbom.spdx.json).
 
 ## 1. Mzansi-original material
 
@@ -36,6 +39,8 @@ verified against the exact installed versions and copyright files during the G7 
 | Qt 6 | Ubuntu archive | LGPL-3.0-only with Qt Company exceptions and/or GPL-3.0; some modules have other licenses | Dynamic linking via Ubuntu packages; verify LGPL relinking/source obligations and Qt trademarks. |
 | Mesa / graphics stack | Ubuntu archive | MIT-style and other permissive licenses, plus vendor components | Verify per package; no proprietary GPU drivers are added in M1. |
 | NetworkManager | Ubuntu archive | GPL-2.0-or-later and LGPL-2.1-or-later components | Unmodified Ubuntu package. |
+| systemd-resolved | Ubuntu archive (`systemd` source) | LGPL-2.1-or-later | Unmodified Ubuntu package; part of the systemd row above. |
+| X.Org / Xserver | Ubuntu archive (`xserver-xorg`, `xserver-xorg-core`, drivers) | MIT-style / X11 and other permissive licenses, plus per-driver licenses | Used for SDDM's default X11 greeter; the Plasma session remains Wayland. Unmodified Ubuntu packages. |
 | PipeWire / WirePlumber | Ubuntu archive | MIT / permissive (verify per package) | Unmodified Ubuntu package. |
 | casper | Ubuntu archive | GPL-3.0-or-later (verify) | Canonical live-boot tooling; unmodified package. Mzansi ships its own `/etc/casper.conf` and live identity. |
 | GRUB 2 | Ubuntu archive; signed EFI binaries | GPL-3.0-or-later | Canonical/Microsoft-signed binaries redistributed unmodified via Ubuntu packages; source from Ubuntu. |

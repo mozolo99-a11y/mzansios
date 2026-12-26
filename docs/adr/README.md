@@ -20,7 +20,7 @@ Architecture Decision Records (ADRs) capture decisions that are costly to revers
 | [0003](0003-rust-system-engine-topology.md) | Rust workspace, toolchain and service topology | Accepted for planning |
 | [0004](0004-dbus-polkit-privilege-boundary.md) | D-Bus + polkit privilege boundary and no shell from QML | Accepted for planning |
 | [0005](0005-wine-per-app-isolation.md) | Signed Wine runtimes with per-application sandboxed prefixes | Accepted for planning |
-| [0006](0006-image-build-pipeline.md) | Automated Linux image pipeline with pinned inputs | Proposed — gate G1 |
+| [0006](0006-image-build-pipeline.md) | Automated Linux image pipeline with pinned inputs | Accepted — direct pipeline selected at G1 |
 | [0007](0007-release-signing-and-channels.md) | Signed repositories, release channels and artifact policy | Accepted for planning |
 | [0008](0008-arm64-separate-milestone.md) | ARM64 as a separate build, compatibility and validation track | Accepted for planning |
 

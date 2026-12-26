@@ -1,0 +1,31 @@
+[23:58:03] validated inputs: version=0.1.0 arch=amd64 snapshot=20261224T000000Z commit=b645b7300d72
+[23:58:03] repository: /home/mzansi/mzansi-build/m1/repo
+[23:58:03] reusing existing rootfs (skipping debootstrap)
+[23:58:04] === Stage: Mzansi live configuration hook ===
+[23:58:04] live-hook: chroot /home/mzansi/mzansi-build/m1/rootfs /usr/bin/env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive LC_ALL=C LANG=C APT_LISTCHANGES_FRONTEND=none MZANSI_VERSION=0.1.0 MZANSI_VERSION_ID=0.1 MZANSI_EDITION=Development MZANSI_ARCH=amd64 MZANSI_UBUNTU_SERIES=resolute MZANSI_UBUNTU_SNAPSHOT=20261224T000000Z MZANSI_BUILD_DATE=2026-12-25T23:58:03Z MZANSI_BUILD_HOOKS=/opt/mzansi-build-hooks MZANSI_BUILD_OVERLAY=/opt/mzansi-build-overlay MZANSI_REPO_SUITE=mzansi-stable MZANSI_REPO_COMPONENT=main /bin/bash /opt/mzansi-build-hooks/90-mzansi-live.sh
+[23:58:38] live-hook: done (log: /home/mzansi/mzansi-build/m1/logs/01-live-hook.log)
+[23:58:38] === Stage: clean rootfs for live image ===
+[23:58:38] === Stage: collect package manifest ===
+[23:58:38] manifest contains 1045 packages
+[23:58:38] === Stage: prepare ISO tree and boot files ===
+[23:58:39] mkfs-vfat-efi: mkfs.vfat -F 16 -n MZANSIEFI /home/mzansi/mzansi-build/m1/iso/boot/grub/efi.img
+[23:58:39] mkfs-vfat-efi: done (log: /home/mzansi/mzansi-build/m1/logs/02-mkfs-vfat-efi.log)
+[23:58:39] built UEFI El Torito FAT image: efi.img (16777216 bytes)
+[23:58:39] grub-mkimage-bios: grub-mkimage -O i386-pc-eltorito -o /home/mzansi/mzansi-build/m1/iso/boot/grub/i386-pc/eltorito.img -p /boot/grub -c /home/mzansi/mzansi-build/m1/work/grub-early.cfg -d /usr/lib/grub/i386-pc biosdisk iso9660 part_gpt part_msdos normal configfile linux search search_fs_file search_label echo test all_video video video_fb vbe vga gfxterm png font gfxmenu
+[23:58:40] grub-mkimage-bios: done (log: /home/mzansi/mzansi-build/m1/logs/03-grub-mkimage-bios.log)
+[23:58:40] === Stage: build squashfs root filesystem ===
+[23:58:40] mksquashfs: mksquashfs /home/mzansi/mzansi-build/m1/rootfs /home/mzansi/mzansi-build/m1/iso/casper/filesystem.squashfs -noappend -comp zstd -Xcompression-level 15 -b 1M -processors 4 -no-progress
+[00:01:53] mksquashfs: done (log: /home/mzansi/mzansi-build/m1/logs/04-mksquashfs.log)
+[00:01:54] kernel: vmlinuz-7.0.0-56-generic; initrd: initrd.img-7.0.0-56-generic; squashfs: 1692803072 bytes; rootfs.size=3307982848
+[00:01:54] === Stage: write ISO md5sum manifest for casper-md5check ===
+[00:02:08] md5sum.txt covers 326 ISO files
+[00:02:08] === Stage: master hybrid BIOS/UEFI ISO with xorriso ===
+[00:02:08] xorriso: xorriso -as mkisofs -r -V MZANSI_OS -J -joliet-long -l -iso-level 3 --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -c boot/boot.cat -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info -eltorito-alt-boot -eltorito-platform efi -e boot/grub/efi.img -no-emul-boot -isohybrid-gpt-basdat -o /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261225-amd64.iso /home/mzansi/mzansi-build/m1/iso
+[00:02:19] xorriso: done (log: /home/mzansi/mzansi-build/m1/logs/05-xorriso.log)
+[00:02:19] === Stage: write checksums, manifests, SBOM and build info ===
+[00:02:41] ISO SHA-256: e95fc70dbb12ac11f6ee4814e11c35013adddd70bf526e196557b8df7dcffcd6
+[00:02:41] === BUILD COMPLETE ===
+[00:02:41] ISO: /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261225-amd64.iso
+[00:02:41] SHA-256: e95fc70dbb12ac11f6ee4814e11c35013adddd70bf526e196557b8df7dcffcd6
+[00:02:41] Artifacts: /home/mzansi/mzansi-build/m1/out
+[00:02:41] total build time: 278.2s
