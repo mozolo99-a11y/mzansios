@@ -152,7 +152,6 @@ impl ScopeRunner for SystemdScopeRunner {
                 "--user",
                 "--scope",
                 "--quiet",
-                "--collect",
                 &format!("--unit={}", request.unit),
                 "--description=Mzansi OS sandboxed application",
                 "--",

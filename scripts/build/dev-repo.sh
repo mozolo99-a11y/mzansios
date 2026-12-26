@@ -132,7 +132,8 @@ build_package() {
             # debian/rules builds all crates and installs the four binary packages.
             cp -a "${repo_root}/engine/." "${stage}/"
             ;;
-        mzansi-testpkg)
+        mzansi-wine-runtime|mzansi-testpkg)
+            # Static packaging trees (debian/ + rootfs/) are copied as-is.
             ;;
         *)
             echo "error: no staged build recipe for package ${pkg}" >&2

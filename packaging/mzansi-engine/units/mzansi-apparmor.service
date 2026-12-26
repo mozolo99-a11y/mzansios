@@ -13,6 +13,10 @@ AssertPathIsReadWrite=/sys/kernel/security/apparmor/.load
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/sbin/apparmor_parser -r /etc/apparmor.d/mzansi-hwd /etc/apparmor.d/mzansi-secd /etc/apparmor.d/mzansi-pkgd
+# Ubuntu 24.04+ restricts unprivileged user namespaces; load the distribution's
+# bwrap profile so the M4 sandbox can create its user namespace as a normal
+# user. The leading '-' keeps the unit working if the profile is absent.
+ExecStart=-/usr/sbin/apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 TimeoutStartSec=30
 
 [Install]

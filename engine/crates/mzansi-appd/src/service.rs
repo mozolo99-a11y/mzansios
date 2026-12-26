@@ -341,13 +341,22 @@ fn detect_wayland(runtime_dir: &Path) -> Option<PathBuf> {
 }
 
 fn detect_x11() -> Option<PathBuf> {
-    let display = std::env::var("DISPLAY").ok()?;
+    // D-Bus activation may not carry DISPLAY in the environment, so detect the
+    // X11/XWayland socket directory directly. The sandbox builder derives the
+    // display number from the socket name.
     let directory = PathBuf::from("/tmp/.X11-unix");
-    if display.starts_with(':') && directory.is_dir() {
-        Some(directory)
-    } else {
-        None
-    }
+    let has_socket = fs::read_dir(&directory).ok().is_some_and(|entries| {
+        entries.flatten().any(|entry| {
+            entry
+                .file_name()
+                .to_string_lossy()
+                .strip_prefix('X')
+                .is_some_and(|number| {
+                    !number.is_empty() && number.chars().all(|c| c.is_ascii_digit())
+                })
+        })
+    });
+    if has_socket { Some(directory) } else { None }
 }
 
 fn host_runtime_dir(paths: &AppPaths) -> PathBuf {
@@ -1420,6 +1429,11 @@ fn install_worker(
                 });
             }
             let _ = fs::remove_dir_all(&staging_dir);
+            if let Ok(mut store) = jobs.lock() {
+                if let Some(entry) = store.entries.get_mut(&job_id) {
+                    entry.view.app_id = Some(app.app_id.clone());
+                }
+            }
             update_external_job(
                 &jobs,
                 &signals,

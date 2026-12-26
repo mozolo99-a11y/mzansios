@@ -2,7 +2,7 @@ Source: mzansi-engine
 Section: admin
 Priority: optional
 Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
-Build-Depends: debhelper-compat (= 13), cargo, rustc, libc6-dev
+Build-Depends: debhelper-compat (= 13), cargo, rustc, gcc, libc6-dev
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
