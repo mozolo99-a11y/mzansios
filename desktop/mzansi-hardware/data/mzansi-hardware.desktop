@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi Hardware Manager
+GenericName=Hardware Information
+Comment=Inspect CPU, memory, graphics, storage, network, audio, USB and firmware state
+Exec=mzansi-hardware-manager
+Icon=mzansi-logo
+Terminal=false
+Categories=System;Monitor;Settings;HardwareSettings;
+Keywords=hardware;cpu;memory;gpu;disk;network;usb;firmware;
+StartupNotify=true
+StartupWMClass=mzansi-hardware-manager

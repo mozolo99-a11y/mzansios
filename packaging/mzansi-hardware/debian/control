@@ -1,0 +1,16 @@
+Source: mzansi-hardware
+Section: utils
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, qt6-base-dev, qt6-declarative-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-hardware
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, mzansi-hwd, qml6-module-qtquick, qml6-module-qtquick-window, fonts-noto-core
+Description: Mzansi OS Hardware Manager
+ Qt 6/QML application over the real mzansi-hwd D-Bus service: system, CPU,
+ memory, capability profile, storage, network, USB, graphics/displays, audio,
+ Bluetooth, printers and fwupd firmware delegation. Read-only and honest when
+ the service or hardware data is unavailable; no Windows drivers are used.

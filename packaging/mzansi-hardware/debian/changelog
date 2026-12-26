@@ -1,0 +1,5 @@
+mzansi-hardware (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi Hardware Manager GUI over the M3 hardware service.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000
