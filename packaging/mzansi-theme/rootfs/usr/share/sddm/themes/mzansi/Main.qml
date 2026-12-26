@@ -15,14 +15,14 @@ Rectangle {
 
     Image {
         anchors.fill: parent
-        source: "file:///usr/share/backgrounds/mzansi/mzansi-dev.svg"
+        source: "file:///usr/share/backgrounds/mzansi/mzansi-default.png"
         fillMode: Image.PreserveAspectCrop
         asynchronous: false
     }
 
     Rectangle {
         anchors.fill: parent
-        color: "#44071521"
+        color: "#55071521"
     }
 
     Timer {
@@ -55,7 +55,7 @@ Rectangle {
 
         Rectangle {
             Layout.preferredWidth: 360
-            Layout.preferredHeight: 236
+            Layout.preferredHeight: 330
             Layout.topMargin: 18
             radius: 18
             color: "#cc0b1f33"
@@ -67,18 +67,13 @@ Rectangle {
                 anchors.margins: 22
                 spacing: 12
 
-                Text {
-                    text: "Mzansi OS"
-                    color: "#f4f1de"
-                    font.pixelSize: 28
-                    font.weight: Font.Bold
+                Image {
+                    source: "file:///usr/share/mzansi/branding/mzansi-lockup.png"
+                    Layout.preferredWidth: 280
+                    Layout.preferredHeight: 140
                     Layout.alignment: Qt.AlignHCenter
-                }
-                Text {
-                    text: "Our OS. Our Way."
-                    color: "#f4b942"
-                    font.pixelSize: 14
-                    Layout.alignment: Qt.AlignHCenter
+                    fillMode: Image.PreserveAspectFit
+                    smooth: true
                 }
 
                 TextField {

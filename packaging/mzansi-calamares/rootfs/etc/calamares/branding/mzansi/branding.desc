@@ -22,7 +22,7 @@ slideshowAPI: 2
 
 images:
   productLogo: "/usr/share/pixmaps/mzansi-logo.png"
-  productWelcome: "/usr/share/wallpapers/Mzansi/contents/images/1920x1080.svg"
+  productWelcome: "/usr/share/wallpapers/Mzansi/contents/images/1920x1080.png"
 
 strings:
   productName: "Mzansi OS"

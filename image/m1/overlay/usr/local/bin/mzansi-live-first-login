@@ -5,7 +5,7 @@
 set -u
 
 flag="${HOME}/.config/mzansi-live-first-login.done"
-wallpaper="/usr/share/wallpapers/Mzansi/contents/images/1920x1080.svg"
+wallpaper="/usr/share/wallpapers/Mzansi/contents/images/1920x1080.png"
 
 if [[ -e "${flag}" || ! -r "${wallpaper}" ]]; then
     exit 0

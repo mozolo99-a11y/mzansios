@@ -2,12 +2,12 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "Mzansi OS"
+        "Name": "Mzansi OS — Proudly South African"
       }
     ],
-    "Description": "Original Mzansi OS development wallpaper",
+    "Description": "Mzansi OS — Proudly South African (default wallpaper)",
     "Id": "Mzansi",
     "License": "Project asset license pending (D10); original work",
-    "Name": "Mzansi OS"
+    "Name": "Mzansi OS — Proudly South African"
   }
 }
