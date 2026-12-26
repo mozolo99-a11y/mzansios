@@ -20,6 +20,10 @@ Mzansi OS is an independent Ubuntu-based Linux distribution. Its target foundati
 
 The ISO is intentionally not committed to Git. On the inspected builder it is at `/home/mzansi/mzansi-build/m1/out/` and is copied to the ignored `out/` directory for convenience. Rebuild it with [`docs/build/BUILD.md`](docs/build/BUILD.md).
 
+## Run it in a VM
+
+Double-click **`Start Mzansi OS VM.cmd`** in the repository root to boot the verified M1 live ISO in QEMU/KVM (WSLg window, with VNC fallback on `localhost:5905`). **`Stop Mzansi OS VM.cmd`** stops it. This is a live-only VM with no disk installation; see [Running the M1 Live ISO in a VM](docs/user/RUN_VM.md) for options, requirements and troubleshooting.
+
 ## Start here
 
 | Document | Purpose |
@@ -28,6 +32,7 @@ The ISO is intentionally not committed to Git. On the inspected builder it is at
 | [Project Status](docs/project/PROJECT_STATUS.md) | What is completed, in progress, blocked or not started, and what has actually been tested |
 | [M1 Test Report](docs/testing/M1_TEST_REPORT.md) | Exact M1 build and QEMU results, defects found/fixed, qualifications and untested items |
 | [M1 Evidence](docs/testing/evidence/m1/) | Recorded result JSON, self-test logs, screenshots, build info, package manifest and SBOM seed |
+| [Run in a VM](docs/user/RUN_VM.md) | Windows/WSL2 QEMU launcher, WSLg window, VNC fallback, logs and limits |
 | [Build Guide](docs/build/BUILD.md) | Reproducible builder bootstrap, package/repo build, ISO build and QEMU test commands |
 | [Environment Assessment](docs/project/ENVIRONMENT_ASSESSMENT.md) | Inspected development environment and missing dependencies at planning time |
 | [Ubuntu Foundation](docs/foundation/UBUNTU_FOUNDATION.md) | Base release, package baseline, boot chain and package policy |
@@ -64,6 +69,8 @@ branding/     Original SVG artwork and asset register
 packaging/    Mzansi-release and Mzansi-theme Debian packaging
 image/m1/     Pinned build inputs, package seed, live hook, live overlay
 scripts/build Bootstrap, environment check, toolchain test, dev repo, pipeline
+scripts/vm    QEMU/KVM live-VM launcher and stop/status helper
+Start/Stop Mzansi OS VM.cmd  Windows double-click launchers for the live VM
 tools/        Image builder, artifact verifier, evidence collector
 tests/        Unit tests and QEMU VM boot harness/tests
 docs/         Plans, ADRs, foundation, build, testing evidence, project status

@@ -61,6 +61,7 @@ This document reports what is completed, in progress, blocked or not started, an
 | Direct AMD64 image builder | Completed | Partially tested | Produces verified ISO; clean-from-empty rerun open (`M1-Q1`) |
 | Original Mzansi branding and live integration | Completed | Partially tested | Wallpaper, mark, palette, panel visible in QEMU screenshots; SDDM greeter and Plymouth splash visuals not captured |
 | Live boot self-test and QEMU harness | Completed | Tested | `tests/vm/run_boot_test.py`, `run-m1-boot-tests.sh`; 3/3 modes PASS in 73–80 s each |
+| Interactive QEMU live-VM launcher | Completed | Tested (manual launch, detached persistence, VNC reachable from Windows) | `Start Mzansi OS VM.cmd`, `Stop Mzansi OS VM.cmd`, `scripts/vm/start-mzansi-vm.sh`, `docs/user/RUN_VM.md`; live ISO only, no disk install |
 | Artifact verifier + evidence collector | Completed | Tested | `verify_artifacts.py` ok; 9 Python unit tests pass; evidence copied under `docs/testing/evidence/m1/` |
 | Build/test/foundation documentation | Completed | Not applicable | `docs/build/BUILD.md`, M1 test report, `PACKAGE_CHANGES.md`, `LICENSE_INVENTORY.md`, ADR-0006 accepted |
 | Ubuntu foundation baseline | Completed for M1 | Tested at M1 scope | [Ubuntu Foundation](../foundation/UBUNTU_FOUNDATION.md), snapshot manifest |
@@ -144,6 +145,7 @@ Artifacts exist outside Git at `/home/mzansi/mzansi-build/m1/out/` on the builde
 | 2026-12-25 | `verify_artifacts.py` | `ok=true`, 0 errors; El Torito BIOS + UEFI images present |
 | 2026-12-25/26 | Final QEMU matrix (`vm-tests-final`) | **PASS uefi-sb (79.06 s), PASS uefi (73.27 s), PASS bios (80.44 s)**; `M1-Q1` remains open |
 | 2026-12-26 | Evidence collected and docs updated | `docs/testing/evidence/m1/`; M1 test report; second Git commit for docs/evidence |
+| 2026-12-26 | Interactive QEMU live-VM launcher added and launched | `Start Mzansi OS VM.cmd` / `scripts/vm/start-mzansi-vm.sh --detach`; QEMU PID persisted after launcher exit, QMP socket up, VNC `localhost:5905` reachable from Windows (RFB banner); live-only VM, no disk installation |
 
 ## 9. Next actions
 

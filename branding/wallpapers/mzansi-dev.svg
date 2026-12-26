@@ -59,18 +59,17 @@
   <path d="M0 882 C280 828 520 890 800 892 C1080 894 1240 842 1480 874 C1690 902 1800 890 1920 874 L1920 1080 L0 1080 Z" fill="url(#wave-c)"/>
   <path d="M0 976 C300 930 560 980 860 986 C1160 992 1400 954 1660 968 C1780 974 1860 984 1920 990 L1920 1080 L0 1080 Z" fill="#071521" fill-opacity="0.72"/>
 
-  <!-- Wordmark -->
-  <g transform="translate(128 118)">
+  <!-- Wordmark: kept in the top-right corner so desktop icons in the
+       conventional top-left area do not overlap the brand. -->
+  <g transform="translate(1620 84) scale(0.885)">
     <rect x="0" y="0" width="112" height="112" rx="26" fill="#f4f1de" fill-opacity="0.08"/>
     <rect x="0" y="0" width="112" height="112" rx="26" fill="none" stroke="#f4f1de" stroke-opacity="0.28" stroke-width="2"/>
     <circle cx="56" cy="52" r="21" fill="url(#sun)"/>
     <path d="M14 76 C30 64 44 70 56 76 C68 82 84 66 98 72 L98 94 C84 88 68 100 56 94 C44 88 30 82 14 94 Z" fill="url(#wave-a)"/>
     <path d="M14 94 C32 86 44 96 56 98 C68 100 84 88 98 90 L98 99 C84 97 68 108 56 106 C44 104 32 94 14 102 Z" fill="#e07a5f"/>
   </g>
-  <text x="270" y="191" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="78" fill="#f4f1de">Mzansi OS</text>
-  <text x="130" y="292" font-family="DejaVu Sans, sans-serif" font-size="25" letter-spacing="3.5" fill="#f4b942">OUR OS. OUR WAY.</text>
-  <text x="130" y="346" font-family="DejaVu Sans, sans-serif" font-size="18" letter-spacing="1.2" fill="#9fb3c8">DEVELOPMENT PREVIEW</text>
-
-  <!-- Small lower accent line -->
-  <rect x="130" y="366" width="128" height="4" rx="2" fill="#1b998b"/>
+  <text x="1594" y="152" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="68" fill="#f4f1de">Mzansi OS</text>
+  <text x="1594" y="190" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="22" letter-spacing="3.2" fill="#f4b942">OUR OS. OUR WAY.</text>
+  <text x="1594" y="222" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" letter-spacing="1.2" fill="#9fb3c8">DEVELOPMENT PREVIEW</text>
+  <rect x="1502" y="238" width="92" height="4" rx="2" fill="#1b998b"/>
 </svg>

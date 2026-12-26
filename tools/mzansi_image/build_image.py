@@ -340,9 +340,12 @@ class Builder:
         try:
             with self.chroot_mounts():
                 self.chroot_run("apt-update", ["apt-get", "update"])
-                packages = self.packages + ["mzansi-release", "mzansi-theme"]
-                apt_cmd = [
-                    "apt-get",
+                base_packages = [p for p in self.packages if not p.startswith("mzansi-")]
+                mzansi_packages: list[str] = []
+                for package in [*self.packages, "mzansi-release", "mzansi-theme"]:
+                    if package.startswith("mzansi-") and package not in mzansi_packages:
+                        mzansi_packages.append(package)
+                common_options = [
                     "install",
                     "-y",
                     "--no-install-recommends",
@@ -352,10 +355,22 @@ class Builder:
                     "Dpkg::Options::=--force-confold",
                     "-o",
                     "Acquire::Retries=3",
-                    *packages,
                 ]
-                self.current_step = "apt-install"
-                self.run_logged("apt-install", self.chroot_cmd(apt_cmd), tail_on_failure=100)
+                self.run_logged("apt-install", self.chroot_cmd(["apt-get", *common_options, *base_packages]), tail_on_failure=100)
+                if mzansi_packages:
+                    # Always install and then reinstall the Mzansi-built packages:
+                    # development rebuilds reuse the same package version, so APT
+                    # would otherwise keep an older locally built .deb in place.
+                    self.run_logged(
+                        "apt-install-mzansi",
+                        self.chroot_cmd(["apt-get", *common_options, *mzansi_packages]),
+                        tail_on_failure=100,
+                    )
+                    self.run_logged(
+                        "apt-install-mzansi-reinstall",
+                        self.chroot_cmd(["apt-get", *common_options, "--reinstall", *mzansi_packages]),
+                        tail_on_failure=100,
+                    )
         finally:
             policy.unlink(missing_ok=True)
             if restore_symlink is not None:

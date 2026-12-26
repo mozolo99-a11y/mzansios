@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi Start
+Comment=Open the Mzansi OS application menu
+Exec=mzansi-start
+Icon=mzansi-logo
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+StartupWMClass=mzansi-start

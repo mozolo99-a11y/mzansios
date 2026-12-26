@@ -65,6 +65,7 @@ apt-get install -y --no-install-recommends \
     kmod \
     libkf6config-dev \
     libkf6coreaddons-dev \
+    liblayershellqtinterface-dev \
     libqt6svg6 \
     librsvg2-bin \
     live-build \
@@ -76,6 +77,7 @@ apt-get install -y --no-install-recommends \
     parted \
     pkg-config \
     python3-venv \
+    qemu-system-gui \
     qemu-system-x86 \
     qemu-utils \
     qt6-base-dev \

@@ -98,6 +98,29 @@ else
 fi
 rm -rf "${lookandfeel_home}" /tmp/mzansi-lookandfeel.log
 
+# --- 3b. Default panel layout -------------------------------------------------
+# Plasma 6.6 builds the first-run panel from the defaultPanel layout template,
+# not from a look-and-feel layout.js. Install the Mzansi layout as that template
+# so new live users receive the custom taskbar and Mzansi Start button.
+layout_source="/usr/share/plasma/look-and-feel/org.mzansi.desktop/contents/layout.js"
+layout_template="/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js"
+if [[ -r "${layout_source}" && -f "${layout_template}" ]]; then
+    cp "${layout_source}" "${layout_template}"
+    chmod 0644 "${layout_template}"
+    log "installed Mzansi panel layout over the defaultPanel template"
+else
+    echo "warning: Mzansi panel layout source or defaultPanel template is missing" >&2
+fi
+
+# --- 3c. Default desktop shortcuts for new live users ------------------------
+install -d -m 0755 /etc/skel/Desktop
+for desktop_file in mzansi-start.desktop org.kde.dolphin.desktop org.kde.konsole.desktop systemsettings.desktop; do
+    if [[ -r "/usr/share/applications/${desktop_file}" ]]; then
+        install -m 0755 "/usr/share/applications/${desktop_file}" "/etc/skel/Desktop/${desktop_file}"
+    fi
+done
+log "installed default desktop shortcuts (Mzansi Start, Files, Terminal, Settings)"
+
 # --- 4. SDDM / services ------------------------------------------------------
 if [[ -x /usr/bin/sddm ]]; then
     printf '/usr/bin/sddm\n' > /etc/X11/default-display-manager

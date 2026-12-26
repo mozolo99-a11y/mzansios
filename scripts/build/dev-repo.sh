@@ -16,7 +16,7 @@ work_dir="${build_root}/repo-work"
 gnupg_home="${MZANSI_DEV_GNUPGHOME:-${HOME}/.config/mzansi/dev-gnupg}"
 key_uid="${MZANSI_DEV_KEY_UID:-Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>}"
 keyring="${work_dir}/mzansi-archive-keyring.gpg"
-packages=("mzansi-release" "mzansi-theme")
+packages=("mzansi-release" "mzansi-theme" "mzansi-start")
 
 if [[ "${EUID}" -eq 0 && "${MZANSI_ALLOW_ROOT:-0}" != "1" ]]; then
     echo "error: run dev-repo.sh as the non-root builder account (for example: su - mzansi -c '...')" >&2
@@ -111,6 +111,10 @@ build_package() {
         mzansi-theme)
             bash "${repo_root}/scripts/build/render-branding.sh" "${stage}/rootfs"
             ;;
+        mzansi-start)
+            install -d -m 0755 "${stage}/src"
+            cp -a "${repo_root}/desktop/mzansi-start/." "${stage}/src/"
+            ;;
         *)
             echo "error: no staged build recipe for package ${pkg}" >&2
             exit 1
@@ -120,8 +124,10 @@ build_package() {
     # The source tree lives on a Windows filesystem where files can carry
     # synthetic executable permissions. Normalise package payloads so local
     # configuration and theme data are never installed world-writable/executable.
-    find "${stage}/rootfs" -type d -exec chmod 0755 {} +
-    find "${stage}/rootfs" -type f -exec chmod 0644 {} +
+    if [[ -d "${stage}/rootfs" ]]; then
+        find "${stage}/rootfs" -type d -exec chmod 0755 {} +
+        find "${stage}/rootfs" -type f -exec chmod 0644 {} +
+    fi
 
     echo "building ${pkg} ${package_version}"
     (

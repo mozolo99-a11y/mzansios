@@ -1,0 +1,14 @@
+Source: mzansi-start
+Section: kde
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, qt6-base-dev, qt6-declarative-dev, liblayershellqtinterface-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-start
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, liblayershellqtinterface6, qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-layouts, konsole, fonts-noto-core
+Description: Mzansi OS application menu and Plasma Start button
+ A polished Qt 6 / QML application menu for Mzansi OS with pinned and recent
+ applications, search, session power actions and a native Plasma panel button.

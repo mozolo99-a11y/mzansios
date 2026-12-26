@@ -1,0 +1,5 @@
+mzansi-start (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi Start application menu, backend and Plasma panel applet.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000
