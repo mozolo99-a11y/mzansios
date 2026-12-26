@@ -11,14 +11,14 @@ include(CTest)
 
 find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Qml Quick DBus)
 
-add_executable(mzansi-recovery
+add_executable(mzansi-recovery-manager
     src/main.cpp
     src/recoverybackend.cpp
     src/recoverybackend.hpp
     resources.qrc
 )
-target_compile_features(mzansi-recovery PRIVATE cxx_std_20)
-target_link_libraries(mzansi-recovery
+target_compile_features(mzansi-recovery-manager PRIVATE cxx_std_20)
+target_link_libraries(mzansi-recovery-manager
     PRIVATE
         Qt6::Core
         Qt6::Gui
@@ -27,5 +27,5 @@ target_link_libraries(mzansi-recovery
         Qt6::DBus
 )
 
-install(TARGETS mzansi-recovery RUNTIME DESTINATION bin)
+install(TARGETS mzansi-recovery-manager RUNTIME DESTINATION bin)
 install(FILES data/mzansi-recovery.desktop DESTINATION share/applications)

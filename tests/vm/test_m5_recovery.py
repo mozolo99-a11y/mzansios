@@ -296,7 +296,7 @@ def main() -> int:
         gui_out = shell.text(
             "rm -f /tmp/m5-recovery.png; sudo -u mzansi env XDG_RUNTIME_DIR=/run/user/1000 "
             "QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_DISABLE_DISK_CACHE=1 "
-            "mzansi-recovery --screenshot /tmp/m5-recovery.png > /tmp/m5-recovery-gui.log 2>&1; echo GUI_EXIT=$?; "
+            "mzansi-recovery-manager --screenshot /tmp/m5-recovery.png > /tmp/m5-recovery-gui.log 2>&1; echo GUI_EXIT=$?; "
             "stat -c '%s' /tmp/m5-recovery.png 2>/dev/null; grep -c -iE 'qml.*error|ReferenceError|TypeError' /tmp/m5-recovery-gui.log 2>/dev/null || true; cat /tmp/m5-recovery-gui.log | head -5",
             timeout=60,
         )

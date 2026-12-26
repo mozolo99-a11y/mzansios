@@ -24,7 +24,7 @@ int main(int argc, char **argv)
     }
     const bool screenshotMode = !screenshotPath.isEmpty();
 
-    app.setApplicationName(QStringLiteral("mzansi-recovery"));
+    app.setApplicationName(QStringLiteral("mzansi-recovery-manager"));
     app.setApplicationDisplayName(QStringLiteral("Mzansi Recovery Manager"));
     app.setOrganizationName(QStringLiteral("Mzansi OS"));
     app.setDesktopFileName(QStringLiteral("mzansi-recovery"));
