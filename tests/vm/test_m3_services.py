@@ -295,7 +295,7 @@ def main() -> int:
         details["firewall_disable_output"] = fw_disable_out.strip()[-600:]
         _, fw_status_out = shell.run("mzansi security firewall status", timeout=30)
         details["firewall_status_after_disable"] = fw_status_out.strip()
-        checks["firewall_disable_authorized"] = code == 0 and "Firewall disabled" in fw_disable_out and "inactive" in fw_status_out.splitlines()[0].lower()
+        checks["firewall_disable_authorized"] = code == 0 and "Firewall disabled" in fw_disable_out and "Firewall: inactive" in fw_status_out
         _, fwconf_out = shell.run("grep -E '^ENABLED=' /etc/ufw/ufw.conf")
         checks["firewall_disabled_conf"] = "ENABLED=no" in fwconf_out
         status2, _, _ = shell.json("mzansi security status --json", timeout=30)
@@ -304,30 +304,91 @@ def main() -> int:
         details["firewall_enable_output"] = fw_enable_out.strip()[-600:]
         _, fw_status_out = shell.run("mzansi security firewall status", timeout=30)
         details["firewall_status_after_enable"] = fw_status_out.strip()
-        checks["firewall_enable_authorized"] = code == 0 and "Firewall enabled" in fw_enable_out and "active" in fw_status_out.splitlines()[0].lower()
+        checks["firewall_enable_authorized"] = code == 0 and "Firewall enabled" in fw_enable_out and "Firewall: active" in fw_status_out
         _, fwconf_out = shell.run("grep -E '^ENABLED=' /etc/ufw/ufw.conf")
         checks["firewall_enabled_conf"] = "ENABLED=yes" in fwconf_out
         status2, _, _ = shell.json("mzansi security status --json", timeout=30)
         checks["firewall_enabled_status"] = isinstance(status2, dict) and status2["firewall"]["active"] is True
         log(f"firewall: disable={checks['firewall_disable_authorized']} enable={checks['firewall_enable_authorized']}")
 
-        # ---- 7. Failure isolation: stop / kill / mask each service ------------
+        # ---- 7. Failure isolation: stop / D-Bus reactivation / SIGKILL / mask ---
+        def service_pid(unit: str) -> str:
+            _, out = shell.run(f"pidof {unit} || true")
+            match = re.search(r"(?m)^\s*(\d+)\s*$", out)
+            return match.group(1) if match else ""
+
+        def desktop_alive() -> tuple[bool, str]:
+            _, out = shell.run(
+                "pgrep -x plasmashell >/dev/null && pgrep -x kwin_wayland >/dev/null && echo DESKTOP_ALIVE; "
+                "ls /home/mzansi | wc -l; ip -o link show | grep -c 'state UP'"
+            )
+            return "DESKTOP_ALIVE" in out, out
+
         isolation: dict[str, object] = {}
-        for svc, cli in (("hwd", "mzansi hardware inventory --json"), ("secd", "mzansi security status --json"), ("pkgd", "mzansi packages updates --json")):
+        cli_for = {
+            "hwd": "mzansi hardware inventory --json",
+            "secd": "mzansi security status --json",
+            "pkgd": "mzansi packages updates --json",
+        }
+        for svc in ("hwd", "secd", "pkgd"):
             unit = f"mzansi-{svc}"
             entry: dict[str, object] = {}
-            code, _ = shell.run(f"sudo -n systemctl stop {unit}", timeout=30)
-            time.sleep(1.0)
+            # (a) stop: process gone; desktop, files and network are unaffected.
+            pid_before_stop = service_pid(unit)
+            shell.run(f"sudo -n systemctl stop {unit}", timeout=30)
+            time.sleep(0.8)
+            entry["pid_before_stop"] = pid_before_stop
+            entry["pid_after_stop"] = service_pid(unit)
+            entry["stopped"] = entry["pid_after_stop"] == ""
+            alive_while_stopped, desktop_out = desktop_alive()
+            entry["desktop_alive_when_stopped"] = alive_while_stopped
+            entry["desktop_out_when_stopped"] = desktop_out.strip()[-120:]
+            # (b) D-Bus activation starts a stopped service on demand.
+            code, _ = shell.run(cli_for[svc], timeout=40)
+            reactivated = ""
+            for _ in range(20):
+                reactivated = service_pid(unit)
+                if reactivated:
+                    break
+                time.sleep(0.4)
+            entry["cli_exit_after_stop"] = code
+            entry["reactivated_by_dbus"] = bool(reactivated) and reactivated != pid_before_stop
+            # (c) SIGKILL: systemd Restart=on-failure must bring it back with a new PID.
+            health_ok_after_kill = False
+            killed_pid = reactivated
+            shell.run(f"sudo -n systemctl kill -s SIGKILL {unit}", timeout=20)
+            new_pid = ""
+            for _ in range(30):
+                time.sleep(0.5)
+                new_pid = service_pid(unit)
+                if new_pid and new_pid != killed_pid:
+                    hcode, hout = shell.run("mzansi health", timeout=20)
+                    if hcode == 0 and hout.count(" ok ") == 3:
+                        health_ok_after_kill = True
+                        break
+            entry["pid_before_kill"] = killed_pid
+            entry["pid_after_kill"] = new_pid
+            entry["restarted_after_sigkill"] = bool(new_pid) and new_pid != killed_pid and health_ok_after_kill
+            # (d) mask --now: unavailable to D-Bus activation; CLIs report cleanly; desktop unaffected.
+            shell.run(f"sudo -n systemctl mask --now {unit}", timeout=30)
+            time.sleep(0.6)
             hcode, hout = shell.run("mzansi health", timeout=30)
-            entry["health_exit_when_stopped"] = hcode
-            entry["health_other_two_ok"] = hout.count(" ok ") == 2 and f"{unit} " in hout and "unavailable" in hout
-            code, cli_out = shell.run(cli, timeout=20)
-            entry["cli_exit_when_stopped"] = code
-            entry["cli_reports_unavailable"] = code == 1
-            _, desktop_out = shell.run("pgrep -x plasmashell >/dev/null && pgrep -x kwin_wayland >/dev/null && echo DESKTOP_ALIVE; ls /home/mzansi | wc -l; ip -o link show | grep -c 'state UP'")
-            entry["desktop_files_network_when_stopped"] = desktop_out
-            entry["desktop_alive_when_stopped"] = "DESKTOP_ALIVE" in desktop_out
-            shell.run(f"sudo -n systemctl start {unit}", timeout=30)
+            ccode, cout = shell.run(cli_for[svc], timeout=30)
+            alive_masked, desktop_masked = desktop_alive()
+            entry["masked_health_exit"] = hcode
+            entry["masked_health_reports_unavailable"] = (
+                hcode == 1 and f"{unit} " in hout and "unavailable" in hout and hout.count(" ok ") == 2
+            )
+            entry["masked_cli_exit"] = ccode
+            entry["masked_cli_diagnostic"] = cout.strip()[-220:]
+            lowered = cout.lower()
+            entry["masked_cli_fails_cleanly"] = ccode == 1 and any(
+                marker in lowered
+                for marker in ("unavailable", "spawn", "masked", "not provided", "no owner", "serviceunknown", "failed")
+            )
+            entry["desktop_alive_when_masked"] = alive_masked
+            entry["desktop_out_when_masked"] = desktop_masked.strip()[-120:]
+            shell.run(f"sudo -n systemctl unmask {unit}; sudo -n systemctl start {unit}", timeout=30)
             recovered = False
             for _ in range(20):
                 hcode, hout = shell.run("mzansi health", timeout=20)
@@ -335,53 +396,24 @@ def main() -> int:
                     recovered = True
                     break
                 time.sleep(0.5)
-            entry["recovered_after_start"] = recovered
-            # SIGKILL: systemd Restart=on-failure must bring the service back.
-            _, pid_out = shell.run(f"pidof {unit}")
-            pid_before = pid_out.strip().split()[-1] if pid_out.strip() else ""
-            shell.run(f"sudo -n systemctl kill -s SIGKILL {unit}", timeout=20)
-            restarted = False
-            pid_after = pid_before
-            for _ in range(30):
-                time.sleep(0.5)
-                _, pid_out = shell.run(f"pidof {unit}", timeout=20)
-                pid_after = pid_out.strip().split()[-1] if pid_out.strip() else ""
-                if pid_after and pid_after != pid_before:
-                    hcode, hout = shell.run("mzansi health", timeout=20)
-                    if hcode == 0 and hout.count(" ok ") == 3:
-                        restarted = True
-                        break
-            entry["pid_before_kill"] = pid_before
-            entry["pid_after_kill"] = pid_after
-            entry["restarted_after_sigkill"] = restarted
+            entry["recovered_after_unmask"] = recovered
             isolation[svc] = entry
-            log(f"isolation {svc}: stopped-health={entry['health_other_two_ok']} recovered={recovered} sigkill-restart={restarted}")
-        # Mask matrix on mzansi-hwd
-        shell.run("sudo -n systemctl mask --now mzansi-hwd", timeout=30)
-        time.sleep(1.0)
-        hcode, hout = shell.run("mzansi health", timeout=30)
-        code, hw_out = shell.run("mzansi hardware inventory", timeout=20)
-        _, desktop_out = shell.run("pgrep -x plasmashell >/dev/null && pgrep -x kwin_wayland >/dev/null && echo DESKTOP_ALIVE; ls /home/mzansi | wc -l; ip -o link show | grep -c 'state UP'")
-        isolation["mask_hwd"] = {
-            "health_exit": hcode,
-            "health_reports_unavailable": "mzansi-hwd " in hout and "unavailable" in hout,
-            "cli_exit": code,
-            "desktop_alive": "DESKTOP_ALIVE" in desktop_out,
-            "desktop_out": desktop_out,
-        }
-        shell.run("sudo -n systemctl unmask mzansi-hwd; sudo -n systemctl start mzansi-hwd", timeout=30)
-        recovered = False
-        for _ in range(20):
-            hcode, hout = shell.run("mzansi health", timeout=20)
-            if hcode == 0 and hout.count(" ok ") == 3:
-                recovered = True
-                break
-            time.sleep(0.5)
-        isolation["mask_hwd"]["recovered_after_unmask"] = recovered
+            log(
+                f"isolation {svc}: stopped={entry['stopped']} reactivated={entry['reactivated_by_dbus']} "
+                f"sigkill={entry['restarted_after_sigkill']} masked={entry['masked_health_reports_unavailable']} recovered={recovered}"
+            )
         details["isolation"] = isolation
-        checks["isolation_stop"] = all(entry["health_other_two_ok"] and entry["cli_reports_unavailable"] and entry["desktop_alive_when_stopped"] and entry["recovered_after_start"] for key, entry in isolation.items() if key != "mask_hwd")
-        checks["isolation_sigkill_restart"] = all(entry["restarted_after_sigkill"] for key, entry in isolation.items() if key != "mask_hwd")
-        checks["isolation_mask"] = isolation["mask_hwd"]["health_reports_unavailable"] and isolation["mask_hwd"]["cli_exit"] == 1 and isolation["mask_hwd"]["desktop_alive"] and isolation["mask_hwd"]["recovered_after_unmask"]
+        entries = [isolation[svc] for svc in ("hwd", "secd", "pkgd")]
+        checks["isolation_stop"] = all(entry["stopped"] and entry["desktop_alive_when_stopped"] for entry in entries)
+        checks["isolation_dbus_activation"] = all(entry["reactivated_by_dbus"] and entry["cli_exit_after_stop"] == 0 for entry in entries)
+        checks["isolation_sigkill_restart"] = all(entry["restarted_after_sigkill"] for entry in entries)
+        checks["isolation_mask"] = all(
+            entry["masked_health_reports_unavailable"]
+            and entry["masked_cli_fails_cleanly"]
+            and entry["desktop_alive_when_masked"]
+            and entry["recovered_after_unmask"]
+            for entry in entries
+        )
 
         # ---- 8. Hardening scores, logs and AppArmor denials ------------------
         exposure = shell.text("for u in mzansi-hwd mzansi-secd mzansi-pkgd; do systemd-analyze security $u --no-pager 2>/dev/null | grep 'Overall exposure level' | tail -1; done", timeout=60)
