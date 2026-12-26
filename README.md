@@ -33,6 +33,7 @@ Double-click **`Start Mzansi OS VM.cmd`** in the repository root to boot the ver
 | [M1 Test Report](docs/testing/M1_TEST_REPORT.md) | Exact M1 build and QEMU results, defects found/fixed, qualifications and untested items |
 | [M1 Evidence](docs/testing/evidence/m1/) | Recorded result JSON, self-test logs, screenshots, build info, package manifest and SBOM seed |
 | [Run in a VM](docs/user/RUN_VM.md) | Windows/WSL2 QEMU launcher, WSLg window, VNC fallback, logs and limits |
+| [Mzansi Start](docs/user/MZANSI_START.md) | Using the new Mzansi application menu, panel button and desktop shortcuts |
 | [Build Guide](docs/build/BUILD.md) | Reproducible builder bootstrap, package/repo build, ISO build and QEMU test commands |
 | [Environment Assessment](docs/project/ENVIRONMENT_ASSESSMENT.md) | Inspected development environment and missing dependencies at planning time |
 | [Ubuntu Foundation](docs/foundation/UBUNTU_FOUNDATION.md) | Base release, package baseline, boot chain and package policy |

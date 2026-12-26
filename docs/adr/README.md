@@ -23,6 +23,7 @@ Architecture Decision Records (ADRs) capture decisions that are costly to revers
 | [0006](0006-image-build-pipeline.md) | Automated Linux image pipeline with pinned inputs | Accepted — direct pipeline selected at G1 |
 | [0007](0007-release-signing-and-channels.md) | Signed repositories, release channels and artifact policy | Accepted for planning |
 | [0008](0008-arm64-separate-milestone.md) | ARM64 as a separate build, compatibility and validation track | Accepted for planning |
+| [0009](0009-mzansi-start-menu.md) | Mzansi Start as a standalone Qt/QML app with a minimal Plasma applet | Accepted for M2 foundation |
 
 ## Adding or changing an ADR
 

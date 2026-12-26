@@ -241,8 +241,21 @@ bool StartBackend::launch(const QString &id)
         workingDirectory = QDir::homePath();
     }
 
+    // Detach the child and bind its stdin/stdout/stderr to /dev/null. Using a
+    // configured QProcess (rather than the static startDetached overload) is
+    // important when Mzansi Start itself was launched by the Plasma applet's
+    // executable data engine: the engine captures this process's streams in a
+    // pipe, and a child inheriting that pipe can die from SIGPIPE once the menu
+    // exits and the pipe's read end closes.
+    QProcess process;
+    process.setProgram(program);
+    process.setArguments(command);
+    process.setWorkingDirectory(workingDirectory);
+    process.setStandardInputFile(QProcess::nullDevice());
+    process.setStandardOutputFile(QProcess::nullDevice());
+    process.setStandardErrorFile(QProcess::nullDevice());
     qint64 pid = 0;
-    if (!QProcess::startDetached(program, command, workingDirectory, &pid)) {
+    if (!process.startDetached(&pid)) {
         setError(tr("Could not launch “%1”.").arg(entry->name));
         return false;
     }

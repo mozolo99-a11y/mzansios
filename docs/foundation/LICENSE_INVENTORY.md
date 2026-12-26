@@ -9,8 +9,11 @@ listed with its exact version, architecture and package URL. License fields in t
 machine-generated SBOM are deliberately `NOASSERTION` until each package's
 `/usr/share/doc/<package>/copyright` is reviewed and mapped to an SPDX expression.
 
-The final M1 development image contains **1045 installed packages**; its SBOM has 1046
+The final M1 development image contained **1045 installed packages**; its SBOM had 1046
 entries (the ISO plus 1045 packages): [`sbom.spdx.json`](../testing/evidence/m1/sbom.spdx.json).
+The M2 desktop-foundation image adds the Mzansi-built `mzansi-start` package (1046 installed
+packages); its current SBOM is collected under [`evidence/m2/`](../testing/evidence/m2/)
+when present.
 
 ## 1. Mzansi-original material
 
@@ -18,6 +21,7 @@ entries (the ISO plus 1045 packages): [`sbom.spdx.json`](../testing/evidence/m1/
 | --- | --- | --- |
 | Rust `mzansi-core` crate | `engine/crates/mzansi-core` | Original work. Project source license is open decision D10 and has not been selected. Do not publish as open source until resolved. |
 | C++/QML toolchain smoke project | `desktop/toolchain-smoke` | Original work; test/tooling only. License pending D10. |
+| Mzansi Start application, embedded toolbar icons and Plasma applet | `desktop/mzansi-start` | Original C++/QML work and original icons. The applet uses KDE Plasma QML modules and `Plasma5Support.DataSource`; the app uses Qt 6 and LayerShellQt. Project license pending D10. |
 | Branding artwork (logos, wallpapers, boot backgrounds) | `branding/` | Original artwork authored for Mzansi OS. Asset license pending D10; no third-party artwork, fonts or icons are embedded. |
 | `mzansi-release`, `mzansi-theme` packaging and theme configuration | `packaging/` | Original work. License pending D10. |
 | Build/test automation | `scripts/`, `tools/`, `tests/`, `image/` | Original work. License pending D10. |
@@ -36,7 +40,9 @@ verified against the exact installed versions and copyright files during the G7 
 | Linux kernel | `linux-image-*` from Ubuntu snapshot | GPL-2.0-only with SPDX identifiers; firmware has separate vendor licenses | Source available from Ubuntu archive/Canonical; firmware redistribution terms vary by vendor and are shipped by Ubuntu. |
 | systemd | Ubuntu archive | LGPL-2.1-or-later | Unmodified Ubuntu package. |
 | KDE Plasma 6 / KDE Frameworks 6 / KDE applications (Dolphin, Konsole, System Settings, etc.) | Ubuntu archive | Predominantly GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later and BSD-style licenses, per package | Source available from Ubuntu/KDE; Mzansi does not modify these binaries. Preserve copyright notices and source offers where required. |
-| Qt 6 | Ubuntu archive | LGPL-3.0-only with Qt Company exceptions and/or GPL-3.0; some modules have other licenses | Dynamic linking via Ubuntu packages; verify LGPL relinking/source obligations and Qt trademarks. |
+| Qt 6 | Ubuntu archive | LGPL-3.0-only with Qt Company exceptions and/or GPL-3.0; some modules have other licenses | Dynamic linking via Ubuntu packages; verify LGPL relinking/source obligations and Qt trademarks. Qt Quick and Qt DBus are used by `mzansi-start`. |
+| LayerShellQt | Ubuntu archive (`liblayershellqtinterface6`) | LGPL-2.1-only or LGPL-3.0-only or LicenseRef-KDE-Accepted-LGPL (verify package copyright) | Dynamically linked by `mzansi-start` for Wayland layer-shell placement. |
+| Plasma 5 Support QML / DataSource | Ubuntu archive (`qml6-module-org-kde-plasma-plasma5support`, `plasma-workspace`) | LGPL-2.1-or-later / GPL-2.0-or-later components (verify) | Used by the small `org.mzansi.start` Plasma applet to run the fixed `mzansi-start` command. Mzansi does not modify these libraries. |
 | Mesa / graphics stack | Ubuntu archive | MIT-style and other permissive licenses, plus vendor components | Verify per package; no proprietary GPU drivers are added in M1. |
 | NetworkManager | Ubuntu archive | GPL-2.0-or-later and LGPL-2.1-or-later components | Unmodified Ubuntu package. |
 | systemd-resolved | Ubuntu archive (`systemd` source) | LGPL-2.1-or-later | Unmodified Ubuntu package; part of the systemd row above. |
