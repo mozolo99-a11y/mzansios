@@ -497,10 +497,21 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             println!("{job_id}");
             let job = wait_for_job(&proxy, &job_id, timeout)?;
             if job["state"] == "succeeded" {
+                if let Some(summary) = job["summary"]
+                    .as_str()
+                    .filter(|summary| !summary.is_empty())
+                {
+                    println!("{summary}");
+                }
                 return Ok(ExitCode::SUCCESS);
             }
-            if !job["detail"].as_str().unwrap_or("").is_empty() {
-                eprintln!("{}", job["detail"].as_str().unwrap_or(""));
+            if let Some(detail) = job["detail"].as_str().filter(|detail| !detail.is_empty()) {
+                eprintln!("{detail}");
+            } else if let Some(summary) = job["summary"]
+                .as_str()
+                .filter(|summary| !summary.is_empty())
+            {
+                eprintln!("{summary}");
             }
             return Ok(ExitCode::FAILURE);
         }
@@ -563,4 +574,32 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
         }
     }
     Ok(ExitCode::SUCCESS)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn boolean_toggles_accept_explicit_values() {
+        let cli = Cli::try_parse_from(["mzansi-apps", "set-network", "mzansi-app", "true"])
+            .expect("set-network true parses");
+        assert!(matches!(
+            cli.command,
+            Commands::SetNetwork { enabled: true, .. }
+        ));
+        let cli = Cli::try_parse_from(["mzansi-apps", "set-network", "mzansi-app", "false"])
+            .expect("set-network false parses");
+        assert!(matches!(
+            cli.command,
+            Commands::SetNetwork { enabled: false, .. }
+        ));
+        let cli = Cli::try_parse_from(["mzansi-apps", "set-desktop", "mzansi-app", "false"])
+            .expect("set-desktop false parses");
+        assert!(matches!(
+            cli.command,
+            Commands::SetDesktop { enabled: false, .. }
+        ));
+        assert!(Cli::try_parse_from(["mzansi-apps", "set-network", "mzansi-app"]).is_err());
+    }
 }
