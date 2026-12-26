@@ -1,0 +1,19 @@
+[Unit]
+Description=Load Mzansi OS AppArmor profiles
+Documentation=https://mzansi.invalid/docs/m3
+DefaultDependencies=no
+Before=sysinit.target mzansi-hwd.service mzansi-secd.service mzansi-pkgd.service
+After=local-fs.target systemd-journald-audit.socket systemd-sysctl.service
+ConditionSecurity=apparmor
+ConditionPathExists=/usr/sbin/apparmor_parser
+ConditionPathExists=/etc/apparmor.d/mzansi-hwd
+AssertPathIsReadWrite=/sys/kernel/security/apparmor/.load
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/apparmor_parser -r /etc/apparmor.d/mzansi-hwd /etc/apparmor.d/mzansi-secd /etc/apparmor.d/mzansi-pkgd
+TimeoutStartSec=30
+
+[Install]
+WantedBy=sysinit.target

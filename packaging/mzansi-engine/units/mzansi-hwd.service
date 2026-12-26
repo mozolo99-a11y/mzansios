@@ -1,7 +1,7 @@
 [Unit]
 Description=Mzansi OS Hardware Inventory Service
 Documentation=https://mzansi.invalid/docs/m3
-After=dbus.service
+After=dbus.service mzansi-apparmor.service
 Before=graphical.target
 ConditionPathExists=/usr/libexec/mzansi/mzansi-hwd
 

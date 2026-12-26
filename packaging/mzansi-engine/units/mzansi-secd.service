@@ -1,7 +1,7 @@
 [Unit]
 Description=Mzansi OS Security Posture Service
 Documentation=https://mzansi.invalid/docs/m3
-After=dbus.service network-pre.target ufw.service
+After=dbus.service network-pre.target ufw.service mzansi-apparmor.service
 Before=graphical.target
 ConditionPathExists=/usr/libexec/mzansi/mzansi-secd
 

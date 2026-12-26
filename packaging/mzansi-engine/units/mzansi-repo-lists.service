@@ -1,0 +1,20 @@
+[Unit]
+Description=Index the bundled Mzansi OS package repository
+Documentation=https://mzansi.invalid/docs/m3
+DefaultDependencies=no
+Before=sysinit.target mzansi-pkgd.service
+After=local-fs.target
+RequiresMountsFor=/opt/mzansi/repo
+ConditionPathExists=/usr/lib/mzansi/repo.list
+ConditionPathExists=/opt/mzansi/repo/dists/mzansi-stable/InRelease
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=LC_ALL=C
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/bin/apt-get -q -o Dir::Etc::sourcelist=/usr/lib/mzansi/repo.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 update
+TimeoutStartSec=60
+
+[Install]
+WantedBy=sysinit.target

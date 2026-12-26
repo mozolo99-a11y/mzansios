@@ -1,8 +1,8 @@
 [Unit]
 Description=Mzansi OS Package and Update Service
 Documentation=https://mzansi.invalid/docs/m3
-After=dbus.service network-online.target
-Wants=network-online.target
+After=dbus.service network-online.target mzansi-repo-lists.service mzansi-apparmor.service
+Wants=network-online.target mzansi-repo-lists.service
 Before=graphical.target
 ConditionPathExists=/usr/libexec/mzansi/mzansi-pkgd
 

@@ -26,6 +26,7 @@ override_dh_auto_install:
 		debian/mzansi-hwd/etc/apparmor.d
 	install -m 0755 build/release/mzansi-hwd debian/mzansi-hwd/usr/libexec/mzansi/mzansi-hwd
 	install -m 0644 units/mzansi-hwd.service debian/mzansi-hwd/usr/lib/systemd/system/
+	install -m 0644 units/mzansi-apparmor.service debian/mzansi-hwd/usr/lib/systemd/system/
 	install -m 0644 dbus/os.mzansi.Hardware.conf debian/mzansi-hwd/usr/share/dbus-1/system.d/
 	install -m 0644 dbus-services/os.mzansi.Hardware.service debian/mzansi-hwd/usr/share/dbus-1/system-services/
 	install -m 0644 apparmor/mzansi-hwd debian/mzansi-hwd/etc/apparmor.d/mzansi-hwd
@@ -45,6 +46,9 @@ override_dh_auto_install:
 		debian/mzansi-pkgd/usr/share/polkit-1/actions debian/mzansi-pkgd/etc/apparmor.d
 	install -m 0755 build/release/mzansi-pkgd debian/mzansi-pkgd/usr/libexec/mzansi/mzansi-pkgd
 	install -m 0644 units/mzansi-pkgd.service debian/mzansi-pkgd/usr/lib/systemd/system/
+	install -m 0644 units/mzansi-repo-lists.service debian/mzansi-pkgd/usr/lib/systemd/system/
+	install -d debian/mzansi-pkgd/usr/lib/mzansi
+	install -m 0644 mzansi-repo.list debian/mzansi-pkgd/usr/lib/mzansi/repo.list
 	install -m 0644 dbus/os.mzansi.Packages.conf debian/mzansi-pkgd/usr/share/dbus-1/system.d/
 	install -m 0644 dbus-services/os.mzansi.Packages.service debian/mzansi-pkgd/usr/share/dbus-1/system-services/
 	install -m 0644 polkit/os.mzansi.pkgd.policy debian/mzansi-pkgd/usr/share/polkit-1/actions/

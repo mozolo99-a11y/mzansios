@@ -155,8 +155,13 @@ def main() -> int:
         # ---- 1. Services active/enabled/confined ------------------------------
         code, state_out = shell.run("systemctl is-active mzansi-hwd mzansi-secd mzansi-pkgd; echo ---; systemctl is-enabled mzansi-hwd mzansi-secd mzansi-pkgd")
         details["service_state"] = state_out
-        active_lines = state_out.split("---")[0].split()
-        enabled_lines = state_out.split("---")[1].split() if "---" in state_out else []
+        state_tokens = [
+            line.strip()
+            for line in state_out.splitlines()
+            if line.strip() in ("active", "inactive", "failed", "activating", "deactivating", "enabled", "disabled", "static", "masked", "indirect")
+        ]
+        active_lines = state_tokens[:3]
+        enabled_lines = state_tokens[3:6]
         checks["services_active"] = active_lines == ["active", "active", "active"]
         checks["services_enabled"] = enabled_lines == ["enabled", "enabled", "enabled"]
         code, health_out = shell.run("mzansi health", timeout=30)
@@ -211,7 +216,8 @@ def main() -> int:
         if sec_ok:
             checks["security_secure_boot"] = status["secure_boot"]["state"] == "enabled"
             checks["security_apparmor"] = status["apparmor"]["enabled"] is True and status["apparmor"]["enforcing"] >= 3
-            checks["security_firewall_initial"] = status["firewall"]["installed"] is True and status["firewall"]["active"] is False and status["firewall"]["default_incoming"] == "deny"
+            # The live image ships UFW enabled with a deny-by-default incoming policy.
+            checks["security_firewall_initial"] = status["firewall"]["installed"] is True and status["firewall"]["active"] is True and status["firewall"]["default_incoming"] == "deny"
             checks["security_encryption_honest"] = status["disk_encryption"]["state"] == "none-detected"
             checks["security_updates_from_pkgd"] = status["updates"]["status"] == "available" and isinstance(status["updates"]["pending_total"], int)
             checks["security_antivirus_statement"] = status["antivirus"]["status"] == "not-integrated" and "No antivirus" in status["antivirus"]["claim"]
@@ -235,7 +241,7 @@ def main() -> int:
         details["denied"] = denied_outputs
         checks["denied_all"] = all(entry["exit"] == 1 and "AccessDenied" in entry["output"] for entry in denied_outputs.values())
         _, fwconf_out = shell.run("grep -E '^ENABLED=' /etc/ufw/ufw.conf")
-        checks["denied_no_side_effects"] = "ENABLED=no" in fwconf_out
+        checks["denied_no_side_effects"] = "ENABLED=yes" in fwconf_out
         code, _ = shell.run("dpkg-query -W -f='${Status}' mzansi-testpkg 2>/dev/null | grep -q 'install ok installed'")
         checks["denied_no_install"] = code != 0
         log(f"denied mutations ok={checks['denied_all']} no_side_effects={checks['denied_no_side_effects']}")
@@ -284,7 +290,16 @@ def main() -> int:
         checks["protected_package_refused"] = code == 1 and "protected" in protected_out
         log(f"packages: search={checks['search_finds_testpkg']} install={checks['install_authorized']} present={checks['install_package_present']} remove={checks['remove_authorized']}")
 
-        # ---- 6. Authorized firewall enable/disable -----------------------------
+        # ---- 6. Authorized firewall disable (distinct action) then enable ------
+        code, fw_disable_out = shell.run("sudo -n mzansi security firewall disable", timeout=90)
+        details["firewall_disable_output"] = fw_disable_out.strip()[-600:]
+        _, fw_status_out = shell.run("mzansi security firewall status", timeout=30)
+        details["firewall_status_after_disable"] = fw_status_out.strip()
+        checks["firewall_disable_authorized"] = code == 0 and "Firewall disabled" in fw_disable_out and "inactive" in fw_status_out.splitlines()[0].lower()
+        _, fwconf_out = shell.run("grep -E '^ENABLED=' /etc/ufw/ufw.conf")
+        checks["firewall_disabled_conf"] = "ENABLED=no" in fwconf_out
+        status2, _, _ = shell.json("mzansi security status --json", timeout=30)
+        checks["firewall_disabled_status"] = isinstance(status2, dict) and status2["firewall"]["active"] is False and status2["firewall"]["installed"] is True
         code, fw_enable_out = shell.run("sudo -n mzansi security firewall enable", timeout=90)
         details["firewall_enable_output"] = fw_enable_out.strip()[-600:]
         _, fw_status_out = shell.run("mzansi security firewall status", timeout=30)
@@ -294,13 +309,7 @@ def main() -> int:
         checks["firewall_enabled_conf"] = "ENABLED=yes" in fwconf_out
         status2, _, _ = shell.json("mzansi security status --json", timeout=30)
         checks["firewall_enabled_status"] = isinstance(status2, dict) and status2["firewall"]["active"] is True
-        code, fw_disable_out = shell.run("sudo -n mzansi security firewall disable", timeout=90)
-        details["firewall_disable_output"] = fw_disable_out.strip()[-600:]
-        _, fw_status_out = shell.run("mzansi security firewall status", timeout=30)
-        checks["firewall_disable_authorized"] = code == 0 and "Firewall disabled" in fw_disable_out and "inactive" in fw_status_out.splitlines()[0].lower()
-        _, fwconf_out = shell.run("grep -E '^ENABLED=' /etc/ufw/ufw.conf")
-        checks["firewall_disabled_conf"] = "ENABLED=no" in fwconf_out
-        log(f"firewall: enable={checks['firewall_enable_authorized']} disable={checks['firewall_disable_authorized']}")
+        log(f"firewall: disable={checks['firewall_disable_authorized']} enable={checks['firewall_enable_authorized']}")
 
         # ---- 7. Failure isolation: stop / kill / mask each service ------------
         isolation: dict[str, object] = {}

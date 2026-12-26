@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use zbus::blocking::{Connection, Proxy};
 use zbus::message::Header;
-use zbus::zvariant::OwnedValue;
+use zbus::zvariant::{OwnedValue, Value};
 
 /// polkit authority bus name.
 pub const AUTHORITY_DEST: &str = "org.freedesktop.PolicyKit1";
@@ -38,6 +38,21 @@ pub fn caller_uid(conn: &Connection, sender: &str) -> Result<u32, String> {
         .map_err(|error| format!("GetConnectionUnixUser returned an unexpected body: {error}"))
 }
 
+/// Build the polkit `system-bus-name` subject for a unique bus name.
+///
+/// polkit's subject is a `(kind, details)` struct: the kind must be
+/// `system-bus-name` and the details map must contain `name` with the unique
+/// bus name of the process being authorized (taken from the D-Bus header).
+pub fn system_bus_name_subject(
+    sender: &str,
+) -> Result<(String, HashMap<String, OwnedValue>), String> {
+    let name = OwnedValue::try_from(Value::from(sender.to_owned()))
+        .map_err(|error| format!("cannot encode caller name: {error}"))?;
+    let mut details = HashMap::new();
+    details.insert("name".to_string(), name);
+    Ok(("system-bus-name".to_string(), details))
+}
+
 /// Check whether `sender` may perform `action_id`.
 ///
 /// * `sender` must be the unique bus name from the incoming message header
@@ -58,7 +73,7 @@ pub fn authorize_action(
     }
     let authority = Proxy::new(conn, AUTHORITY_DEST, AUTHORITY_PATH, AUTHORITY_INTERFACE)
         .map_err(|error| format!("cannot create polkit authority proxy: {error}"))?;
-    let subject: (String, HashMap<String, OwnedValue>) = (sender.to_string(), HashMap::new());
+    let subject = system_bus_name_subject(sender)?;
     let details: HashMap<String, String> = HashMap::new();
     let flags: u32 = u32::from(allow_interaction);
     let cancellation_id = "";
@@ -124,5 +139,16 @@ mod tests {
         assert_eq!(AUTHORITY_DEST, "org.freedesktop.PolicyKit1");
         assert_eq!(AUTHORITY_PATH, "/org/freedesktop/PolicyKit1/Authority");
         assert_eq!(AUTHORITY_INTERFACE, "org.freedesktop.PolicyKit1.Authority");
+    }
+
+    #[test]
+    fn subject_uses_the_system_bus_name_kind_and_caller_name() {
+        let (kind, details) = system_bus_name_subject(":1.42").expect("subject");
+        assert_eq!(kind, "system-bus-name");
+        let name = details.get("name").expect("name detail");
+        let decoded = String::try_from(name.try_clone().expect("clone")).expect("string");
+        assert_eq!(decoded, ":1.42");
+        let (kind, _) = system_bus_name_subject(":1.43").expect("subject");
+        assert_eq!(kind, "system-bus-name");
     }
 }

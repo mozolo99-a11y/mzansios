@@ -1,0 +1,2 @@
+# Bundled Mzansi OS package repository (signed by the Mzansi archive keyring).
+deb [signed-by=/usr/share/keyrings/mzansi-archive-keyring.gpg] file:/opt/mzansi/repo mzansi-stable main

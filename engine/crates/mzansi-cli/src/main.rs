@@ -284,6 +284,29 @@ fn cmd_health(service_name: &str) -> i32 {
     i32::from(!all_ok)
 }
 
+/// Convert one `a{sv}` value to JSON, trying the scalar types used by the
+/// Mzansi services (string, bool, u32 counters, u64 counters).
+fn owned_to_json(value: &OwnedValue) -> serde_json::Value {
+    let cloned = || {
+        value
+            .try_clone()
+            .unwrap_or_else(|_| OwnedValue::from(0_u32))
+    };
+    if let Ok(text) = String::try_from(cloned()) {
+        return serde_json::Value::String(text);
+    }
+    if let Ok(flag) = bool::try_from(cloned()) {
+        return serde_json::Value::Bool(flag);
+    }
+    if let Ok(number) = u32::try_from(cloned()) {
+        return serde_json::Value::from(number);
+    }
+    if let Ok(number) = u64::try_from(cloned()) {
+        return serde_json::Value::from(number);
+    }
+    serde_json::Value::Null
+}
+
 fn cmd_hardware(command: HardwareCommand) -> i32 {
     let connection = match bus() {
         Ok(connection) => connection,
@@ -472,53 +495,17 @@ fn cmd_hardware(command: HardwareCommand) -> i32 {
                 let mut object = serde_json::Map::new();
                 for key in keys {
                     let Some(value) = map.get(key) else { continue };
-                    let rendered = if let Ok(text) = String::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        serde_json::Value::String(text)
-                    } else if let Ok(flag) = bool::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        serde_json::Value::Bool(flag)
-                    } else if let Ok(number) = u64::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        serde_json::Value::from(number)
-                    } else {
-                        serde_json::Value::Null
-                    };
-                    object.insert(key.clone(), rendered);
+                    object.insert(key.clone(), owned_to_json(value));
                 }
                 println!("{}", serde_json::Value::Object(object));
             } else {
                 for key in keys {
                     let Some(value) = map.get(key) else { continue };
-                    let rendered = if let Ok(text) = String::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        text
-                    } else if let Ok(flag) = bool::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        flag.to_string()
-                    } else if let Ok(number) = u64::try_from(
-                        value
-                            .try_clone()
-                            .unwrap_or_else(|_| OwnedValue::from(0_u32)),
-                    ) {
-                        number.to_string()
-                    } else {
-                        "?".to_string()
+                    let rendered = match owned_to_json(value) {
+                        serde_json::Value::String(text) => text,
+                        serde_json::Value::Bool(flag) => flag.to_string(),
+                        serde_json::Value::Number(number) => number.to_string(),
+                        _ => "?".to_string(),
                     };
                     println!("{key}: {rendered}");
                 }
