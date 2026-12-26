@@ -377,7 +377,11 @@ def main() -> int:
             alive_masked, desktop_masked = desktop_alive()
             entry["masked_health_exit"] = hcode
             entry["masked_health_reports_unavailable"] = (
-                hcode == 1 and f"{unit} " in hout and "unavailable" in hout and hout.count(" ok ") == 2
+                hcode == 1
+                and "unavailable" in hout
+                and "masked" in hout
+                and f"{unit}.service" in hout
+                and hout.count(" ok ") == 2
             )
             entry["masked_cli_exit"] = ccode
             entry["masked_cli_diagnostic"] = cout.strip()[-220:]

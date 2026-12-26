@@ -6,6 +6,10 @@
 
 | Component | Location | State |
 | --- | --- | --- |
+| App Installer GUI | `desktop/mzansi-app-installer` | Qt 6/QML wizard (inspect summary, signature/compatibility honesty, consent, network/desktop options, progress/cancel, completion/launch); offscreen screenshot verified; installed as the default EXE/MSI MIME handler |
+| Runtime package | `packaging/mzansi-wine-runtime`, `image/m1/packages.list` | `mzansi-wine-runtime` depends on Ubuntu 26.04 `wine64` + `libwine`, ships `/usr/lib/mzansi/wine/wine-10.0-amd64/runtime.json` |
+| Per-user application service | `engine/crates/mzansi-appd`, `packaging/mzansi-engine` | `os.mzansi.Apps1` on the session bus: SQLite registry, inspect, install, cancel, jobs, list/app, launch, uninstall, grants, network/desktop toggles, history; D-Bus activation + user unit; `mzansi-launch` and `mzansi-apps` binaries |
+| Sandbox launch path | `mzansi-appd` + `mzansi-sandbox` | `wineboot --init` and installers/apps each run in a transient systemd user scope wrapping `bwrap --unshare-all`; per-app prefix at `~/.local/share/mzansi/apps/<id>/prefix` bound at `/home/user/.wine` (ADR-0005 layout); wait for cgroup empty; cancel/timeout stop the cgroup; failed/cancelled installs cleaned up |
 | In-project installer fixtures | `fixtures/m4/` (`scripts/build/m4-fixtures.sh`) | Real NSIS 32-bit PE installer and wixl-built MSI, both built from project sources, metadata/digests recorded in `fixtures/m4/README.md` |
 | Bounded PE/COFF inspector | `engine/crates/mzansi-winpe` | PE32/PE32+ headers, architecture, subsystem, DLL/system flags, CLR header, Authenticode certificate-table presence and WIN_CERTIFICATE entry decoding, installer hints (NSIS, Inno Setup, InstallShield, WiX Burn); truncation/corruption tests; validated against the real NSIS fixture |
 | Bounded MSI/OLE inspector | `engine/crates/mzansi-msi` | CFBF header/FAT/DIFAT/directory/mini-stream reader, MSI classification, SummaryInformation metadata (product, author, template/architecture, revision); validated against the real wixl MSI |
@@ -14,7 +18,7 @@
 | Bubblewrap invocation builder | `engine/crates/mzansi-sandbox` | Builds the complete `bwrap` argv from a validated `SandboxSpec`: no host home/root/tmp, no D-Bus sockets, private `/proc` `/dev` `/tmp`, read-only runtime and installer, allow-listed folder grants, opt-in network, optional Wayland socket; unit tested |
 | Host-level spike evidence | [`docs/testing/evidence/m4/spike-notes.md`](../testing/evidence/m4/spike-notes.md) | Wine 10 `wine64` (experimental WoW64) ran the NSIS EXE and `msiexec` MSI silently on the host; both also ran inside `bwrap --unshare-all --unshare-net` with host home/root hidden and network denied; `--share-net` verified to restore networking |
 
-Not started yet: `mzansi-appd` (session service, registry, job supervision), Wine runtime packaging under `/usr/lib/mzansi/wine/<runtime-id>`, Authenticode verification, compatibility database, installer monitor/discovery, lifecycle (uninstall/repair/backup), `mzansi-app-installer` GUI, desktop/Explorer integration, live-ISO isolation/acceptance tests.
+Not done yet: Authenticode cryptographic verification, signed compatibility database entries/packaging, PE icon extraction, Windows registry uninstall-entry scanning, file-type association registration from prefixes, repair/backup/update policy, AppArmor sandbox profile, live-ISO verification of the M4 flow (in progress), GUI wizard click-through evidence, real third-party licensed EXE/MSI acceptance apps.
 
 ## Design for the next slices
 
