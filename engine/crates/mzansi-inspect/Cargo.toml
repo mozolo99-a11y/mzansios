@@ -1,0 +1,18 @@
+[package]
+name = "mzansi-inspect"
+description = "Aggregated installer inspection (type, architecture, hash, metadata, signature state, compatibility) for Mzansi OS (M4)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+mzansi-compat.workspace = true
+mzansi-msi.workspace = true
+mzansi-winpe.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

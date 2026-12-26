@@ -12,6 +12,7 @@ members = [
     "crates/mzansi-sandbox",
     "crates/mzansi-compat",
     "crates/mzansi-lnk",
+    "crates/mzansi-inspect",
 ]
 
 [workspace.package]
@@ -46,10 +47,14 @@ redundant_closure_for_method_calls = "allow"
 
 [workspace.dependencies]
 clap = { version = "4", features = ["derive"] }
+mzansi-compat = { path = "crates/mzansi-compat" }
 mzansi-core = { path = "crates/mzansi-core" }
 mzansi-ipc = { path = "crates/mzansi-ipc" }
+mzansi-msi = { path = "crates/mzansi-msi" }
+mzansi-winpe = { path = "crates/mzansi-winpe" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
 thiserror = "2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
