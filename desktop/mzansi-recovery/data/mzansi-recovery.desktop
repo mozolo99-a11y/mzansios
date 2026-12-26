@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi Recovery Manager
+GenericName=Recovery and Backups
+Comment=Root snapshots, encrypted backups, diagnostics and recovery status
+Exec=mzansi-recovery
+Icon=mzansi-logo
+Terminal=false
+Categories=System;Utility;Archiving;
+Keywords=recovery;snapshot;backup;restore;diagnostics;btrfs;restic;
+StartupNotify=true
+StartupWMClass=mzansi-recovery

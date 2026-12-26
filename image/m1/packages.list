@@ -86,5 +86,9 @@ mzansi-app-installer
 bubblewrap
 # Mzansi OS recovery engine (M5.1): snapshots, encrypted backups, diagnostics.
 mzansi-recd
+mzansi-recovery
 btrfs-progs
 restic
+# Polkit authentication agent for Plasma so Mzansi applications can request
+# administrator authorization interactively from the desktop session.
+polkit-kde-agent-1

@@ -1,0 +1,17 @@
+Source: mzansi-recovery
+Section: utils
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, qt6-base-dev, qt6-declarative-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-recovery
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, mzansi-recd, qml6-module-qtquick, qml6-module-qtquick-window, fonts-noto-core
+Description: Mzansi OS Recovery Manager
+ Qt 6/QML application over the real mzansi-recd D-Bus service: shows the
+ always-visible root-snapshot caveat, creates and deletes Btrfs root snapshots
+ when supported, runs encrypted restic backup/restore, creates
+ administrator diagnostics bundles, shows recovery history and honestly marks
+ boot repair and recovery USB as awaiting M6 validation.

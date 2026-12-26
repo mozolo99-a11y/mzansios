@@ -1,0 +1,5 @@
+mzansi-recovery (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi Recovery Manager GUI for the M5.1 recovery service.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000

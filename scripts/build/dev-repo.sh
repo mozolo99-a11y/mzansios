@@ -16,7 +16,7 @@ work_dir="${build_root}/repo-work"
 gnupg_home="${MZANSI_DEV_GNUPGHOME:-${HOME}/.config/mzansi/dev-gnupg}"
 key_uid="${MZANSI_DEV_KEY_UID:-Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>}"
 keyring="${work_dir}/mzansi-archive-keyring.gpg"
-packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer" "mzansi-app-installer" "mzansi-engine" "mzansi-wine-runtime" "mzansi-testpkg")
+packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer" "mzansi-app-installer" "mzansi-recovery" "mzansi-engine" "mzansi-wine-runtime" "mzansi-testpkg")
 
 if [[ "${EUID}" -eq 0 && "${MZANSI_ALLOW_ROOT:-0}" != "1" ]]; then
     echo "error: run dev-repo.sh as the non-root builder account (for example: su - mzansi -c '...')" >&2
@@ -126,6 +126,10 @@ build_package() {
         mzansi-app-installer)
             install -d -m 0755 "${stage}/src"
             cp -a "${repo_root}/desktop/mzansi-app-installer/." "${stage}/src/"
+            ;;
+        mzansi-recovery)
+            install -d -m 0755 "${stage}/src"
+            cp -a "${repo_root}/desktop/mzansi-recovery/." "${stage}/src/"
             ;;
         mzansi-engine)
             # The Rust workspace is copied next to the Debian packaging tree;
