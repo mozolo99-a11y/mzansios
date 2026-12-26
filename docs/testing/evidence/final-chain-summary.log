@@ -1,0 +1,13 @@
+iso=/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+verify exit: 0
+=== M4 EXE/MSI live test ===
+m4 exit: 0
+M4 result: PASS 342.01 failed: [] reason: all M4 EXE/MSI engine checks passed
+M4 checks passed: 58 / 58
+=== M5.1 recovery live test ===
+m5 exit: 1
+M5.1 result: FAIL 717.0 failed: ['diagnostics_no_shadow_file', 'no_apparmor_denials'] reason: failed checks: diagnostics_no_shadow_file, no_apparmor_denials
+M5.1 checks passed: 38 / 40
+=== boot matrix ===
+boot exit: 0
+=== M3 services live test ===

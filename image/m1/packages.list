@@ -92,3 +92,6 @@ restic
 # Polkit authentication agent for Plasma so Mzansi applications can request
 # administrator authorization interactively from the desktop session.
 polkit-kde-agent-1
+# Mzansi OS installer (M6.1 prototype): Calamares config, branding and
+# offline squashfs installation. Not release-ready until G6 validation.
+mzansi-calamares

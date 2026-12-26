@@ -1,0 +1,5 @@
+[20:44:23] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for the M3 services test
+[20:45:47] services active=True enabled=True health=True apparmor=True
+[20:45:52] inventory ok=True profile=True secure_boot=True firmware=True
+[20:45:52] security status ok=True
+[20:45:57] denied mutations ok=True no_side_effects=True

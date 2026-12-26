@@ -1,0 +1,11 @@
+[20:28:37] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for the M5.1 recovery test
+[20:29:47] packages ok=True
+[20:29:50] status ok=True restic=True nonbtrfs=True active=True apparmor=True
+[20:29:56] denied all=True no_history=True
+[20:31:57] diagnostics created=True private=True members=True
+[20:31:58] non-btrfs snapshot refused=True
+[20:39:32] backup=True restore=True content=True wrongpass=True
+[20:39:33] history records=True no_secret=True
+[20:40:33] gui loaded=True clean=True
+[20:40:35] M5.1 recovery test FAIL: failed checks: diagnostics_no_shadow_file, no_apparmor_denials (717.0s)
+{"status": "FAIL", "reason": "failed checks: diagnostics_no_shadow_file, no_apparmor_denials", "failed_checks": ["diagnostics_no_shadow_file", "no_apparmor_denials"]}

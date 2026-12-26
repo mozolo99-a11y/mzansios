@@ -1,0 +1,372 @@
+{
+  "status": "PASS",
+  "reason": "all M4 EXE/MSI engine checks passed",
+  "iso": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
+  "media_attached": true,
+  "data_attached": true,
+  "checks": {
+    "session_env": true,
+    "packages_installed": true,
+    "tools_present": true,
+    "apps_disk_mounted": true,
+    "appd_health": true,
+    "runtime_default": true,
+    "runtime_manifest": true,
+    "compat_db_loaded": true,
+    "media_mounted": true,
+    "mime_exe_handler": true,
+    "mime_msi_handler": true,
+    "installer_desktop_exec": true,
+    "inspect_exe": true,
+    "inspect_msi": true,
+    "unsigned_consent_required": true,
+    "malformed_rejected": true,
+    "truncated_rejected": true,
+    "rejections_register_nothing": true,
+    "install_exe_authorized": true,
+    "exe_registered": true,
+    "install_exe_not_root": true,
+    "exe_prefix_files": true,
+    "exe_desktop_entry": true,
+    "exe_desktop_shortcut": true,
+    "exe_private_permissions": true,
+    "exe_install_log_kept": true,
+    "launch_exe_runs": true,
+    "launch_bwrap_captured": true,
+    "launch_sandbox_argv": true,
+    "launch_no_host_home_bind": true,
+    "launch_runs_as_user": true,
+    "launch_log_no_host_home": true,
+    "launch_network_denied_default": true,
+    "launch_log_owner_user": true,
+    "network_toggle_share_net": true,
+    "file_argument_reaches_app": true,
+    "ungranted_file_refused": true,
+    "home_grant_refused": true,
+    "install_msi_authorized": true,
+    "msi_registered": true,
+    "launch_msi_runs": true,
+    "prefixes_separate": true,
+    "prefix_logs_separate": true,
+    "cancel_stops_sandbox": true,
+    "cancel_registers_nothing": true,
+    "cancel_cleans_staging": true,
+    "timeout_fails_cleanly": true,
+    "timeout_registers_nothing": true,
+    "appd_stop_desktop_alive": true,
+    "appd_stop_native_files": true,
+    "appd_dbus_reactivates": true,
+    "uninstall_vendor_uninstaller": true,
+    "uninstall_removed_prefix": true,
+    "uninstall_delete_only": true,
+    "all_apps_uninstalled": true,
+    "history_records_outcomes": true,
+    "desktop_alive_final": true,
+    "appd_healthy_final": true
+  },
+  "details": {
+    "packages": "bubblewrap=0.11.1-1ubuntu0.3\nlibwine=10.0~repack-12ubuntu1\nmzansi-app-installer=0.1.0\nmzansi-appd=0.1.0\nmzansi-wine-runtime=0.1.0\nwine64=10.0~repack-12ubuntu1\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_2__\nmzansi@mzansi-live:~$",
+    "tools": "/usr/bin/mzansi-apps\n/usr/bin/mzansi-launch\n/usr/bin/mzansi-app-installer\n/usr/bin/bwrap\n/usr/bin/wine64\nbubblewrap 0.11.1\nwine-10.0 (Ubuntu 10.0~repack-12ubuntu1)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_3__\nmzansi@mzansi-live:~$",
+    "apps_disk": "DEVAPPS=/dev/vda\nAPPS_MOUNT_OK\n/dev/vda        4.9G  1.4M  4.6G   1% /home/mzansi/.local/share/mzansi/apps\n __M4EXIT=0\nmzansi@mzansi-live:~$",
+    "health": "mzansi-appd ok 0.1.0 (uptime 43s, backend sqlite+bubblewrap+systemd-user, 0 application(s) registered, runtime wine-10.0-amd64)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_5__\nmzansi@mzansi-live:~$",
+    "runtimes": {
+      "compatibility_database": {
+        "entries": 0,
+        "error": null,
+        "generated_at": "1970-01-01",
+        "path": "/usr/share/mzansi/compat/compat-db.json"
+      },
+      "default_runtime_id": "wine-10.0-amd64",
+      "host_architecture": "amd64",
+      "notes": [
+        "Wine is a compatibility layer, not a security sandbox; every install and launch runs inside Bubblewrap with a per-application prefix.",
+        "32-bit x86 installers on amd64 rely on Wine's experimental WoW64 because Ubuntu 26.04 does not ship wine32.",
+        "No antivirus protection is installed or claimed."
+      ],
+      "runtimes": [
+        {
+          "compatible_with_host": true,
+          "components": [
+            "wine64",
+            "libwine",
+            "wow64"
+          ],
+          "host_architecture": "amd64",
+          "id": "wine-10.0-amd64",
+          "installed": true,
+          "notes": "Wine 10.0 from the Ubuntu 26.04 archive. Ubuntu 26.04 does not ship wine32; 32-bit x86 installers run through Wine's experimental WoW64 support included in wine64. Wine is a compatibility layer, not a security sandbox; mzansi-appd always runs it inside Bubblewrap with a per-application prefix. No Microsoft DLLs, fonts or system files are redistributed.",
+          "path": "/usr/lib/mzansi/wine/wine-10.0-amd64",
+          "schema": 1,
+          "wine_version": "10.0"
+        }
+      ],
+      "schema": 1
+    },
+    "fixtures": "DEV=/dev/sda\nM4MOUNT_OK\nmzansi-demo-setup.exe\nmzansi-demo.msi\nmzansi-slow-setup.exe\n __M4EXIT=0\nmzansi@mzansi-live:~$",
+    "mime_defaults": "application/x-ms-dos-executable=mzansi-app-installer.desktop\napplication/vnd.microsoft.portable-executable=mzansi-app-installer.desktop\napplication/x-msdownload=mzansi-app-installer.desktop\napplication/x-msi=mzansi-app-installer.desktop\n---\nType=Application\nExec=mzansi-app-installer %f\nMimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.microsoft.portable-executable;\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_8__\nmzansi@mzansi-live:~$",
+    "exe_report": {
+      "architecture": "x86",
+      "architecture_supported": true,
+      "compatibility": {
+        "entry": null,
+        "rating": null,
+        "status": "untested"
+      },
+      "consent_reason": "unsigned",
+      "file_name": "mzansi-demo-setup.exe",
+      "file_size": 129975,
+      "host_architecture": "amd64",
+      "installer_hint": "nsis",
+      "is_pe32_plus": false,
+      "kind": "exe",
+      "metadata": {
+        "certificates": [],
+        "entry_point_rva": 17418,
+        "has_certificate_table": false,
+        "has_clr_header": false,
+        "machine": "X86",
+        "sections": 7,
+        "size_of_image": 376832,
+        "subsystem": "WindowsGui"
+      },
+      "notes": [
+        "The installer is not digitally signed. Unsigned installers are allowed only after explicit user consent.",
+        "No recorded compatibility test matches this exact installer file, host architecture and runtime; it is shown as untested."
+      ],
+      "requires_consent": true,
+      "requires_dotnet": false,
+      "runtime": {
+        "available": true,
+        "id": "wine-10.0-amd64"
+      },
+      "sha256": "7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2",
+      "signature": {
+        "certificate_entries": 0,
+        "cryptographically_verified": false,
+        "pkcs7_entries": 0,
+        "state": "unsigned"
+      }
+    },
+    "msi_report": {
+      "architecture": "x86",
+      "architecture_supported": true,
+      "compatibility": {
+        "entry": null,
+        "rating": null,
+        "status": "untested"
+      },
+      "consent_reason": "unsigned",
+      "file_name": "mzansi-demo.msi",
+      "file_size": 17408,
+      "host_architecture": "amd64",
+      "installer_hint": "msi",
+      "is_pe32_plus": false,
+      "kind": "msi",
+      "metadata": {
+        "product_name": "Mzansi Demo MSI",
+        "streams": [
+          "\u4840\u3f3f\u4577\u446c\u3b6a\u45e4\u4824",
+          "\u4840\u3f3f\u4577\u446c\u3e6a\u44b2\u482f",
+          "\u0005SummaryInformation",
+          "\u4227\u44b0\u41be\u4164",
+          "\u4840\u4596\u3bec\u43ec\u3c68\u45a4\u482b",
+          "\u4840\u41ca\u4330\u3bb1\u423b\u4626\u4237\u421c\u4634\u4468\u4226",
+          "\u4840\u420f\u45e4\u4578\u4828",
+          "\u4840\u448c\u44f0\u4472\u4468\u4837",
+          "\u4840\u4452\u45f6\u43e4\u3faf\u3f12\u4528\u4238\u41b1\u4828",
+          "\u4840\u4559\u44f2\u4568\u4737",
+          "\u4840\u430d\u4235\u45e6\u4572\u483c",
+          "\u4840\u430f\u422f",
+          "\u4840\u420f\u45e4\u4578\u3b28\u4432\u44b3\u4231\u45f1\u4836",
+          "\u4840\u41ca\u45f9\u46ce\u41a8\u45f8\u3f28\u4528\u4238\u41b1\u4828",
+          "\u4840\u4452\u45f6\u43e4\u3baf\u423b\u4626\u4237\u421c\u4634\u4468\u4226",
+          "\u4840\u41ca\u4330\u3fb1\u3f12\u4528\u4238\u41b1\u4828",
+          "\u4840\u4216\u4327\u4824",
+          "\u4840\u3b3f\u43f2\u4438\u45b1",
+          "\u4840\u3f7f\u4164\u422f\u4836"
+        ],
+        "summary": {
+          "app_name": "msitools 0.106",
+          "author": "Mzansi OS Test Fixtures",
+          "keywords": "Installer",
+          "last_saved_by": "",
+          "revision": "{E990E18D-FBC0-4247-90BC-F287D841329B}",
+          "subject": "Mzansi Demo MSI",
+          "template": "Intel;1033",
+          "title": "Installation Database"
+        }
+      },
+      "notes": [
+        "Windows Installer database detected; installation runs through Wine msiexec inside the sandbox.",
+        "No recorded compatibility test matches this exact installer file, host architecture and runtime; it is shown as untested."
+      ],
+      "requires_consent": true,
+      "requires_dotnet": false,
+      "runtime": {
+        "available": true,
+        "id": "wine-10.0-amd64"
+      },
+      "sha256": "41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357",
+      "signature": {
+        "certificate_entries": 0,
+        "cryptographically_verified": false,
+        "pkcs7_entries": 0,
+        "state": "unsigned"
+      }
+    },
+    "consent_refusal": "appjob-install-1798309532-1\nappjob-install-1798309532-1: running 5% (inspecting)\nappjob-install-1798309532-1: failed 5% (failed) - The installer signature state is 'unsigned' and no cryptographic verification is available; set allow_unsigned=true only after reviewing the warning.\nThe installer signature state is 'unsigned' and no cryptographic verification is available; set allow_unsigned=true only after reviewing the warning.\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_11__\nmzansi@mzansi-live:~$",
+    "malformed_install": "appjob-install-1798309532-2\nappjob-install-1798309532-2: running 5% (inspecting)\nappjob-install-1798309532-2: failed 5% (failed) - The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).\nThe file is not a valid Windows EXE or MSI installer (not registered, nothing was run).\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_12__\nmzansi@mzansi-live:~$",
+    "truncated_install": "appjob-install-1798309533-3\nappjob-install-1798309533-3: running 5% (inspecting)\nappjob-install-1798309533-3: failed 5% (failed) - The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).\nThe file is not a valid Windows EXE or MSI installer (not registered, nothing was run).\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_13__\nmzansi@mzansi-live:~$",
+    "install_exe_output": "appjob-install-1798309534-4\nappjob-install-1798309534-4: running 5% (inspecting)\nappjob-install-1798309534-4: running 20% (preparing prefix)\nappjob-install-1798309534-4: running 42% (running installer)\nappjob-install-1798309534-4: running 75% (discovering installed application)\nappjob-install-1798309534-4: succeeded 100% (succeeded)\nInstalled Mzansi Demo (mzansi-7b582bd9532f)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_15__\nmzansi@mzansi-live:~$",
+    "app_exe": {
+      "app_id": "mzansi-7b582bd9532f",
+      "display_name": "Mzansi Demo",
+      "publisher": "",
+      "version": "",
+      "architecture": "x86",
+      "runtime_id": "wine-10.0-amd64",
+      "installer_sha256": "7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2",
+      "installer_type": "exe",
+      "signature_state": "unsigned",
+      "installed_at": "2026-12-26T18:26:20Z",
+      "updated_at": "2026-12-26T18:26:20Z",
+      "executable": "drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe",
+      "uninstaller": "drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe",
+      "arguments": "",
+      "network": false,
+      "prefix_size_bytes": 1268882039,
+      "shortcuts": [],
+      "desktop_shortcut": true
+    },
+    "exe_prefix": "/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe\n/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/payload.txt\n/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe\n---\n---\nType=Application\nName=Mzansi Demo\nExec=mzansi-launch mzansi-7b582bd9532f %f\nX-Mzansi-AppId=mzansi-7b582bd9532f\n---\n1\n---\n700 mzansi\n700 mzansi\n700 mzansi\n---\ninstall.log\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_17__\nmzansi@mzansi-live:~$",
+    "launch_exe": "BWRAP=1912 /usr/bin/bwrap --unshare-all --die-with-parent --new-session --proc /proc --dev /dev --tmpfs /tmp --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /bin /bin --ro-bind /sbin /sbin --ro-bind /lib /lib --ro-bind /lib64 /lib64 --clearenv --ro-bind /usr/lib/mzansi/wine/wine-10.0-amd64 /usr/lib/mzansi/wine/wine-10.0-amd64 --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/home /home/user --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix /home/user/.wine --dir /run/user/1000 --bind /run/user/1000/wayland-0 /run/user/1000/wayland-0 --ro-bind /tmp/.X11-unix /tmp/.X11-unix --setenv HOME /home/user --setenv USER mzansi --setenv LOGNAME mzansi --setenv WINEPREFIX /home/user/.wine --setenv WINEDEBUG -all --setenv WINEDLLOVERRIDES mscoree,mshtml= --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv XDG_RUNTIME_DIR /run/user/1000 --setenv XDG_SESSION_TYPE wayland --setenv WAYLAND_DISPLAY wayland-0 --setenv DISPLAY :0 --chdir /home/user -- /usr/bin/wine64 Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe\nBWRAP_USER=mzansi\nLOG_BEGIN\nlaunched command=\"Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe\"\nhost_home_visible=no\nhost_apps_visible=no\nnetwork=denied\npid=32\nLOG_END\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_18__\nmzansi@mzansi-live:~$",
+    "network_toggle_evidence": {
+      "bwrap": [
+        "BWRAP_NET=2012 /usr/bin/bwrap --unshare-all --die-with-parent --new-session --proc /proc --dev /dev --tmpfs /tmp --share-net --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /bin /bin --ro-bind /sbin /sbin --ro-bind /lib /lib --ro-bind /lib64 /lib64 --clearenv --ro-bind /usr/lib/mzansi/wine/wine-10.0-amd64 /usr/lib/mzansi/wine/wine-10.0-amd64 --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/home /home/user --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix /home/user/.wine --dir /run/user/1000 --bind /run/user/1000/wayland-0 /run/user/1000/wayland-0 --ro-bind /tmp/.X11-unix /tmp/.X11-unix --setenv HOME /home/user --setenv USER mzansi --setenv LOGNAME mzansi --setenv WINEPREFIX /home/user/.wine --setenv WINEDEBUG -all --setenv WINEDLLOVERRIDES mscoree,mshtml= --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv XDG_RUNTIME_DIR /run/user/1000 --setenv XDG_SESSION_TYPE wayland --setenv WAYLAND_DISPLAY wayland-0 --setenv DISPLAY :0 --chdir /home/user -- /usr/bin/wine64 Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe"
+      ],
+      "log": "user/1000/wayland-0 /run/user/1000/wayland-0 --ro-bind /tmp/.X11-unix /tmp/.X11-unix --setenv HOME /home/user --setenv USER mzansi --setenv LOGNAME mzansi --setenv WINEPREFIX /home/user/.wine --setenv WINEDEBUG -all --setenv WINEDLLOVERRIDES mscoree,mshtml= --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv XDG_RUNTIME_DIR /run/user/1000 --setenv XDG_SESSION_TYPE wayland --setenv WAYLAND_DISPLAY wayland-0 --setenv DISPLAY :0 --chdir /home/user -- /usr/bin/wine64 Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe\nlaunched command=\"Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe\"\nhost_home_visible=no\nhost_apps_visible=no\nnetwork=reachable\npid=32\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_20__\nmzansi@mzansi-live:~$"
+    },
+    "file_association": "Granted /home/mzansi/Documents as Documents to mzansi-7b582bd9532f\nlaunched command=\"Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemo\\mzansi-demo-app.exe\" Z:\\home\\user\\Documents\\mzansi-m4-note.txt\narg=Z:\\home\\user\\Documents\\mzansi-m4-note.txt arg_read=ok arg_content=MZANSI_M4_FILE_OK\nhost_home_visible=no\nhost_apps_visible=no\nnetwork=denied\npid=32\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_22__\nmzansi@mzansi-live:~$",
+    "ungranted_file_refusal": "mzansi-launch: org.freedesktop.DBus.Error.InvalidArgs: the file is outside the folders granted to this application; grant its folder first\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_23__\nmzansi@mzansi-live:~$",
+    "home_grant_refusal": "mzansi-apps: org.freedesktop.DBus.Error.InvalidArgs: grant folder must be a subdirectory of the user's home directory, not the home itself\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_24__\nmzansi@mzansi-live:~$",
+    "install_msi_output": "appjob-install-1798309599-8\nappjob-install-1798309599-8: running 20% (preparing prefix)\nappjob-install-1798309599-8: running 42% (running installer)\nappjob-install-1798309599-8: succeeded 100% (succeeded)\nInstalled Mzansi Demo MSI (mzansi-41e24c8ab0e1)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_25__\nmzansi@mzansi-live:~$",
+    "app_msi": {
+      "app_id": "mzansi-41e24c8ab0e1",
+      "display_name": "Mzansi Demo MSI",
+      "publisher": "Mzansi OS Test Fixtures",
+      "version": "",
+      "architecture": "x86",
+      "runtime_id": "wine-10.0-amd64",
+      "installer_sha256": "41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357",
+      "installer_type": "msi",
+      "signature_state": "unsigned",
+      "installed_at": "2026-12-26T18:27:21Z",
+      "updated_at": "2026-12-26T18:27:21Z",
+      "executable": "drive_c/users/mzansi/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe",
+      "uninstaller": null,
+      "arguments": "",
+      "network": false,
+      "prefix_size_bytes": 1269115039,
+      "shortcuts": [],
+      "desktop_shortcut": true
+    },
+    "launch_msi": "launched command=\"Z:\\home\\user\\.wine\\drive_c\\users\\mzansi\\AppData\\Local\\MzansiDemoMsi\\mzansi-msi-app.exe\"\nhost_home_visible=no\nhost_apps_visible=no\nnetwork=denied\npid=32\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_27__\nmzansi@mzansi-live:~$",
+    "isolation": "APP1_LOG_IN_APP1=yes\nAPP2_LOG_IN_APP2=yes\nAPP2_EXE_IN_APP1=0\nAPP1_EXE_IN_APP2=0\nPREFIXES=.jobs .staging lost+found mzansi-41e24c8ab0e1 mzansi-7b582bd9532f\nHOST_APPS_ROOT=1\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_28__\nmzansi@mzansi-live:~$",
+    "cancel_job": "appjob-install-1798309647-10",
+    "cancel_job_result": {
+      "id": "appjob-install-1798309647-10",
+      "kind": "install",
+      "app_id": null,
+      "state": "cancelled",
+      "phase": "cancelled",
+      "progress": 42,
+      "summary": "Installation cancelled",
+      "detail": "cancelled by user; sandbox cgroup stopped",
+      "started_at": "2026-12-26T18:27:27Z",
+      "finished_at": "2026-12-26T18:28:04Z",
+      "unit": "mzansi-app-appjob-install-1798309647-10.scope",
+      "log_tail": "Authorization required, but no authorization protocol specified\n\n"
+    },
+    "cancel_output": "cancellation requested\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_65__\nmzansi@mzansi-live:~$",
+    "timeout_result": "appjob-install-1798309686-11\nappjob-install-1798309686-11: running 20% (preparing prefix)\nappjob-install-1798309686-11: failed 20% (failed) - timed out; sandbox cgroup stopped\ntimed out; sandbox cgroup stopped\n __M4EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_69__\nmzansi@mzansi-live:~$",
+    "appd_stop": "APPD_STOPPED=0\nDESKTOP_ALIVE=1-1\nNATIVE_FILES=MZANSI_M4_FILE_OK\nDESKTOP_ENTRY=present\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_71__\nmzansi@mzansi-live:~$",
+    "appd_restart": "LAUNCH_AFTER_STOP=yes\nAPPD_AFTER=1\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_72__\nmzansi@mzansi-live:~$",
+    "uninstall_exe": "appjob-uninstall-1798309710-2\nappjob-uninstall-1798309710-2: running 0% (queued)\nappjob-uninstall-1798309710-2: running 30% (running vendor uninstaller)\nappjob-uninstall-1798309710-2: running 70% (removing application registration)\nappjob-uninstall-1798309710-2: succeeded 100% (succeeded)\nUninstalled Mzansi Demo (mzansi-7b582bd9532f)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_73__\nmzansi@mzansi-live:~$",
+    "uninstall_msi": "appjob-uninstall-1798309713-3\nappjob-uninstall-1798309713-3: running 70% (removing application registration)\nappjob-uninstall-1798309713-3: succeeded 100% (succeeded)\nUninstalled Mzansi Demo MSI (mzansi-41e24c8ab0e1)\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_75__\nmzansi@mzansi-live:~$",
+    "history": [
+      {
+        "job_id": "appjob-install-1798309686-11",
+        "installer_sha256": "cf2450aef2bcd9e0dcb02b1c3982f6aa44667d7dd860dfc0e2ffa5f1e6bbbb48",
+        "file_name": "mzansi-slow-setup.exe",
+        "state": "failed",
+        "summary": "Preparation timed out",
+        "started_at": "2026-12-26T18:28:06Z",
+        "finished_at": "2026-12-26T18:28:21Z",
+        "app_id": null
+      },
+      {
+        "job_id": "appjob-install-1798309647-10",
+        "installer_sha256": "cf2450aef2bcd9e0dcb02b1c3982f6aa44667d7dd860dfc0e2ffa5f1e6bbbb48",
+        "file_name": "mzansi-slow-setup.exe",
+        "state": "cancelled",
+        "summary": "Installation cancelled",
+        "started_at": "2026-12-26T18:27:27Z",
+        "finished_at": "2026-12-26T18:28:04Z",
+        "app_id": null
+      },
+      {
+        "job_id": "appjob-install-1798309599-8",
+        "installer_sha256": "41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357",
+        "file_name": "mzansi-demo.msi",
+        "state": "succeeded",
+        "summary": "Installed Mzansi Demo MSI (mzansi-41e24c8ab0e1)",
+        "started_at": "2026-12-26T18:26:39Z",
+        "finished_at": "2026-12-26T18:27:21Z",
+        "app_id": "mzansi-41e24c8ab0e1"
+      },
+      {
+        "job_id": "appjob-install-1798309534-4",
+        "installer_sha256": "7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2",
+        "file_name": "mzansi-demo-setup.exe",
+        "state": "succeeded",
+        "summary": "Installed Mzansi Demo (mzansi-7b582bd9532f)",
+        "started_at": "2026-12-26T18:25:34Z",
+        "finished_at": "2026-12-26T18:26:20Z",
+        "app_id": "mzansi-7b582bd9532f"
+      },
+      {
+        "job_id": "appjob-install-1798309533-3",
+        "installer_sha256": "d4bb5104756a49eed02d212361b1acda3821ffec30010d7d3001a0d04ab263f2",
+        "file_name": "truncated.exe",
+        "state": "failed",
+        "summary": "Unsupported file",
+        "started_at": "2026-12-26T18:25:33Z",
+        "finished_at": "2026-12-26T18:25:33Z",
+        "app_id": null
+      },
+      {
+        "job_id": "appjob-install-1798309532-2",
+        "installer_sha256": "aee4d75964be97a9aa266876dedfe758fe11b4429629fba7f60b9c07407ad346",
+        "file_name": "broken.exe",
+        "state": "failed",
+        "summary": "Unsupported file",
+        "started_at": "2026-12-26T18:25:32Z",
+        "finished_at": "2026-12-26T18:25:32Z",
+        "app_id": null
+      },
+      {
+        "job_id": "appjob-install-1798309532-1",
+        "installer_sha256": "7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2",
+        "file_name": "mzansi-demo-setup.exe",
+        "state": "failed",
+        "summary": "Explicit consent required",
+        "started_at": "2026-12-26T18:25:32Z",
+        "finished_at": "2026-12-26T18:25:32Z",
+        "app_id": null
+      }
+    ],
+    "final": "DESKTOP_FINAL=1-1\nmzansi-appd ok 0.1.0 (uptime 9s, backend sqlite+bubblewrap+systemd-user, 0 application(s) registered, runtime wine-10.0-amd64)\nactive\n __M4EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_78__\nmzansi@mzansi-live:~$"
+  },
+  "failed_checks": [],
+  "duration_seconds": 342.01
+}

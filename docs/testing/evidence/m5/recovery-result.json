@@ -1,0 +1,237 @@
+{
+  "status": "FAIL",
+  "reason": "failed checks: diagnostics_no_shadow_file, no_apparmor_denials",
+  "iso": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
+  "checks": {
+    "session_env": true,
+    "packages_installed": true,
+    "status_json": true,
+    "status_root_reported": true,
+    "status_non_btrfs_refusal": true,
+    "status_backup_restic": true,
+    "status_diagnostics": true,
+    "status_boot_repair_disabled": true,
+    "status_usb_disabled": true,
+    "status_caveat": true,
+    "service_active": true,
+    "service_apparmor": true,
+    "initial_snapshots_empty": true,
+    "initial_history_empty": true,
+    "denied_all": true,
+    "denied_no_history": true,
+    "denied_no_repo": true,
+    "diagnostics_created": true,
+    "diagnostics_private": true,
+    "diagnostics_members": true,
+    "diagnostics_no_shadow_file": false,
+    "snapshot_nonbtrfs_refused": true,
+    "snapshot_refusal_no_entry": true,
+    "m6_hooks_disabled": true,
+    "m6_status_json": true,
+    "backup_setup": true,
+    "backup_created": true,
+    "backup_repo_initialised": true,
+    "restore_succeeded": true,
+    "restore_content_matches": true,
+    "wrong_passphrase_fails": true,
+    "passphrase_not_in_error": true,
+    "repo_encrypted_layout": true,
+    "history_records": true,
+    "history_no_passphrase": true,
+    "reply_no_passphrase": true,
+    "gui_loaded": true,
+    "gui_no_qml_errors": true,
+    "journal_ready_line": true,
+    "no_apparmor_denials": false
+  },
+  "details": {
+    "packages": "btrfs-progs\t6.17.1-1build1\nmzansi-recd\t0.1.0\nmzansi-recovery\t0.1.0\npolkit-kde-agent-1\t4:6.6.4-0ubuntu1\nrestic\t0.18.1-3ubuntu1\n__M5EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_2__\nmzansi@mzansi-live:~$",
+    "status": {
+      "backup": {
+        "available": true,
+        "detail": "Backups use restic with a repository passphrase. The passphrase is supplied only through the child process environment and is never logged or placed in arguments.",
+        "encrypted": true,
+        "engine": "restic",
+        "version": "restic 0.18.1 compiled with go1.25.0 on linux/amd64"
+      },
+      "boot_repair": {
+        "available": false,
+        "reason": "Boot repair is implemented behind this typed, polkit-protected interface but is not enabled until it is validated with the M6 installer and recovery environment.",
+        "validated_in": "M6"
+      },
+      "btrfs": {
+        "available": true,
+        "version": "btrfs-progs v6.17.1"
+      },
+      "caveats": [
+        "Root snapshots cover only the root Btrfs subvolume. User data on separate subvolumes or mounts (for example @home), external drives, swap and LUKS keys are not included. Snapshots are not backups. Rollback is performed from the recovery environment and is validated in M6."
+      ],
+      "diagnostics": {
+        "detail": "Diagnostics bundles are administrator-only and contain OS version, Mzansi service status, hardware inventory, security posture, update summary, mounts and recent boot journal lines (no /etc/shadow or credential files).",
+        "directory": "/var/lib/mzansi/recd/diagnostics",
+        "tar_available": true
+      },
+      "history_count": 0,
+      "recovery_usb": {
+        "available": false,
+        "reason": "Recovery USB creation is implemented behind this typed, polkit-protected interface but is not enabled until it is validated in the M6 recovery environment.",
+        "validated_in": "M6"
+      },
+      "root_filesystem": "overlay",
+      "schema": 1,
+      "snapshot_count": 0,
+      "snapshot_ready": false,
+      "snapshot_support_detail": "The root filesystem is 'overlay', not Btrfs. Root snapshots are unavailable and no snapshot feature is faked.",
+      "snapshots_dir": "/var/lib/mzansi/snapshots",
+      "snapshots_dir_separately_mounted": false,
+      "snapshots_supported": false
+    },
+    "service": "active\n841\nmzansi-recd (enforce)\n__M5EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_4__\nmzansi@mzansi-live:~$",
+    "denied": {
+      "snapshot": {
+        "exit": 1,
+        "output": "mzansi-recovery: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.recd.snapshot.create\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_8__\nmzansi@mzansi-live:~$"
+      },
+      "diagnostics": {
+        "exit": 1,
+        "output": "mzansi-recovery: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.recd.diagnostics\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_9__\nmzansi@mzansi-live:~$"
+      },
+      "backup": {
+        "exit": 1,
+        "output": "mzansi-recovery: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.recd.backup\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_10__\nmzansi@mzansi-live:~$"
+      },
+      "repair_boot": {
+        "exit": 1,
+        "output": "mzansi-recovery: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.recd.boot.repair\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_11__\nmzansi@mzansi-live:~$"
+      },
+      "recovery_usb": {
+        "exit": 1,
+        "output": "mzansi-recovery: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.recd.recovery_usb\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_12__\nmzansi@mzansi-live:~$"
+      }
+    },
+    "diagnostics": {
+      "contents": [
+        {
+          "file": "os-release.txt",
+          "ok": true
+        },
+        {
+          "file": "mounts.txt",
+          "ok": true
+        },
+        {
+          "file": "health.txt",
+          "ok": true
+        },
+        {
+          "file": "hardware-inventory.txt",
+          "ok": true
+        },
+        {
+          "file": "security-status.txt",
+          "ok": true
+        },
+        {
+          "file": "updates.txt",
+          "ok": true
+        },
+        {
+          "file": "journal-boot.txt",
+          "ok": true
+        }
+      ],
+      "generated_at": "2026-12-26T18:29:56Z",
+      "note": "The bundle is administrator-only, contains no /etc/shadow or credential files, and should be reviewed before sharing.",
+      "path": "/var/lib/mzansi/recd/diagnostics/diagnostics-1798309795.tar.gz",
+      "schema": 1,
+      "size_bytes": 12038
+    },
+    "diagnostics_bundle": "600 root\n./ ./hardware-inventory.txt ./health.txt ./journal-boot.txt ./mounts.txt ./os-release.txt ./security-status.txt ./updates.txt \nSHADOW_GREP_DONE\nDIR_MODE=755\n__M5EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_16__\nmzansi@mzansi-live:~$",
+    "snapshot_refusal": "mzansi-recovery: org.freedesktop.DBus.Error.Failed: Root snapshots require a Btrfs root filesystem; this system uses 'overlay'. No snapshot was created.\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_17__\nmzansi@mzansi-live:~$",
+    "m6_hooks": {
+      "repair_boot": "mzansi-recovery: org.freedesktop.DBus.Error.Failed: Boot repair is implemented behind this typed, polkit-protected interface but is not enabled until it is validated with the M6 installer and recovery environment.\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_19__\nmzansi@mzansi-live:~$",
+      "recovery_usb": "mzansi-recovery: org.freedesktop.DBus.Error.Failed: Recovery USB creation is implemented behind this typed, polkit-protected interface but is not enabled until it is validated in the M6 recovery environment.\n__M5EXIT=1\nmzansi@mzansi-live:~$ \n__MZCMD_20__\nmzansi@mzansi-live:~$"
+    },
+    "backup": {
+      "paths": [
+        "/home/mzansi/Documents"
+      ],
+      "repository": "/home/mzansi/m5-backup-repo",
+      "schema": 1,
+      "snapshot_id": "c523a7d5715c0016d18054443cdd3ed8c659410dbda5febdaed8a7a715323c4f",
+      "summary": "Encrypted restic backup created in /home/mzansi/m5-backup-repo"
+    },
+    "restore": {
+      "repository": "/home/mzansi/m5-backup-repo",
+      "schema": 1,
+      "summary": "Restored latest backup from /home/mzansi/m5-backup-repo into /home/mzansi/m5-restore",
+      "target": "/home/mzansi/m5-restore"
+    },
+    "wrong_passphrase": {
+      "exit": 1,
+      "output": "mzansi-recovery: org.freedesktop.DBus.Error.Failed: restic restore failed (exit 12):  Fatal: wrong password or no key found\n\n__M5EXIT=1\nmzansi@mzansi-live:~$"
+    },
+    "repo_list": "config data index keys locks snapshots 1\n__M5EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_29__\nmzansi@mzansi-live:~$",
+    "history": {
+      "history": [
+        {
+          "action": "restore",
+          "at": "2026-12-26T18:38:01Z",
+          "caller": ":1.86",
+          "success": false,
+          "summary": "restic restore failed (exit 12):  Fatal: wrong password or no key found\n"
+        },
+        {
+          "action": "restore",
+          "at": "2026-12-26T18:35:01Z",
+          "caller": ":1.84",
+          "success": true,
+          "summary": "Restored latest backup from /home/mzansi/m5-backup-repo into /home/mzansi/m5-restore"
+        },
+        {
+          "action": "backup",
+          "at": "2026-12-26T18:32:03Z",
+          "caller": ":1.81",
+          "success": true,
+          "summary": "Encrypted restic backup created in /home/mzansi/m5-backup-repo"
+        },
+        {
+          "action": "recovery_usb",
+          "at": "2026-12-26T18:31:57Z",
+          "caller": ":1.77",
+          "success": false,
+          "summary": "Recovery USB creation is implemented behind this typed, polkit-protected interface but is not enabled until it is validated in the M6 recovery environment."
+        },
+        {
+          "action": "boot.repair",
+          "at": "2026-12-26T18:31:57Z",
+          "caller": ":1.75",
+          "success": false,
+          "summary": "Boot repair is implemented behind this typed, polkit-protected interface but is not enabled until it is validated with the M6 installer and recovery environment."
+        },
+        {
+          "action": "snapshot.create",
+          "at": "2026-12-26T18:31:56Z",
+          "caller": ":1.72",
+          "success": false,
+          "summary": "Root snapshots require a Btrfs root filesystem; this system uses 'overlay'. No snapshot was created."
+        },
+        {
+          "action": "diagnostics",
+          "at": "2026-12-26T18:29:56Z",
+          "caller": ":1.64",
+          "success": true,
+          "summary": "Diagnostics bundle created at /var/lib/mzansi/recd/diagnostics/diagnostics-1798309795.tar.gz"
+        }
+      ],
+      "schema": 1
+    },
+    "gui": "GUI_EXIT=0\n107718\n0\n__M5EXIT=0\nmzansi@mzansi-live:~$",
+    "journal": "1\n1\nDENIALS\nDec 26 18:29:56 mzansi-live kernel: audit: type=1400 audit(1798309796.544:11): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"mzansi-recd\" pid=1714 comm=\"journalctl\" capability=12  capname=\"net_admin\"\n__M5EXIT=0\nmzansi@mzansi-live:~$ \n__MZCMD_33__\nmzansi@mzansi-live:~$"
+  },
+  "failed_checks": [
+    "diagnostics_no_shadow_file",
+    "no_apparmor_denials"
+  ],
+  "duration_seconds": 717.0
+}

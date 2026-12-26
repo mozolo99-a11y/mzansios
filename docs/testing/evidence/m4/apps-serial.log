@@ -1,0 +1,784 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0002 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:05.0-1" from PciRoot(0x0)/Pci(0x5,0x0)/USB(0x0,0x0): Not Found
+BdsDxe: loading Boot0003 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0003 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+error: prohibited by secure boot policy.
+error: prohibited by secure boot policy.
+[0m[30m[40m[2J[001;001H[0m[37m[40m[002;070HGNU GRUB  version 2.14
+
+[004;002H┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[005;002H│[005;159H│[006;002H│[006;159H│[007;002H│[007;159H│[008;002H│[008;159H│[009;002H│[009;159H│[010;002H│[010;159H│[011;002H│[011;159H│[012;002H│[012;159H│[013;002H│[013;159H│[014;002H│[014;159H│[015;002H│[015;159H│[016;002H│[016;159H│[017;002H│[017;159H│[018;002H│[018;159H│[019;002H│[019;159H│[020;002H│[020;159H│[021;002H│[021;159H│[022;002H│[022;159H│[023;002H│[023;159H│[024;002H│[024;159H│[025;002H│[025;159H│[026;002H│[026;159H│[027;002H│[027;159H│[028;002H│[028;159H│[029;002H│[029;159H│[030;002H│[030;159H│[031;002H│[031;159H│[032;002H│[032;159H│[033;002H│[033;159H│[034;002H│[034;159H│[035;002H│[035;159H│[036;002H└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[037;002H[038;002H     Use the ▲ and ▼ keys to select which entry is highlighted.                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line.                                             [005;160H [0m[30m[47m[005;003H*Start Mzansi OS 0.1.0 (Development)                                                                                                                        [0m[37m[40m[005;158H[006;003H Start Mzansi OS (safe graphics, debug console)                                                                                                             [006;158H[007;003H Boot from next volume                                                                                                                                      [007;158H[008;003H UEFI firmware settings                                                                                                                                     [008;158H[009;003H                                                                                                                                                            [009;158H[010;003H                                                                                                                                                            [010;158H[011;003H                                                                                                                                                            [011;158H[012;003H                                                                                                                                                            [012;158H[013;003H                                                                                                                                                            [013;158H[014;003H                                                                                                                                                            [014;158H[015;003H                                                                                                                                                            [015;158H[016;003H                                                                                                                                                            [016;158H[017;003H                                                                                                                                                            [017;158H[018;003H                                                                                                                                                            [018;158H[019;003H                                                                                                                                                            [019;158H[020;003H                                                                                                                                                            [020;158H[021;003H                                                                                                                                                            [021;158H[022;003H                                                                                                                                                            [022;158H[023;003H                                                                                                                                                            [023;158H[024;003H                                                                                                                                                            [024;158H[025;003H                                                                                                                                                            [025;158H[026;003H                                                                                                                                                            [026;158H[027;003H                                                                                                                                                            [027;158H[028;003H                                                                                                                                                            [028;158H[029;003H                                                                                                                                                            [029;158H[030;003H                                                                                                                                                            [030;158H[031;003H                                                                                                                                                            [031;158H[032;003H                                                                                                                                                            [032;158H[033;003H                                                                                                                                                            [033;158H[034;003H                                                                                                                                                            [034;158H[035;003H                                                                                                                                                            [035;158H[035;160H [005;158H[040;001H   The highlighted entry will be executed automatically in 3s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 2s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 1s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 0s.                                                                                                 [005;158H[0m[30m[40m[2J[001;001H[0m[37m[40mtouch: /root/var/crash/crash.init: No such file or directory
+rm: can't remove '/root/var/crash/crash.init': No such file or directory
+chroot: can't execute 'glib-compile-schemas': No such file or directory
+ln: /root/usr/lib/update-notifier/apt-check: No such file or directory
+ln: /root/usr/lib/ubuntu-release-upgrader/check-new-release: No such file or directory
+ln: /root/usr/lib/ubuntu-release-upgrader/check-new-release-gtk: No such file or directory
+grep: /root/etc/default/apport: No such file or directory
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Err:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Err:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Err:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Reading package lists...
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute-updates/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute-security/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+chown: warning: '.' should be ':': 'mzansi.mzansi'
+grep: /root/etc/apt/apt.conf.d/50unattended-upgrades: No such file or directory
+chown: warning: '.' should be ':': 'mzansi.mzansi'
+P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=ca913331d4794eb891d0d73e7dfec952;user=root;hostname=mzansi-live;machineid=251fa0f21b8148b6862a2c27e5102564;bootid=f2c09a5df2004948a4a761edc0c62f29;pid=1;pidfdid=1;comm=systemd;type=boot\-.mount
+cdrom.mount
+rofs.mount
+kmod-static-nodes.service
+systemd-modules-load.service
+dev-hugepages.mount
+dev-mqueue.mount
+sys-kernel-debug.mount
+sys-kernel-tracing.mount
+sys-kernel-config.mount
+sys-fs-fuse-connections.mount
+systemd-remount-fs.service
+systemd-udev-load-credentials.service
+systemd-journald.service
+systemd-tmpfiles-setup-dev-early.service
+systemd-random-seed.service
+systemd-sysctl.service
+keyboard-setup.service
+systemd-journal-flush.service
+systemd-sysusers.service
+systemd-tmpfiles-setup-dev.service
+systemd-resolved.service
+systemd-udevd.service
+systemd-udev-trigger.service
+plymouth-start.service
+tmp.mount
+finalrd.service
+console-setup.service
+plymouth-read-write.service
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+proc-sys-fs-binfmt_misc.mount
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+systemd-binfmt.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+systemd-tmpfiles-setup.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+netplan-configure.service
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Finished [0;1;39mnetplan-configure.service[0m - Netplan Backend Configuration.
+mzansi-apparmor.service
+[[0;32m  OK  [0m] Finished [0;1;39mmzansi-apparmor.service[0m - Load Mzansi OS AppArmor profiles.
+mzansi-repo-lists.service
+[[0;32m  OK  [0m] Finished [0;1;39mmzansi-repo-lists.service[0m…ndled Mzansi OS package repository.
+systemd-journal-catalog-update.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Finished [0;1;39mufw.service[0m - Uncomplicated firewall.
+ufw.service
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+[[0m[0;31m*     [0m] Job ldconfig.service/start running (6s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (6s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (7s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (8s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[Kldconfig.service
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mmotd-news.timer[0m - Message of the Day.
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-live-selftest.timer[0m…i OS M1 development live self-test.
+systemd-update-done.service
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mpolkit-agent-helper.s…[0mAuthorization Manager Agent Helper.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39muuidd.socket[0m - UUID daemon activation socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+         Starting [0;1;39mmzansi-hwd.service[0m - Mzansi OS Hardware Inventory Service...
+dbus.service
+         Starting [0;1;39mmzansi-recd.service[0m - Mzansi OS Recovery Service...
+         Starting [0;1;39mmzansi-secd.service[0m - Mzansi OS Security Posture Service...
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+systemd-logind.service
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-recd.service[0m - Mzansi OS Recovery Service.
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-hwd.service[0m - Mzansi OS Hardware Inventory Service.
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-secd.service[0m - Mzansi OS Security Posture Service.
+mzansi-recd.service
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+mzansi-hwd.service
+mzansi-secd.service
+polkit.service
+accounts-daemon.service
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+udisks2.service
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+systemd-hostnamed.service
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+NetworkManager-dispatcher.service
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+NetworkManager.service
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+systemd-user-sessions.service
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+serial-getty@ttyS0.service
+         Starting [0;1;39msetvtrgb.service[0m - Set console scheme...
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+MZANSI_SELFTEST_BEGIN
+MZANSI_SELFTEST_INFO timestamp=2026-12-26T18:23:33Z kernel=7.0.0-56-generic
+MZANSI_SELFTEST_INFO os_release=PRETTY_NAME="Mzansi OS 0.1.0 (Development)"
+MZANSI_SELFTEST_INFO firmware=efi secure_boot=1
+[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=312503cf9813447fb94c2850664b4109;user=root;hostname=mzansi-live;machineid=251fa0f21b8148b6862a2c27e5102564;bootid=f2c09a5df2004948a4a761edc0c62f29;pid=926;pidfdid=4568;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=471957b63cd24d578bfe8753300fde41;type=service\P+q6E616D65\
+Mzansi OS 0.1.0 (Development) mzansi-live ttyS0
+mzansi-live login: mzansi
+Welcome to Mzansi OS 0.1.0 (Development) (GNU/Linux 7.0.0-56-generic x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+]3008;start=b1e1452f16f54c9e92c890737cceeb04;user=root;hostname=mzansi-live;machineid=251fa0f21b8148b6862a2c27e5102564;bootid=f2c09a5df2004948a4a761edc0c62f29;pid=926;pidfdid=4568;comm=login;targetuser=mzansi;sessionid=3;type=session\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ MZANSI_SELFTEST_CHECK sddm=PASS active
+MZANSI_SELFTEST_CHECK plasmashell=PASS pid=1182
+MZANSI_SELFTEST_CHECK kwin_wayland=PASS pid=1056
+MZANSI_SELFTEST_INFO session_id=1 type=wayland state=active
+MZANSI_SELFTEST_CHECK session_type=PASS wayland
+MZANSI_SELFTEST_CHECK live_user=PASS uid=1000
+MZANSI_SELFTEST_CHECK network_manager=PASS active
+MZANSI_SELFTEST_INFO nm_state=connected
+MZANSI_SELFTEST_CHECK network_address=PASS enp0s1=10.0.2.15/24 
+MZANSI_SELFTEST_CHECK pipewire=PASS 
+MZANSI_SELFTEST_CHECK wireplumber=PASS 
+MZANSI_SELFTEST_CHECK sound_card=PASS /sys/class/sound/card0 
+MZANSI_SELFTEST_CHECK branding_os_release=PASS 
+MZANSI_SELFTEST_INFO boot_analyze=unavailable
+MZANSI_SELFTEST_INFO memory=total_mib=2816 used_mib=839 available_mib=1977
+MZANSI_SELFTEST_INFO failed_units=none
+MZANSI_SELFTEST_CHECK failed_units=PASS 
+MZANSI_SELFTEST_DONE status=PASS checks_failed=0
+stty -echo
+[?2004l]3008;start=89d29f3f-cb30-4c87-b28c-5df861ed97aa;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\]3008;end=89d29f3f-cb30-4c87-b28c-5df861ed97aa;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=84584ba3-b302-4f6b-95d3-6bb400fbaaca;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\M4ENV OK
+ __M4EXIT=0
+]3008;end=84584ba3-b302-4f6b-95d3-6bb400fbaaca;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=58a5c08a-5a9e-454c-b59f-97924887a76b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_1__
+]3008;end=58a5c08a-5a9e-454c-b59f-97924887a76b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=adf318b2-a981-4ab8-b13e-b82be51c0fef;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\bubblewrap=0.11.1-1ubuntu0.3
+libwine=10.0~repack-12ubuntu1
+mzansi-app-installer=0.1.0
+mzansi-appd=0.1.0
+mzansi-wine-runtime=0.1.0
+wine64=10.0~repack-12ubuntu1
+ __M4EXIT=0
+]3008;end=adf318b2-a981-4ab8-b13e-b82be51c0fef;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b51e3472-cf57-4388-97ca-59cd35d3c621;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_2__
+]3008;end=b51e3472-cf57-4388-97ca-59cd35d3c621;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=5e2c9436-e0ae-4592-87e2-b8403a7b8502;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\/usr/bin/mzansi-apps
+/usr/bin/mzansi-launch
+/usr/bin/mzansi-app-installer
+/usr/bin/bwrap
+/usr/bin/wine64
+bubblewrap 0.11.1
+wine-10.0 (Ubuntu 10.0~repack-12ubuntu1)
+ __M4EXIT=0
+]3008;end=5e2c9436-e0ae-4592-87e2-b8403a7b8502;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=879a1c64-b81f-42a6-8e47-f3763aaa4537;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_3__
+]3008;end=879a1c64-b81f-42a6-8e47-f3763aaa4537;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=55251ee4-86ca-4c0d-ae56-e8f9c34e5785;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\DEVAPPS=/dev/vda
+APPS_MOUNT_OK
+/dev/vda        4.9G  1.4M  4.6G   1% /home/mzansi/.local/share/mzansi/apps
+ __M4EXIT=0
+]3008;end=55251ee4-86ca-4c0d-ae56-e8f9c34e5785;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=578dd725-b31d-4458-b976-f369a71aedbc;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\mzansi-appd ok 0.1.0 (uptime 43s, backend sqlite+bubblewrap+systemd-user, 0 application(s) registered, runtime wine-10.0-amd64)
+ __M4EXIT=0
+]3008;end=578dd725-b31d-4458-b976-f369a71aedbc;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=db1c335c-5d87-448c-b57b-c2a728fbcd8d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_5__
+]3008;end=db1c335c-5d87-448c-b57b-c2a728fbcd8d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e2059c28-679b-4652-bd20-31c3555896c3;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"compatibility_database":{"entries":0,"error":null,"generated_at":"1970-01-01","path":"/usr/share/mzansi/compat/compat-db.json"},"default_runtime_id":"wine-10.0-amd64","host_architecture":"amd64","notes":["Wine is a compatibility layer, not a security sandbox; every install and launch runs inside Bubblewrap with a per-application prefix.","32-bit x86 installers on amd64 rely on Wine's experimental WoW64 because Ubuntu 26.04 does not ship wine32.","No antivirus protection is installed or claimed."],"runtimes":[{"compatible_with_host":true,"components":["wine64","libwine","wow64"],"host_architecture":"amd64","id":"wine-10.0-amd64","installed":true,"notes":"Wine 10.0 from the Ubuntu 26.04 archive. Ubuntu 26.04 does not ship wine32; 32-bit x86 installers run through Wine's experimental WoW64 support included in wine64. Wine is a compatibility layer, not a security sandbox; mzansi-appd always runs it inside Bubblewrap with a per-application prefix. No Microsoft DLLs, fonts or system files are redistributed.","path":"/usr/lib/mzansi/wine/wine-10.0-amd64","schema":1,"wine_version":"10.0"}],"schema":1}
+__M4END__
+ __M4EXIT=0
+]3008;end=e2059c28-679b-4652-bd20-31c3555896c3;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=756a9c8f-468e-4a4a-b29b-665c0090a27d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_6__
+]3008;end=756a9c8f-468e-4a4a-b29b-665c0090a27d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=786643ba-e86a-4b35-a53b-4d8cf61595c8;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\DEV=/dev/sda
+M4MOUNT_OK
+mzansi-demo-setup.exe
+mzansi-demo.msi
+mzansi-slow-setup.exe
+ __M4EXIT=0
+]3008;end=786643ba-e86a-4b35-a53b-4d8cf61595c8;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e4992601-55d9-4fb1-b5cc-bb69580bcbf1;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[01;31m[Kapplication/x-ms-dos-executable=[m[Kmzansi-app-installer.desktop
+[01;31m[Kapplication/vnd.microsoft.portable-executable=[m[Kmzansi-app-installer.desktop
+[01;31m[Kapplication/x-msdownload=[m[Kmzansi-app-installer.desktop
+[01;31m[Kapplication/x-msi=[m[Kmzansi-app-installer.desktop
+---
+[01;31m[KType=[m[KApplication
+[01;31m[KExec=[m[Kmzansi-app-installer %f
+[01;31m[KMimeType=[m[Kapplication/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.microsoft.portable-executable;
+ __M4EXIT=0
+]3008;end=e4992601-55d9-4fb1-b5cc-bb69580bcbf1;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3eb13263-e492-48de-b35b-59eb09c72ced;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_8__
+]3008;end=3eb13263-e492-48de-b35b-59eb09c72ced;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e9258468-891c-4aad-849e-77d97e7d4073;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"architecture":"x86","architecture_supported":true,"compatibility":{"entry":null,"rating":null,"status":"untested"},"consent_reason":"unsigned","file_name":"mzansi-demo-setup.exe","file_size":129975,"host_architecture":"amd64","installer_hint":"nsis","is_pe32_plus":false,"kind":"exe","metadata":{"certificates":[],"entry_point_rva":17418,"has_certificate_table":false,"has_clr_header":false,"machine":"X86","sections":7,"size_of_image":376832,"subsystem":"WindowsGui"},"notes":["The installer is not digitally signed. Unsigned installers are allowed only after explicit user consent.","No recorded compatibility test matches this exact installer file, host architecture and runtime; it is shown as untested."],"requires_consent":true,"requires_dotnet":false,"runtime":{"available":true,"id":"wine-10.0-amd64"},"sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","signature":{"certificate_entries":0,"cryptographically_verified":false,"pkcs7_entries":0,"state":"unsigned"}}
+__M4END__
+ __M4EXIT=0
+]3008;end=e9258468-891c-4aad-849e-77d97e7d4073;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=fb88cab9-8ef2-4afb-b376-cb48d849b68a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_9__
+]3008;end=fb88cab9-8ef2-4afb-b376-cb48d849b68a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=16a7e072-c09b-4c74-8115-a5dde96dee86;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"architecture":"x86","architecture_supported":true,"compatibility":{"entry":null,"rating":null,"status":"untested"},"consent_reason":"unsigned","file_name":"mzansi-demo.msi","file_size":17408,"host_architecture":"amd64","installer_hint":"msi","is_pe32_plus":false,"kind":"msi","metadata":{"product_name":"Mzansi Demo MSI","streams":["䡀㼿䕷䑬㭪䗤䠤","䡀㼿䕷䑬㹪䒲䠯","\u0005SummaryInformation","䈧䒰䆾䅤","䡀䖖㯬䏬㱨䖤䠫","䡀䇊䌰㮱䈻䘦䈷䈜䘴䑨䈦","䡀䈏䗤䕸䠨","䡀䒌䓰䑲䑨䠷","䡀䑒䗶䏤㾯㼒䔨䈸䆱䠨","䡀䕙䓲䕨䜷","䡀䌍䈵䗦䕲䠼","䡀䌏䈯","䡀䈏䗤䕸㬨䐲䒳䈱䗱䠶","䡀䇊䗹䛎䆨䗸㼨䔨䈸䆱䠨","䡀䑒䗶䏤㮯䈻䘦䈷䈜䘴䑨䈦","䡀䇊䌰㾱㼒䔨䈸䆱䠨","䡀䈖䌧䠤","䡀㬿䏲䐸䖱","䡀㽿䅤䈯䠶"],"summary":{"app_name":"msitools 0.106","author":"Mzansi OS Test Fixtures","keywords":"Installer","last_saved_by":"","revision":"{E990E18D-FBC0-4247-90BC-F287D841329B}","subject":"Mzansi Demo MSI","template":"Intel;1033","title":"Installation Database"}},"notes":["Windows Installer database detected; installation runs through Wine msiexec inside the sandbox.","No recorded compatibility test matches this exact installer file, host architecture and runtime; it is shown as untested."],"requires_consent":true,"requires_dotnet":false,"runtime":{"available":true,"id":"wine-10.0-amd64"},"sha256":"41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357","signature":{"certificate_entries":0,"cryptographically_verified":false,"pkcs7_entries":0,"state":"unsigned"}}
+__M4END__
+ __M4EXIT=0
+]3008;end=16a7e072-c09b-4c74-8115-a5dde96dee86;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=525ad7e8-dcd6-4b17-a8c6-14561c56786a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_10__
+]3008;end=525ad7e8-dcd6-4b17-a8c6-14561c56786a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=75c6e12a-cb0e-43f8-80cb-6db89c816cc3;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309532-1
+appjob-install-1798309532-1: running 5% (inspecting)
+appjob-install-1798309532-1: failed 5% (failed) - The installer signature state is 'unsigned' and no cryptographic verification is available; set allow_unsigned=true only after reviewing the warning.
+The installer signature state is 'unsigned' and no cryptographic verification is available; set allow_unsigned=true only after reviewing the warning.
+ __M4EXIT=1
+]3008;end=75c6e12a-cb0e-43f8-80cb-6db89c816cc3;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1e9d42ff-7fab-4948-ac3b-769b665fb7a4;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_11__
+]3008;end=1e9d42ff-7fab-4948-ac3b-769b665fb7a4;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=4ae930db-792f-4f6a-8cd1-f12aee02d06c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309532-2
+appjob-install-1798309532-2: running 5% (inspecting)
+appjob-install-1798309532-2: failed 5% (failed) - The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).
+The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).
+ __M4EXIT=1
+]3008;end=4ae930db-792f-4f6a-8cd1-f12aee02d06c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3b203b87-30fb-4bd8-bc27-b4f8c4161fda;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_12__
+]3008;end=3b203b87-30fb-4bd8-bc27-b4f8c4161fda;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=33125c55-51cb-4ad0-b1c3-db1ecc0945af;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309533-3
+appjob-install-1798309533-3: running 5% (inspecting)
+appjob-install-1798309533-3: failed 5% (failed) - The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).
+The file is not a valid Windows EXE or MSI installer (not registered, nothing was run).
+ __M4EXIT=1
+]3008;end=33125c55-51cb-4ad0-b1c3-db1ecc0945af;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=cebb37d2-0b20-4129-8a96-f09ef21b0553;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_13__
+]3008;end=cebb37d2-0b20-4129-8a96-f09ef21b0553;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6bcbcd99-e088-4ec9-8d73-c50a13f26773;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[]
+__M4END__
+ __M4EXIT=0
+]3008;end=6bcbcd99-e088-4ec9-8d73-c50a13f26773;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=36382d43-07a4-4950-be17-f7bc01b30d19;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_14__
+]3008;end=36382d43-07a4-4950-be17-f7bc01b30d19;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6d0ba7c0-59d3-4700-acc0-468b0a448d7f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309534-4
+appjob-install-1798309534-4: running 5% (inspecting)
+appjob-install-1798309534-4: running 20% (preparing prefix)
+appjob-install-1798309534-4: running 42% (running installer)
+appjob-install-1798309534-4: running 75% (discovering installed application)
+appjob-install-1798309534-4: succeeded 100% (succeeded)
+Installed Mzansi Demo (mzansi-7b582bd9532f)
+ __M4EXIT=0
+]3008;end=6d0ba7c0-59d3-4700-acc0-468b0a448d7f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bc6c70f5-006a-4130-9d9a-38cf39e1be02;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_15__
+]3008;end=bc6c70f5-006a-4130-9d9a-38cf39e1be02;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=f718f15a-bd0f-4535-9f64-36de2da9c4f7;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[{"app_id":"mzansi-7b582bd9532f","display_name":"Mzansi Demo","publisher":"","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","installer_type":"exe","signature_state":"unsigned","installed_at":"2026-12-26T18:26:20Z","updated_at":"2026-12-26T18:26:20Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe","uninstaller":"drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe","arguments":"","network":false,"prefix_size_bytes":1268882039,"shortcuts":[],"desktop_shortcut":true}]
+__M4END__
+ __M4EXIT=0
+]3008;end=f718f15a-bd0f-4535-9f64-36de2da9c4f7;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6747b1bc-9592-4937-ab7e-5d5a15031f84;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_16__
+]3008;end=6747b1bc-9592-4937-ab7e-5d5a15031f84;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=512a3db3-e5e4-4777-b546-993072a74841;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe
+/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/payload.txt
+/home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix/drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe
+---
+---
+[01;31m[KType=[m[KApplication
+[01;31m[KName=[m[KMzansi Demo
+[01;31m[KExec=[m[Kmzansi-launch mzansi-7b582bd9532f %f
+[01;31m[KX-Mzansi-AppId=[m[Kmzansi-7b582bd9532f
+---
+1
+---
+700 mzansi
+700 mzansi
+700 mzansi
+---
+install.log
+ __M4EXIT=0
+]3008;end=512a3db3-e5e4-4777-b546-993072a74841;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b9f20ef6-e0bf-4546-96f7-9e1a39b522fe;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_17__
+]3008;end=b9f20ef6-e0bf-4546-96f7-9e1a39b522fe;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1982ee45-415e-4349-a4c2-dde436375825;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\BWRAP=1912 /usr/bin/bwrap --unshare-all --die-with-parent --new-session --proc /proc --dev /dev --tmpfs /tmp --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /bin /bin --ro-bind /sbin /sbin --ro-bind /lib /lib --ro-bind /lib64 /lib64 --clearenv --ro-bind /usr/lib/mzansi/wine/wine-10.0-amd64 /usr/lib/mzansi/wine/wine-10.0-amd64 --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/home /home/user --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix /home/user/.wine --dir /run/user/1000 --bind /run/user/1000/wayland-0 /run/user/1000/wayland-0 --ro-bind /tmp/.X11-unix /tmp/.X11-unix --setenv HOME /home/user --setenv USER mzansi --setenv LOGNAME mzansi --setenv WINEPREFIX /home/user/.wine --setenv WINEDEBUG -all --setenv WINEDLLOVERRIDES mscoree,mshtml= --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv XDG_RUNTIME_DIR /run/user/1000 --setenv XDG_SESSION_TYPE wayland --setenv WAYLAND_DISPLAY wayland-0 --setenv DISPLAY :0 --chdir /home/user -- /usr/bin/wine64 Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemo\mzansi-demo-app.exe
+BWRAP_USER=mzansi
+LOG_BEGIN
+launched command="Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemo\mzansi-demo-app.exe"
+host_home_visible=no
+host_apps_visible=no
+network=denied
+pid=32
+LOG_END
+ __M4EXIT=0
+]3008;end=1982ee45-415e-4349-a4c2-dde436375825;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=d99f4d66-2773-4b48-9ce7-4918f5c8ea65;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_18__
+]3008;end=d99f4d66-2773-4b48-9ce7-4918f5c8ea65;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=434198bb-56a6-47f5-9d14-cf2cb0f1f3fd;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\OWNER_OK
+ __M4EXIT=0
+]3008;end=434198bb-56a6-47f5-9d14-cf2cb0f1f3fd;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9e57e3ed-8f35-4f15-9af0-21b46135c52e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_19__
+]3008;end=9e57e3ed-8f35-4f15-9af0-21b46135c52e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=2ca8589b-24b2-4b08-afc0-20642d0eda2f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\Network access for mzansi-7b582bd9532f: enabled
+BWRAP_NET=2012 /usr/bin/bwrap --unshare-all --die-with-parent --new-session --proc /proc --dev /dev --tmpfs /tmp --share-net --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /bin /bin --ro-bind /sbin /sbin --ro-bind /lib /lib --ro-bind /lib64 /lib64 --clearenv --ro-bind /usr/lib/mzansi/wine/wine-10.0-amd64 /usr/lib/mzansi/wine/wine-10.0-amd64 --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/home /home/user --bind /home/mzansi/.local/share/mzansi/apps/mzansi-7b582bd9532f/prefix /home/user/.wine --dir /run/user/1000 --bind /run/user/1000/wayland-0 /run/user/1000/wayland-0 --ro-bind /tmp/.X11-unix /tmp/.X11-unix --setenv HOME /home/user --setenv USER mzansi --setenv LOGNAME mzansi --setenv WINEPREFIX /home/user/.wine --setenv WINEDEBUG -all --setenv WINEDLLOVERRIDES mscoree,mshtml= --setenv PATH /usr/bin:/bin --setenv LANG C.UTF-8 --setenv XDG_RUNTIME_DIR /run/user/1000 --setenv XDG_SESSION_TYPE wayland --setenv WAYLAND_DISPLAY wayland-0 --setenv DISPLAY :0 --chdir /home/user -- /usr/bin/wine64 Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemo\mzansi-demo-app.exe
+launched command="Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemo\mzansi-demo-app.exe"
+host_home_visible=no
+host_apps_visible=no
+network=reachable
+pid=32
+ __M4EXIT=0
+]3008;end=2ca8589b-24b2-4b08-afc0-20642d0eda2f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=21004dac-62bd-4545-910a-110b56db4784;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_20__
+]3008;end=21004dac-62bd-4545-910a-110b56db4784;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=50255175-7419-4b28-bf64-c9d016308561;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\Network access for mzansi-7b582bd9532f: disabled
+ __M4EXIT=0
+]3008;end=50255175-7419-4b28-bf64-c9d016308561;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=55ee6251-ded8-4156-a1db-b499655abb8a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_21__
+]3008;end=55ee6251-ded8-4156-a1db-b499655abb8a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=317ac790-7a08-4a48-a2a4-43bec6b12fae;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\Granted /home/mzansi/Documents as Documents to mzansi-7b582bd9532f
+launched command="Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemo\mzansi-demo-app.exe" Z:\home\user\Documents\mzansi-m4-note.txt
+arg=Z:\home\user\Documents\mzansi-m4-note.txt arg_read=ok arg_content=MZANSI_M4_FILE_OK
+host_home_visible=no
+host_apps_visible=no
+network=denied
+pid=32
+ __M4EXIT=0
+]3008;end=317ac790-7a08-4a48-a2a4-43bec6b12fae;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3d3c1ec2-7dc2-4627-ae90-530e24994756;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_22__
+]3008;end=3d3c1ec2-7dc2-4627-ae90-530e24994756;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9103e5e5-c7e7-42b9-87b3-36e5a9bb59c3;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\mzansi-launch: org.freedesktop.DBus.Error.InvalidArgs: the file is outside the folders granted to this application; grant its folder first
+ __M4EXIT=1
+]3008;end=9103e5e5-c7e7-42b9-87b3-36e5a9bb59c3;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bfbb9d1a-1046-4ffa-8551-95c6088b3cbc;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_23__
+]3008;end=bfbb9d1a-1046-4ffa-8551-95c6088b3cbc;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=98ab9a81-3689-4bb8-a590-0d4b6dbba893;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\mzansi-apps: org.freedesktop.DBus.Error.InvalidArgs: grant folder must be a subdirectory of the user's home directory, not the home itself
+ __M4EXIT=1
+]3008;end=98ab9a81-3689-4bb8-a590-0d4b6dbba893;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=22e23547-ddaa-47ee-91d6-d9a875fad54c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_24__
+]3008;end=22e23547-ddaa-47ee-91d6-d9a875fad54c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=68a6eb52-aa31-45c8-a6ce-d0cfa27a07b4;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309599-8
+appjob-install-1798309599-8: running 20% (preparing prefix)
+appjob-install-1798309599-8: running 42% (running installer)
+appjob-install-1798309599-8: succeeded 100% (succeeded)
+Installed Mzansi Demo MSI (mzansi-41e24c8ab0e1)
+ __M4EXIT=0
+]3008;end=68a6eb52-aa31-45c8-a6ce-d0cfa27a07b4;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=2bb22678-d18c-4461-aefa-465d2b425448;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_25__
+]3008;end=2bb22678-d18c-4461-aefa-465d2b425448;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=43444365-af50-44d3-8a6a-f2c81af9725f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[{"app_id":"mzansi-7b582bd9532f","display_name":"Mzansi Demo","publisher":"","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","installer_type":"exe","signature_state":"unsigned","installed_at":"2026-12-26T18:26:20Z","updated_at":"2026-12-26T18:26:33Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe","uninstaller":"drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe","arguments":"","network":false,"prefix_size_bytes":1268882039,"shortcuts":[],"desktop_shortcut":true},{"app_id":"mzansi-41e24c8ab0e1","display_name":"Mzansi Demo MSI","publisher":"Mzansi OS Test Fixtures","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357","installer_type":"msi","signature_state":"unsigned","installed_at":"2026-12-26T18:27:21Z","updated_at":"2026-12-26T18:27:21Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe","uninstaller":null,"arguments":"","network":false,"prefix_size_bytes":1269115039,"shortcuts":[],"desktop_shortcut":true}]
+__M4END__
+ __M4EXIT=0
+]3008;end=43444365-af50-44d3-8a6a-f2c81af9725f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6037e2f6-0dd1-4a95-800a-d2f7dfc71729;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_26__
+]3008;end=6037e2f6-0dd1-4a95-800a-d2f7dfc71729;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=4924b631-62b6-4f04-9715-9283499fbe64;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\launched command="Z:\home\user\.wine\drive_c\users\mzansi\AppData\Local\MzansiDemoMsi\mzansi-msi-app.exe"
+host_home_visible=no
+host_apps_visible=no
+network=denied
+pid=32
+ __M4EXIT=0
+]3008;end=4924b631-62b6-4f04-9715-9283499fbe64;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ceeb431f-0e56-4cc3-b8fc-77b6fd723d1c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_27__
+]3008;end=ceeb431f-0e56-4cc3-b8fc-77b6fd723d1c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b2d654c0-2bf4-40af-bf26-3672a17aa7f6;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\APP1_LOG_IN_APP1=yes
+APP2_LOG_IN_APP2=yes
+APP2_EXE_IN_APP1=0
+APP1_EXE_IN_APP2=0
+PREFIXES=.jobs .staging lost+found mzansi-41e24c8ab0e1 mzansi-7b582bd9532f
+HOST_APPS_ROOT=1
+ __M4EXIT=0
+]3008;end=b2d654c0-2bf4-40af-bf26-3672a17aa7f6;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=aae5c762-b5e9-4c50-99fe-646fa8659ac6;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_28__
+]3008;end=aae5c762-b5e9-4c50-99fe-646fa8659ac6;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=cd2c2ce4-68e3-4943-a675-c65bdf0cdc1b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309647-10
+ __M4EXIT=0
+]3008;end=cd2c2ce4-68e3-4943-a675-c65bdf0cdc1b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6dfa0625-3bac-4bbd-a92a-0986110ecfec;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_29__
+]3008;end=6dfa0625-3bac-4bbd-a92a-0986110ecfec;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9d1d1824-abb7-4554-adc6-3b3a5286ce6f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=9d1d1824-abb7-4554-adc6-3b3a5286ce6f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e7fa4b2c-6d5c-4517-9c01-daadf8f8966f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_30__
+]3008;end=e7fa4b2c-6d5c-4517-9c01-daadf8f8966f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=11b27770-8b8b-48fd-b477-fa190e0a8b57;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=11b27770-8b8b-48fd-b477-fa190e0a8b57;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=c52ef59a-a96d-4d5f-9226-22adad178fa0;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_31__
+]3008;end=c52ef59a-a96d-4d5f-9226-22adad178fa0;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6dc4d9a7-2f20-41a7-8cc2-26e3cf25ea67;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=6dc4d9a7-2f20-41a7-8cc2-26e3cf25ea67;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=de7495dc-c20f-4fca-b136-a9ab8b886df2;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_32__
+]3008;end=de7495dc-c20f-4fca-b136-a9ab8b886df2;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7a63b9d3-fa5c-45c2-b2c4-371378037e02;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=7a63b9d3-fa5c-45c2-b2c4-371378037e02;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=563e47f2-6102-4922-8a44-4496d6ad722f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_33__
+]3008;end=563e47f2-6102-4922-8a44-4496d6ad722f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=a900a497-b538-4713-80ed-799032e54312;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=a900a497-b538-4713-80ed-799032e54312;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=50d5d1a1-f428-494a-8a8d-3c4bd3400940;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_34__
+]3008;end=50d5d1a1-f428-494a-8a8d-3c4bd3400940;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3e09679a-111b-4ae4-933c-9c3c74a553ad;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=3e09679a-111b-4ae4-933c-9c3c74a553ad;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=eabedfe5-66ea-41a0-ad04-6132ed3df031;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_35__
+]3008;end=eabedfe5-66ea-41a0-ad04-6132ed3df031;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=74189819-c8b1-4933-81ec-a0b71c407bd7;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=74189819-c8b1-4933-81ec-a0b71c407bd7;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=38265771-4317-48e7-b925-c3aa979e3e2e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_36__
+]3008;end=38265771-4317-48e7-b925-c3aa979e3e2e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=020f7c24-6216-42a1-a368-aa55fddbd788;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=020f7c24-6216-42a1-a368-aa55fddbd788;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=999a34e9-00d5-47e6-97ae-c532a82dff7a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_37__
+]3008;end=999a34e9-00d5-47e6-97ae-c532a82dff7a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=da6e49cc-c8b1-4b9c-acb1-0697f61ef056;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=da6e49cc-c8b1-4b9c-acb1-0697f61ef056;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=51144d1e-4481-4c9d-97ce-940fa6474d17;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_38__
+]3008;end=51144d1e-4481-4c9d-97ce-940fa6474d17;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=91310fe3-0d7d-4c9b-92b5-82cceb8dfa54;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=91310fe3-0d7d-4c9b-92b5-82cceb8dfa54;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6c587a29-e2ca-45d7-be16-071d4719596d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_39__
+]3008;end=6c587a29-e2ca-45d7-be16-071d4719596d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6b9a0438-b458-442a-9408-d9e199a2353b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=6b9a0438-b458-442a-9408-d9e199a2353b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=23e423cf-2069-4127-92dc-20a6d41a137e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_40__
+]3008;end=23e423cf-2069-4127-92dc-20a6d41a137e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e11bdc8f-f0ef-47ce-ab44-6d4b07cbfec3;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=e11bdc8f-f0ef-47ce-ab44-6d4b07cbfec3;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=d888cf65-953e-40a7-993c-a1171b08cc9c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_41__
+]3008;end=d888cf65-953e-40a7-993c-a1171b08cc9c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=d098d9d0-d172-4c58-9fa9-13b91700734a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=d098d9d0-d172-4c58-9fa9-13b91700734a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7275e288-0a3a-49b7-8f1e-efb97beb1869;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_42__
+]3008;end=7275e288-0a3a-49b7-8f1e-efb97beb1869;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=8ad1d742-fdf3-49c9-b46c-138e16bd05b6;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=8ad1d742-fdf3-49c9-b46c-138e16bd05b6;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=62318afc-890e-474a-95d6-3f6c3a997b91;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_43__
+]3008;end=62318afc-890e-474a-95d6-3f6c3a997b91;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=814165b8-3a5e-49da-9ad1-1bdfca58afeb;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=814165b8-3a5e-49da-9ad1-1bdfca58afeb;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=331c6986-ac66-488d-b818-b9162eff2768;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_44__
+]3008;end=331c6986-ac66-488d-b818-b9162eff2768;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ca22be6d-80f6-4383-bfd4-0422dfdf9def;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ca22be6d-80f6-4383-bfd4-0422dfdf9def;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b630e1fa-9d75-49ba-8d27-8ac9a15990ff;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_45__
+]3008;end=b630e1fa-9d75-49ba-8d27-8ac9a15990ff;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=74cd52db-b2e7-4380-af05-6c978ffb8831;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=74cd52db-b2e7-4380-af05-6c978ffb8831;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=de7fa414-e6b8-4621-80f3-04f1d782f8b4;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_46__
+]3008;end=de7fa414-e6b8-4621-80f3-04f1d782f8b4;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=47761fad-96d2-4c39-90ae-10b1aba16efe;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=47761fad-96d2-4c39-90ae-10b1aba16efe;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=5574fcd6-02b3-4415-ab0e-d61963412809;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_47__
+]3008;end=5574fcd6-02b3-4415-ab0e-d61963412809;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=39288eec-48e2-46fd-a5af-650bbfc02c93;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=39288eec-48e2-46fd-a5af-650bbfc02c93;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9825d2aa-1317-405b-b73c-3aa8cf934bcf;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_48__
+]3008;end=9825d2aa-1317-405b-b73c-3aa8cf934bcf;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=770f2a98-c73f-4c31-a192-b71bad79964e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=770f2a98-c73f-4c31-a192-b71bad79964e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1f5178f4-64a2-4308-8d28-3a14828563bf;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_49__
+]3008;end=1f5178f4-64a2-4308-8d28-3a14828563bf;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7abffece-c616-4786-81f2-b9af804b8e29;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=7abffece-c616-4786-81f2-b9af804b8e29;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=f80a8dda-5ac6-4ab5-9f36-e15b726c3de9;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_50__
+]3008;end=f80a8dda-5ac6-4ab5-9f36-e15b726c3de9;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=0fef58e6-2519-49ec-b9ae-33088de1c8cd;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=0fef58e6-2519-49ec-b9ae-33088de1c8cd;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bb1fbfd8-8ed7-43bd-bf53-a22e47812a80;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_51__
+]3008;end=bb1fbfd8-8ed7-43bd-bf53-a22e47812a80;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=2801024e-ab65-4b90-8375-380fd345a07c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=2801024e-ab65-4b90-8375-380fd345a07c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=2c110206-e7f6-4527-8a88-3ff8def426eb;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_52__
+]3008;end=2c110206-e7f6-4527-8a88-3ff8def426eb;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ac0b747c-3e3a-4194-b5d5-2f47ae8af643;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ac0b747c-3e3a-4194-b5d5-2f47ae8af643;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=37c57521-bf1f-408d-b939-3092bb573a1e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_53__
+]3008;end=37c57521-bf1f-408d-b939-3092bb573a1e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ed4330e8-7525-40b0-bb99-e1231103f09b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ed4330e8-7525-40b0-bb99-e1231103f09b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=975e0f80-e7fc-47a1-954d-15f4dc456328;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_54__
+]3008;end=975e0f80-e7fc-47a1-954d-15f4dc456328;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7202c89a-83a1-4e34-8fe8-2fbadebbc649;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=7202c89a-83a1-4e34-8fe8-2fbadebbc649;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=55a434b4-71d7-418d-9650-a5e7021ace39;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_55__
+]3008;end=55a434b4-71d7-418d-9650-a5e7021ace39;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ea78a206-42e0-4a04-a75f-a23f8e692a27;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ea78a206-42e0-4a04-a75f-a23f8e692a27;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=a222fa24-3e32-4bc6-9e24-cf1778013b1e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_56__
+]3008;end=a222fa24-3e32-4bc6-9e24-cf1778013b1e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=5264d0d2-5ca8-40dd-837c-cf4b495d1d1c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=5264d0d2-5ca8-40dd-837c-cf4b495d1d1c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=66723d8a-e111-4397-9a1d-2ae656ec1ffa;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_57__
+]3008;end=66723d8a-e111-4397-9a1d-2ae656ec1ffa;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bbc4a7bb-9b8a-4e05-979d-373e2469507d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=bbc4a7bb-9b8a-4e05-979d-373e2469507d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7313acc8-fc85-4dd8-9edd-255c77e019c2;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_58__
+]3008;end=7313acc8-fc85-4dd8-9edd-255c77e019c2;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ef2d6bc3-85d5-43b9-a1f2-05df83d22530;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ef2d6bc3-85d5-43b9-a1f2-05df83d22530;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=054aeb89-5e20-42c7-a956-6f2a156b7d79;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_59__
+]3008;end=054aeb89-5e20-42c7-a956-6f2a156b7d79;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9ce7f69e-1310-44b6-adbf-7237488a2049;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=9ce7f69e-1310-44b6-adbf-7237488a2049;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=0a053e56-de14-4f54-b865-4620b7438e03;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_60__
+]3008;end=0a053e56-de14-4f54-b865-4620b7438e03;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=99249a46-85a4-4cbd-94aa-04900c9e1eb1;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=99249a46-85a4-4cbd-94aa-04900c9e1eb1;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=8a5fb5dd-a0b4-40f7-9b91-21e711ead3dd;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_61__
+]3008;end=8a5fb5dd-a0b4-40f7-9b91-21e711ead3dd;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ed11d19c-177d-4d25-a24f-0c7543811e3c;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=ed11d19c-177d-4d25-a24f-0c7543811e3c;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=5e882a8b-eb50-4a33-b1cb-79fdf2d14f90;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_62__
+]3008;end=5e882a8b-eb50-4a33-b1cb-79fdf2d14f90;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9866b927-db66-4741-ac20-f9ee3117c898;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"preparing prefix","progress":20,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":null,"log_tail":""}
+__M4END__
+ __M4EXIT=0
+]3008;end=9866b927-db66-4741-ac20-f9ee3117c898;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6ad8921a-6e7b-48f1-8959-19cc58c15cbd;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_63__
+]3008;end=6ad8921a-6e7b-48f1-8959-19cc58c15cbd;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6a3558c7-57e0-4066-bcab-58bfed7a3f1b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"running","phase":"running installer","progress":42,"summary":"","detail":"","started_at":"2026-12-26T18:27:27Z","finished_at":null,"unit":"mzansi-app-appjob-install-1798309647-10.scope","log_tail":"Authorization required, but no authorization protocol specified\n\nAuthorization required, but no authorization protocol specified\n\n"}
+__M4END__
+ __M4EXIT=0
+]3008;end=6a3558c7-57e0-4066-bcab-58bfed7a3f1b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=cad1bc0c-4c54-4e61-b8b5-1661bd8ef03b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_64__
+]3008;end=cad1bc0c-4c54-4e61-b8b5-1661bd8ef03b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=f1ded44a-68b5-45d6-b19d-3fe9e9541cf1;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\cancellation requested
+ __M4EXIT=0
+]3008;end=f1ded44a-68b5-45d6-b19d-3fe9e9541cf1;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ddfcf775-a912-4ff1-8810-e09a6d736254;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_65__
+]3008;end=ddfcf775-a912-4ff1-8810-e09a6d736254;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e3d5c7f9-9664-472c-aae2-8206e1fba8c3;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+{"id":"appjob-install-1798309647-10","kind":"install","app_id":null,"state":"cancelled","phase":"cancelled","progress":42,"summary":"Installation cancelled","detail":"cancelled by user; sandbox cgroup stopped","started_at":"2026-12-26T18:27:27Z","finished_at":"2026-12-26T18:28:04Z","unit":"mzansi-app-appjob-install-1798309647-10.scope","log_tail":"Authorization required, but no authorization protocol specified\n\n"}
+__M4END__
+ __M4EXIT=0
+]3008;end=e3d5c7f9-9664-472c-aae2-8206e1fba8c3;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e3a5bb57-256c-44e1-89a9-e9dc4b7c6932;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_66__
+]3008;end=e3a5bb57-256c-44e1-89a9-e9dc4b7c6932;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=c093f7ad-d132-4991-8187-6a6b5022b6f5;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[{"app_id":"mzansi-7b582bd9532f","display_name":"Mzansi Demo","publisher":"","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","installer_type":"exe","signature_state":"unsigned","installed_at":"2026-12-26T18:26:20Z","updated_at":"2026-12-26T18:26:33Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe","uninstaller":"drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe","arguments":"","network":false,"prefix_size_bytes":1268882039,"shortcuts":[],"desktop_shortcut":true},{"app_id":"mzansi-41e24c8ab0e1","display_name":"Mzansi Demo MSI","publisher":"Mzansi OS Test Fixtures","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357","installer_type":"msi","signature_state":"unsigned","installed_at":"2026-12-26T18:27:21Z","updated_at":"2026-12-26T18:27:21Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe","uninstaller":null,"arguments":"","network":false,"prefix_size_bytes":1269115039,"shortcuts":[],"desktop_shortcut":true}]
+__M4END__
+ __M4EXIT=0
+]3008;end=c093f7ad-d132-4991-8187-6a6b5022b6f5;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=980ee6f5-d0be-4a1f-8b45-60c675ad2054;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_67__
+]3008;end=980ee6f5-d0be-4a1f-8b45-60c675ad2054;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=74dad0b0-2054-41c1-886d-c00bf7d4a3b2;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\0
+ __M4EXIT=0
+]3008;end=74dad0b0-2054-41c1-886d-c00bf7d4a3b2;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=c0aeea31-8b53-4562-a0b0-323303aa9d31;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_68__
+]3008;end=c0aeea31-8b53-4562-a0b0-323303aa9d31;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7201aff0-3826-4613-8c49-e2eae0283da4;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-install-1798309686-11
+appjob-install-1798309686-11: running 20% (preparing prefix)
+appjob-install-1798309686-11: failed 20% (failed) - timed out; sandbox cgroup stopped
+timed out; sandbox cgroup stopped
+ __M4EXIT=1
+]3008;end=7201aff0-3826-4613-8c49-e2eae0283da4;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=a6c464df-4da0-438e-a0b7-ed032a8e5d0e;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_69__
+]3008;end=a6c464df-4da0-438e-a0b7-ed032a8e5d0e;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ebf021d6-0683-47f5-ae35-f041f4624f4f;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[{"app_id":"mzansi-7b582bd9532f","display_name":"Mzansi Demo","publisher":"","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","installer_type":"exe","signature_state":"unsigned","installed_at":"2026-12-26T18:26:20Z","updated_at":"2026-12-26T18:26:33Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo-app.exe","uninstaller":"drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe","arguments":"","network":false,"prefix_size_bytes":1268882039,"shortcuts":[],"desktop_shortcut":true},{"app_id":"mzansi-41e24c8ab0e1","display_name":"Mzansi Demo MSI","publisher":"Mzansi OS Test Fixtures","version":"","architecture":"x86","runtime_id":"wine-10.0-amd64","installer_sha256":"41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357","installer_type":"msi","signature_state":"unsigned","installed_at":"2026-12-26T18:27:21Z","updated_at":"2026-12-26T18:27:21Z","executable":"drive_c/users/mzansi/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe","uninstaller":null,"arguments":"","network":false,"prefix_size_bytes":1269115039,"shortcuts":[],"desktop_shortcut":true}]
+__M4END__
+ __M4EXIT=0
+]3008;end=ebf021d6-0683-47f5-ae35-f041f4624f4f;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=d1e8ad94-de44-4c04-8043-5afca5f3d651;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_70__
+]3008;end=d1e8ad94-de44-4c04-8043-5afca5f3d651;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=32241f52-d7e2-4018-9c0d-9ca1a55d3c0b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\APPD_STOPPED=0
+DESKTOP_ALIVE=1-1
+NATIVE_FILES=MZANSI_M4_FILE_OK
+DESKTOP_ENTRY=present
+ __M4EXIT=0
+]3008;end=32241f52-d7e2-4018-9c0d-9ca1a55d3c0b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3bbbba5d-8c8f-4f7d-a763-ad305abbc829;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_71__
+]3008;end=3bbbba5d-8c8f-4f7d-a763-ad305abbc829;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ace729c1-0eb9-4f8f-ae00-c466e1770506;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\LAUNCH_AFTER_STOP=yes
+APPD_AFTER=1
+ __M4EXIT=0
+]3008;end=ace729c1-0eb9-4f8f-ae00-c466e1770506;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=3d187f4f-7a4a-47a2-87d4-0e591e229d45;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_72__
+]3008;end=3d187f4f-7a4a-47a2-87d4-0e591e229d45;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=78685426-832a-472a-8ff3-1d13f3988b05;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-uninstall-1798309710-2
+appjob-uninstall-1798309710-2: running 0% (queued)
+appjob-uninstall-1798309710-2: running 30% (running vendor uninstaller)
+appjob-uninstall-1798309710-2: running 70% (removing application registration)
+appjob-uninstall-1798309710-2: succeeded 100% (succeeded)
+Uninstalled Mzansi Demo (mzansi-7b582bd9532f)
+ __M4EXIT=0
+]3008;end=78685426-832a-472a-8ff3-1d13f3988b05;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=df22fe82-904a-4b6e-b978-caaa58515b60;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_73__
+]3008;end=df22fe82-904a-4b6e-b978-caaa58515b60;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=17d2f113-37ec-4759-850c-41416e855e7b;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\ __M4EXIT=1
+]3008;end=17d2f113-37ec-4759-850c-41416e855e7b;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=dabd01cc-c4f5-4edd-a9c9-dfba7b808028;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_74__
+]3008;end=dabd01cc-c4f5-4edd-a9c9-dfba7b808028;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e3a1ab55-7602-4d2c-a73e-a37db2d9ca29;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\appjob-uninstall-1798309713-3
+appjob-uninstall-1798309713-3: running 70% (removing application registration)
+appjob-uninstall-1798309713-3: succeeded 100% (succeeded)
+Uninstalled Mzansi Demo MSI (mzansi-41e24c8ab0e1)
+ __M4EXIT=0
+]3008;end=e3a1ab55-7602-4d2c-a73e-a37db2d9ca29;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=2f325ccd-ae6b-4786-bc8f-317deaf1dce2;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_75__
+]3008;end=2f325ccd-ae6b-4786-bc8f-317deaf1dce2;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=04ed2641-bda4-4c38-b0e9-bf6600c8f6bf;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[]
+__M4END__
+ __M4EXIT=0
+]3008;end=04ed2641-bda4-4c38-b0e9-bf6600c8f6bf;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=07bdb881-30eb-4119-b517-d9edf4b7c3dc;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_76__
+]3008;end=07bdb881-30eb-4119-b517-d9edf4b7c3dc;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=cda00bde-2c2e-443b-af25-fcd31e81637d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__M4JSON__
+[{"job_id":"appjob-install-1798309686-11","installer_sha256":"cf2450aef2bcd9e0dcb02b1c3982f6aa44667d7dd860dfc0e2ffa5f1e6bbbb48","file_name":"mzansi-slow-setup.exe","state":"failed","summary":"Preparation timed out","started_at":"2026-12-26T18:28:06Z","finished_at":"2026-12-26T18:28:21Z","app_id":null},{"job_id":"appjob-install-1798309647-10","installer_sha256":"cf2450aef2bcd9e0dcb02b1c3982f6aa44667d7dd860dfc0e2ffa5f1e6bbbb48","file_name":"mzansi-slow-setup.exe","state":"cancelled","summary":"Installation cancelled","started_at":"2026-12-26T18:27:27Z","finished_at":"2026-12-26T18:28:04Z","app_id":null},{"job_id":"appjob-install-1798309599-8","installer_sha256":"41e24c8ab0e193df57935963a933c26c23d4b3494c4624eee7202c66624d9357","file_name":"mzansi-demo.msi","state":"succeeded","summary":"Installed Mzansi Demo MSI (mzansi-41e24c8ab0e1)","started_at":"2026-12-26T18:26:39Z","finished_at":"2026-12-26T18:27:21Z","app_id":"mzansi-41e24c8ab0e1"},{"job_id":"appjob-install-1798309534-4","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","file_name":"mzansi-demo-setup.exe","state":"succeeded","summary":"Installed Mzansi Demo (mzansi-7b582bd9532f)","started_at":"2026-12-26T18:25:34Z","finished_at":"2026-12-26T18:26:20Z","app_id":"mzansi-7b582bd9532f"},{"job_id":"appjob-install-1798309533-3","installer_sha256":"d4bb5104756a49eed02d212361b1acda3821ffec30010d7d3001a0d04ab263f2","file_name":"truncated.exe","state":"failed","summary":"Unsupported file","started_at":"2026-12-26T18:25:33Z","finished_at":"2026-12-26T18:25:33Z","app_id":null},{"job_id":"appjob-install-1798309532-2","installer_sha256":"aee4d75964be97a9aa266876dedfe758fe11b4429629fba7f60b9c07407ad346","file_name":"broken.exe","state":"failed","summary":"Unsupported file","started_at":"2026-12-26T18:25:32Z","finished_at":"2026-12-26T18:25:32Z","app_id":null},{"job_id":"appjob-install-1798309532-1","installer_sha256":"7b582bd9532f2e9caa52905dff4f680758fce3970b4d2ff72efcea301e4255e2","file_name":"mzansi-demo-setup.exe","state":"failed","summary":"Explicit consent required","started_at":"2026-12-26T18:25:32Z","finished_at":"2026-12-26T18:25:32Z","app_id":null}]
+__M4END__
+ __M4EXIT=0
+]3008;end=cda00bde-2c2e-443b-af25-fcd31e81637d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ae7f48d9-d115-4756-85a9-deae698e633d;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_77__
+]3008;end=ae7f48d9-d115-4756-85a9-deae698e633d;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=25d6987a-25f7-4ceb-8ae9-178f7c5d4d2a;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\DESKTOP_FINAL=1-1
+mzansi-appd ok 0.1.0 (uptime 9s, backend sqlite+bubblewrap+systemd-user, 0 application(s) registered, runtime wine-10.0-amd64)
+active
+ __M4EXIT=0
+]3008;end=25d6987a-25f7-4ceb-8ae9-178f7c5d4d2a;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=76d21678-5bd3-4948-bc3a-ed8066734c12;type=command;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\__MZCMD_78__
+]3008;end=76d21678-5bd3-4948-bc3a-ed8066734c12;exit=success\]3008;start=fa3fd471-95df-49f9-a2f8-390ab74dc5ad;type=shell;machineid=251fa0f21b8148b6862a2c27e5102564;user=mzansi;hostname=mzansi-live;bootid=f2c09a5d-f200-4948-a4a7-61edc0c62f29;pid=1091;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ 

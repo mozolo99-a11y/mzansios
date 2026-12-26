@@ -1,0 +1,366 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+error: prohibited by secure boot policy.
+error: prohibited by secure boot policy.
+[0m[30m[40m[2J[001;001H[0m[37m[40m[002;070HGNU GRUB  version 2.14
+
+[004;002H┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[005;002H│[005;159H│[006;002H│[006;159H│[007;002H│[007;159H│[008;002H│[008;159H│[009;002H│[009;159H│[010;002H│[010;159H│[011;002H│[011;159H│[012;002H│[012;159H│[013;002H│[013;159H│[014;002H│[014;159H│[015;002H│[015;159H│[016;002H│[016;159H│[017;002H│[017;159H│[018;002H│[018;159H│[019;002H│[019;159H│[020;002H│[020;159H│[021;002H│[021;159H│[022;002H│[022;159H│[023;002H│[023;159H│[024;002H│[024;159H│[025;002H│[025;159H│[026;002H│[026;159H│[027;002H│[027;159H│[028;002H│[028;159H│[029;002H│[029;159H│[030;002H│[030;159H│[031;002H│[031;159H│[032;002H│[032;159H│[033;002H│[033;159H│[034;002H│[034;159H│[035;002H│[035;159H│[036;002H└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[037;002H[038;002H     Use the ▲ and ▼ keys to select which entry is highlighted.                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line.                                             [005;160H [0m[30m[47m[005;003H*Start Mzansi OS 0.1.0 (Development)                                                                                                                        [0m[37m[40m[005;158H[006;003H Start Mzansi OS (safe graphics, debug console)                                                                                                             [006;158H[007;003H Boot from next volume                                                                                                                                      [007;158H[008;003H UEFI firmware settings                                                                                                                                     [008;158H[009;003H                                                                                                                                                            [009;158H[010;003H                                                                                                                                                            [010;158H[011;003H                                                                                                                                                            [011;158H[012;003H                                                                                                                                                            [012;158H[013;003H                                                                                                                                                            [013;158H[014;003H                                                                                                                                                            [014;158H[015;003H                                                                                                                                                            [015;158H[016;003H                                                                                                                                                            [016;158H[017;003H                                                                                                                                                            [017;158H[018;003H                                                                                                                                                            [018;158H[019;003H                                                                                                                                                            [019;158H[020;003H                                                                                                                                                            [020;158H[021;003H                                                                                                                                                            [021;158H[022;003H                                                                                                                                                            [022;158H[023;003H                                                                                                                                                            [023;158H[024;003H                                                                                                                                                            [024;158H[025;003H                                                                                                                                                            [025;158H[026;003H                                                                                                                                                            [026;158H[027;003H                                                                                                                                                            [027;158H[028;003H                                                                                                                                                            [028;158H[029;003H                                                                                                                                                            [029;158H[030;003H                                                                                                                                                            [030;158H[031;003H                                                                                                                                                            [031;158H[032;003H                                                                                                                                                            [032;158H[033;003H                                                                                                                                                            [033;158H[034;003H                                                                                                                                                            [034;158H[035;003H                                                                                                                                                            [035;158H[035;160H [005;158H[040;001H   The highlighted entry will be executed automatically in 3s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 2s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 1s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 0s.                                                                                                 [005;158H[0m[30m[40m[2J[001;001H[0m[37m[40mtouch: /root/var/crash/crash.init: No such file or directory
+rm: can't remove '/root/var/crash/crash.init': No such file or directory
+chroot: can't execute 'glib-compile-schemas': No such file or directory
+ln: /root/usr/lib/update-notifier/apt-check: No such file or directory
+ln: /root/usr/lib/ubuntu-release-upgrader/check-new-release: No such file or directory
+ln: /root/usr/lib/ubuntu-release-upgrader/check-new-release-gtk: No such file or directory
+grep: /root/etc/default/apport: No such file or directory
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+Ign:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+Ign:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+Err:3 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-security InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Err:2 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute-updates InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Err:1 https://snapshot.ubuntu.com/ubuntu/20261224T000000Z resolute InRelease
+  Temporary failure resolving 'snapshot.ubuntu.com'
+Reading package lists...
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute-updates/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Failed to fetch https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/dists/resolute-security/InRelease  Temporary failure resolving 'snapshot.ubuntu.com'
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+chown: warning: '.' should be ':': 'mzansi.mzansi'
+grep: /root/etc/apt/apt.conf.d/50unattended-upgrades: No such file or directory
+chown: warning: '.' should be ':': 'mzansi.mzansi'
+P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=c97179f4988c4075a2e67114b6c1cde6;user=root;hostname=mzansi-live;machineid=26c483b147124eacad133ea4a8a00eb6;bootid=65adb14265e046eea8e234e1727806c6;pid=1;pidfdid=1;comm=systemd;type=boot\-.mount
+rofs.mount
+cdrom.mount
+dev-hugepages.mount
+dev-mqueue.mount
+sys-kernel-debug.mount
+kmod-static-nodes.service
+sys-kernel-config.mount
+sys-fs-fuse-connections.mount
+systemd-modules-load.service
+systemd-journald.service
+sys-kernel-tracing.mount
+systemd-remount-fs.service
+systemd-udev-load-credentials.service
+systemd-random-seed.service
+systemd-journal-flush.service
+systemd-sysctl.service
+systemd-tmpfiles-setup-dev-early.service
+keyboard-setup.service
+systemd-sysusers.service
+systemd-tmpfiles-setup-dev.service
+systemd-udev-trigger.service
+systemd-resolved.service
+systemd-udevd.service
+plymouth-start.service
+tmp.mount
+console-setup.service
+finalrd.service
+plymouth-read-write.service
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+proc-sys-fs-binfmt_misc.mount
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+systemd-binfmt.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+systemd-tmpfiles-setup.service
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[[0;32m  OK  [0m] Finished [0;1;39mnetplan-configure.service[0m - Netplan Backend Configuration.
+netplan-configure.service
+systemd-journal-catalog-update.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39mmzansi-apparmor.service[0m - Load Mzansi OS AppArmor profiles.
+mzansi-apparmor.service
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[[0;32m  OK  [0m] Finished [0;1;39mmzansi-repo-lists.service[0m…ndled Mzansi OS package repository.
+mzansi-repo-lists.service
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+ufw.service
+[[0;32m  OK  [0m] Finished [0;1;39mufw.service[0m - Uncomplicated firewall.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+[[0m[0;31m*     [0m] Job ldconfig.service/start running (4s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (5s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (5s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (6s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (7s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (7s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (7s / no limit)
+ldconfig.service
+M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+systemd-update-done.service
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mmotd-news.timer[0m - Message of the Day.
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-live-selftest.timer[0m…i OS M1 development live self-test.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mpolkit-agent-helper.s…[0mAuthorization Manager Agent Helper.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-logind-varlin…[0mer Login Management Varlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39muuidd.socket[0m - UUID daemon activation socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+dbus.service
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+         Starting [0;1;39mmzansi-hwd.service[0m - Mzansi OS Hardware Inventory Service...
+         Starting [0;1;39mmzansi-recd.service[0m - Mzansi OS Recovery Service...
+         Starting [0;1;39mmzansi-secd.service[0m - Mzansi OS Security Posture Service...
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+systemd-logind.service
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-recd.service[0m - Mzansi OS Recovery Service.
+mzansi-recd.service
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-secd.service[0m - Mzansi OS Security Posture Service.
+mzansi-secd.service
+mzansi-hwd.service
+[[0;32m  OK  [0m] Started [0;1;39mmzansi-hwd.service[0m - Mzansi OS Hardware Inventory Service.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+polkit.service
+accounts-daemon.service
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+udisks2.service
+systemd-hostnamed.service
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+NetworkManager.service
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+NetworkManager-dispatcher.service
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+systemd-user-sessions.service
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+serial-getty@ttyS0.service
+         Starting [0;1;39msetvtrgb.service[0m - Set console scheme...
+[[0;32m  OK  [0m] Finished [0;1;39msetvtrgb.service[0m - Set console scheme.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+MZANSI_SELFTEST_BEGIN
+MZANSI_SELFTEST_INFO timestamp=2026-12-26T18:45:09Z kernel=7.0.0-56-generic
+MZANSI_SELFTEST_INFO os_release=PRETTY_NAME="Mzansi OS 0.1.0 (Development)"
+MZANSI_SELFTEST_INFO firmware=efi secure_boot=1
+[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=bf4db8340656416788066a4176c99bcf;user=root;hostname=mzansi-live;machineid=26c483b147124eacad133ea4a8a00eb6;bootid=65adb14265e046eea8e234e1727806c6;pid=899;pidfdid=543;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=dd2db1b0b7ef47bb9bd44e5af14664cb;type=service\P+q6E616D65\
+Mzansi OS 0.1.0 (Development) mzansi-live ttyS0
+mzansi-live login: mzansi
+Welcome to Mzansi OS 0.1.0 (Development) (GNU/Linux 7.0.0-56-generic x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+]3008;start=c4e516763fc94925bc50c7bb3f01c1ff;user=root;hostname=mzansi-live;machineid=26c483b147124eacad133ea4a8a00eb6;bootid=65adb14265e046eea8e234e1727806c6;pid=899;pidfdid=543;comm=login;targetuser=mzansi;sessionid=3;type=session\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ MZANSI_SELFTEST_CHECK sddm=PASS active
+MZANSI_SELFTEST_CHECK plasmashell=PASS pid=1161
+MZANSI_SELFTEST_CHECK kwin_wayland=PASS pid=1028
+MZANSI_SELFTEST_INFO session_id=1 type=wayland state=active
+MZANSI_SELFTEST_CHECK session_type=PASS wayland
+MZANSI_SELFTEST_CHECK live_user=PASS uid=1000
+MZANSI_SELFTEST_CHECK network_manager=PASS active
+MZANSI_SELFTEST_INFO nm_state=connected
+MZANSI_SELFTEST_CHECK network_address=PASS enp0s1=10.0.2.15/24 
+MZANSI_SELFTEST_CHECK pipewire=PASS 
+MZANSI_SELFTEST_CHECK wireplumber=PASS 
+MZANSI_SELFTEST_CHECK sound_card=PASS /sys/class/sound/card0 
+MZANSI_SELFTEST_CHECK branding_os_release=PASS 
+MZANSI_SELFTEST_INFO boot_analyze=unavailable
+MZANSI_SELFTEST_INFO memory=total_mib=2816 used_mib=843 available_mib=1973
+MZANSI_SELFTEST_INFO failed_units=none
+MZANSI_SELFTEST_CHECK failed_units=PASS 
+MZANSI_SELFTEST_DONE status=PASS checks_failed=0
+stty -echo
+[?2004l]3008;start=a6cc81c1-ecf0-4e0b-a1e5-0225c2276fa9;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\]3008;end=a6cc81c1-ecf0-4e0b-a1e5-0225c2276fa9;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=f6aad634-7a6e-482f-87c4-fa2d37031316;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\active
+active
+active
+---
+enabled
+enabled
+enabled
+ __EXIT=0
+]3008;end=f6aad634-7a6e-482f-87c4-fa2d37031316;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=7dac665f-6bd5-41c9-920d-ce5ca74749ed;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_1__
+]3008;end=7dac665f-6bd5-41c9-920d-ce5ca74749ed;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b42bdf3d-c1d4-48ef-8d89-2b6956413c1f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi-hwd   ok       v0.1.0 uptime=37s backend=sysfs+procfs — 2 network interface(s), 1 block device(s), 0 USB device(s)
+mzansi-secd  ok       v0.1.0 uptime=37s backend=sysfs+ufw+crypttab+polkit — secure_boot=enabled apparmor=enabled firewall=active warnings=0
+mzansi-pkgd  ok       v0.1.0 uptime=36s backend=apt-controlled-subprocess — ready for package transactions
+ __EXIT=0
+]3008;end=b42bdf3d-c1d4-48ef-8d89-2b6956413c1f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=874dff9a-00e0-4e3c-8f77-0060b91a272b;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_2__
+]3008;end=874dff9a-00e0-4e3c-8f77-0060b91a272b;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=60643f8b-a054-4bd2-add3-836b6b25fdea;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi-hwd: mzansi-hwd (enforce)
+mzansi-secd: mzansi-secd (enforce)
+mzansi-pkgd: mzansi-pkgd (enforce)
+ __EXIT=0
+]3008;end=60643f8b-a054-4bd2-add3-836b6b25fdea;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=fa448f8d-15b9-4746-8897-0bb5c037428e;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_3__
+]3008;end=fa448f8d-15b9-4746-8897-0bb5c037428e;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=c6735f73-0fd3-4d34-b650-0300e11f829b;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__JSON_BEGIN__
+{"schema":1,"generated_at":"2026-12-26T18:45:47Z","hostname":"mzansi-live","architecture":"x86_64","system":{"vendor":"QEMU","product":"Standard PC (Q35 + ICH9, 2009)","version":"pc-q35-10.2","board_vendor":"","board_name":"","bios_vendor":"Ubuntu distribution of EDK II","bios_version":"2025.11-3ubuntu7.4"},"cpu":{"model":"QEMU Virtual CPU version 2.5+","logical_cpus":2,"online_cpus":2},"memory":{"total_bytes":2953728000,"available_bytes":2085179392},"storage":[{"name":"sr0","size_bytes":2297470976,"model":"QEMU DVD-ROM","removable":true,"read_only":true,"rotational":true,"transport":"sr","mounts":[{"source":"/dev/sr0","target":"/cdrom","fs_type":"iso9660"}]}],"network":[{"name":"enp0s1","mac":"52:54:00:12:34:56","state":"up","speed_mbps":null,"driver":"virtio_net","wireless":false,"virtual_interface":false},{"name":"lo","mac":"00:00:00:00:00:00","state":"unknown","speed_mbps":null,"driver":"","wireless":false,"virtual_interface":true}],"usb":[],"gpus":[{"slot":"0000:00:04.0","vendor_id":"0x1af4","device_id":"0x1050","class":"0x030000","driver":"virtio-pci"}],"audio":[{"card":0,"id":"Intel"}],"displays":[{"connector":"Virtual-1","status":"connected","modes":26}],"bluetooth":{"adapters":[]},"printers":[],"firmware":{"efi":true,"secure_boot":"enabled","fwupd_available":false,"tpm":false}}
+__JSON_END__
+ __EXIT=0
+]3008;end=c6735f73-0fd3-4d34-b650-0300e11f829b;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=19346096-58c7-452d-b5ee-4d9c85cb5d6e;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_4__
+]3008;end=19346096-58c7-452d-b5ee-4d9c85cb5d6e;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=af620fea-eea3-4668-ae4b-aeca14ebbe40;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__JSON_BEGIN__
+{"architecture":"x86_64","audio":true,"battery":false,"bluetooth":false,"displays_connected":1,"fwupd":false,"generated_at":"2026-12-26T18:45:47Z","gpus":1,"printers":0,"removable_storage":true,"schema":1,"secure_boot":"enabled","tpm":false,"virtualization":"virtual-machine","wifi":false}
+__JSON_END__
+ __EXIT=0
+]3008;end=af620fea-eea3-4668-ae4b-aeca14ebbe40;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ddfb4bc5-431a-4a08-ab34-92d1341d27dd;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_5__
+]3008;end=ddfb4bc5-431a-4a08-ab34-92d1341d27dd;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1f276e1c-ed01-4c92-a1dc-e6cfcb8181b8;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__JSON_BEGIN__
+{"available":false,"backend":"fwupd","detail":"fwupd is not installed or not running on the system bus","devices":0,"schema":1}
+__JSON_END__
+ __EXIT=0
+]3008;end=1f276e1c-ed01-4c92-a1dc-e6cfcb8181b8;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=a2405876-d407-4e52-81e9-675f57f0acf6;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_6__
+]3008;end=a2405876-d407-4e52-81e9-675f57f0acf6;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e4280087-ee34-44c8-aef9-d6427926ae38;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\2
+ __EXIT=0
+]3008;end=e4280087-ee34-44c8-aef9-d6427926ae38;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=fc26ac86-4480-418f-929e-70e4cd37cb80;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_7__
+]3008;end=fc26ac86-4480-418f-929e-70e4cd37cb80;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=90dc3a0b-cf3f-4578-aae6-3ca3cc56372f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\2884500
+ __EXIT=0
+]3008;end=90dc3a0b-cf3f-4578-aae6-3ca3cc56372f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=5a8a81f9-4a50-4b30-a809-46d73c154c10;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_8__
+]3008;end=5a8a81f9-4a50-4b30-a809-46d73c154c10;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=e50ab183-7237-4736-936a-d7104d2c448f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi-live
+ __EXIT=0
+]3008;end=e50ab183-7237-4736-936a-d7104d2c448f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=eb024138-ae24-4bac-a12e-0f956a3b4afa;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_9__
+]3008;end=eb024138-ae24-4bac-a12e-0f956a3b4afa;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ede22a61-033b-4f72-8c6f-7393938aa6ce;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\52:54:00:12:34:56 00:00:00:00:00:00  __EXIT=0
+]3008;end=ede22a61-033b-4f72-8c6f-7393938aa6ce;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=863b7350-a72d-4aaa-9562-3269260c6081;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_10__
+]3008;end=863b7350-a72d-4aaa-9562-3269260c6081;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9c13e352-5579-4679-988b-93432bb51bf1;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__JSON_BEGIN__
+{"schema":1,"generated_at":"2026-12-26T18:45:51Z","secure_boot":{"state":"enabled","detail":"UEFI Secure Boot is enabled (efivars SecureBoot=1)."},"apparmor":{"enabled":true,"enforcing":6,"complain":0,"detail":"AppArmor is enabled with 6 profile(s) in enforce mode and 0 in complain mode."},"firewall":{"backend":"ufw","installed":true,"active":true,"default_incoming":"deny","rule_count":0,"detail":"ufw is enabled (default incoming: deny, 0 rule tuple(s) configured)."},"disk_encryption":{"state":"none-detected","volumes":[],"detail":"No LUKS volumes are active or configured in /etc/crypttab. The live image runs from an unencrypted squashfs; optional LUKS2 disk encryption is an installer feature planned for milestone M6."},"updates":{"status":"available","pending_security":0,"pending_total":0,"detail":"Reported by mzansi-pkgd (last checked 2026-12-26T18:45:51Z)."},"antivirus":{"status":"not-integrated","claim":"No antivirus engine is integrated in Mzansi OS. No antivirus protection is installed or claimed; do not rely on one."},"warnings":[],"recommendations":["This live session is not encrypted. Choose LUKS2 disk encryption when installing Mzansi OS (installer arrives in milestone M6)."]}
+__JSON_END__
+ __EXIT=0
+]3008;end=9c13e352-5579-4679-988b-93432bb51bf1;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=73bf1b07-bb87-4edc-9cc5-71627617b8e0;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_11__
+]3008;end=73bf1b07-bb87-4edc-9cc5-71627617b8e0;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=051f87ef-59b8-44c6-8bad-1addd1a2aa46;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.pkgd.install
+ __EXIT=1
+]3008;end=051f87ef-59b8-44c6-8bad-1addd1a2aa46;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ad4b4b63-ad11-4604-98cd-643241bcfe99;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_12__
+]3008;end=ad4b4b63-ad11-4604-98cd-643241bcfe99;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=757c3c13-f1fb-487d-838b-5d1af64c8f13;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.pkgd.remove
+ __EXIT=1
+]3008;end=757c3c13-f1fb-487d-838b-5d1af64c8f13;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=4ee26cc1-b557-4a43-9d3e-861b875d8c89;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_13__
+]3008;end=4ee26cc1-b557-4a43-9d3e-861b875d8c89;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6e3ad6a8-bbcd-414c-957d-574c965d3a94;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.pkgd.refresh
+ __EXIT=1
+]3008;end=6e3ad6a8-bbcd-414c-957d-574c965d3a94;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=cbb59bd2-2691-4a29-a49b-5fb62f7e4f00;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_14__
+]3008;end=cbb59bd2-2691-4a29-a49b-5fb62f7e4f00;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=087f82da-c2fb-4a9e-a158-6d557f75e43c;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.secd.firewall.enable
+ __EXIT=1
+]3008;end=087f82da-c2fb-4a9e-a158-6d557f75e43c;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b8974252-9e6b-46fe-9f73-2bf8986bb14f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_15__
+]3008;end=b8974252-9e6b-46fe-9f73-2bf8986bb14f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=b42aa622-bd40-467c-bc43-409924ba34d8;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.AccessDenied: polkit denied action os.mzansi.secd.firewall.disable
+ __EXIT=1
+]3008;end=b42aa622-bd40-467c-bc43-409924ba34d8;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bb89963c-38cd-4d8a-9ae8-d2e15846c7be;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_16__
+]3008;end=bb89963c-38cd-4d8a-9ae8-d2e15846c7be;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=65fe4b8b-68e0-4e8c-a311-71a4bdd6d4fe;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[01;31m[KENABLED=[m[Kyes
+ __EXIT=0
+]3008;end=65fe4b8b-68e0-4e8c-a311-71a4bdd6d4fe;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=836d0b38-24ee-4d5b-b0b4-caba9f10c881;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_17__
+]3008;end=836d0b38-24ee-4d5b-b0b4-caba9f10c881;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=082929de-5817-4e45-9639-a1c5154e1c2d;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\ __EXIT=1
+]3008;end=082929de-5817-4e45-9639-a1c5154e1c2d;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=8b050bbd-91ca-436b-b432-b4cd42c75834;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_18__
+]3008;end=8b050bbd-91ca-436b-b432-b4cd42c75834;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=ead42323-8785-4f6e-a95b-e5922de527b8;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi-testpkg — Mzansi OS package transaction test package
+ __EXIT=0
+]3008;end=ead42323-8785-4f6e-a95b-e5922de527b8;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=c09adb60-7f36-4839-8569-3a87203798a4;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_19__
+]3008;end=c09adb60-7f36-4839-8569-3a87203798a4;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=990d4492-570f-42b9-8ece-5028864a6524;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\mzansi: org.freedesktop.DBus.Error.InvalidArgs: search query contains a disallowed character: ';'
+ __EXIT=1
+]3008;end=990d4492-570f-42b9-8ece-5028864a6524;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=612d5049-0b93-4780-a759-772335cb7da5;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_20__
+]3008;end=612d5049-0b93-4780-a759-772335cb7da5;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1e73c99a-61ce-4b21-87d1-b5b341d501a7;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\1150 packages installed
+3cpio 0.14.0-1ubuntu1 amd64 — Manage initrd cpio archives
+accountsservice 23.13.9-8ubuntu5.2 amd64 — query and manipulate user account information
+adduser 3.153ubuntu1 all — add and remove users and groups
+ __EXIT=0
+]3008;end=1e73c99a-61ce-4b21-87d1-b5b341d501a7;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=18b3298d-1a2f-48e5-adfc-95cac2fbc444;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_21__
+]3008;end=18b3298d-1a2f-48e5-adfc-95cac2fbc444;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=533fb981-f0d9-41e4-8de2-10637fcc29d7;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\{
+  "apt": {
+    "available": true,
+    "detail": "apt-get/apt-cache are invoked with fixed absolute paths, constant argument templates, a cleared environment and validated package names; signature verification is performed by APT against the Mzansi archive keyring.",
+    "mode": "controlled-subprocess"
+  },
+  "flatpak": {
+    "available": false,
+    "detail": "Flatpak is not installed; Flatpak integration is not enabled in M3.",
+    "enabled": false
+  },
+  "packagekit": {
+    "available": false,
+    "detail": "PackageKit is not installed in the M3 image."
+  },
+  "schema": 1
+}
+ __EXIT=0
+]3008;end=533fb981-f0d9-41e4-8de2-10637fcc29d7;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=d1364aca-3c4c-41c5-ac60-7e2e093b5ffe;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_22__
+]3008;end=d1364aca-3c4c-41c5-ac60-7e2e093b5ffe;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=1541633f-bed0-431d-b5c4-38b0b731ee2f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__JSON_BEGIN__
+{"schema":1,"checked_at":"2026-12-26T18:45:59Z","total_upgradable":0,"security_upgradable":0,"packages":[],"backend":"apt-simulated","detail":"Computed with `apt-get -s upgrade` against the current package lists; no packages were changed."}
+__JSON_END__
+ __EXIT=0
+]3008;end=1541633f-bed0-431d-b5c4-38b0b731ee2f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=6ba7ac69-793b-43a2-8bb0-f05cfdc2a0c9;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\__MZCMD_23__
+]3008;end=6ba7ac69-793b-43a2-8bb0-f05cfdc2a0c9;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=9fb84841-37fa-4dee-933a-cb1ed1f1569f;type=command;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\job-1798310761-1
+job-1798310761-1: running 0% (starting)
+job-1798310761-1: running 48% (downloading)
+job-1798310761-1: running 50% (unpacking)
+job-1798310761-1: running 53% (unpacking)
+job-1798310761-1: succeeded 100% (finished)
+Installed mzansi-testpkg (pre-update snapshot hook not installed (mzansi-recd arrives in M5); continuing without a snapshot)
+ __EXIT=0
+]3008;end=9fb84841-37fa-4dee-933a-cb1ed1f1569f;exit=success\]3008;start=c74b4740-a1f4-4798-9116-2731608967e8;type=shell;machineid=26c483b147124eacad133ea4a8a00eb6;user=mzansi;hostname=mzansi-live;bootid=65adb142-65e0-46ee-a8e2-34e1727806c6;pid=1073;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ 

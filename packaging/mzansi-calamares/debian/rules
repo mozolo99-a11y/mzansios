@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_configure:
+	@true
+
+override_dh_auto_build:
+	@true
+
+override_dh_auto_test:
+	@true
+
+override_dh_auto_install:
+	install -d debian/mzansi-calamares
+	cp -a rootfs/. debian/mzansi-calamares/
+	install -d debian/mzansi-calamares/usr/share/applications debian/mzansi-calamares/usr/bin
+	install -m 0644 data/install-mzansi.desktop debian/mzansi-calamares/usr/share/applications/
+	install -m 0755 data/mzansi-installer debian/mzansi-calamares/usr/bin/

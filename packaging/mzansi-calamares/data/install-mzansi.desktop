@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install Mzansi OS
+GenericName=Operating System Installer
+Comment=Install Mzansi OS to this computer's disk
+Exec=pkexec /usr/bin/mzansi-installer
+Icon=mzansi-logo
+Terminal=false
+Categories=System;Settings;
+Keywords=install;installer;setup;mzansi;
+StartupNotify=true

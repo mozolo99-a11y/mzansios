@@ -1,0 +1,31 @@
+/* Mzansi OS Calamares palette: deep navy, gold accents, teal highlights. */
+QWidget {
+    color: #f4f1de;
+    background-color: #081827;
+}
+QPushButton {
+    background-color: #1b998b;
+    color: #f4f1de;
+    border: 1px solid #26ffffff;
+    border-radius: 6px;
+    padding: 7px 18px;
+}
+QPushButton:hover { background-color: #22b3a3; }
+QPushButton:disabled { background-color: #1a3850; color: #9fb3c8; }
+QLineEdit, QComboBox, QSpinBox, QTextEdit, QListView, QTreeView {
+    background-color: #0a1c2f;
+    color: #f4f1de;
+    border: 1px solid #26ffffff;
+    border-radius: 6px;
+    selection-background-color: #f4b942;
+    selection-color: #081827;
+}
+QProgressBar {
+    background-color: #0a1c2f;
+    border: 1px solid #26ffffff;
+    border-radius: 6px;
+    text-align: center;
+    color: #f4f1de;
+}
+QProgressBar::chunk { background-color: #f4b942; border-radius: 5px; }
+QLabel { color: #f4f1de; background: transparent; }

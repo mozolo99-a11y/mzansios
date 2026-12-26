@@ -1,0 +1,14 @@
+== Btrfs filesystem prepared ==
+ID 256 gen 9 top level 5 path root
+ID 257 gen 9 top level 5 path snapshots
+=== cargo test -p mzansi-recd --test btrfs_restic_round_trip -- --ignored --nocapture ===
+   Compiling mzansi-recd v0.1.0 (/tmp/mzansi-engine/crates/mzansi-recd)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.38s
+     Running tests/btrfs_restic_round_trip.rs (/home/mzansi/.cache/mzansi-target/debug/deps/btrfs_restic_round_trip-c5ab7dd7bf4dec5a)
+
+running 1 test
+test real_btrfs_snapshot_prune_and_restic_round_trip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.09s
+
+== M5.1 Btrfs/restic host integration PASS ==

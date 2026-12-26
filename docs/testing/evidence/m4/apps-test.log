@@ -1,0 +1,19 @@
+[20:22:53] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for the M4 EXE/MSI test
+[20:23:59] packages ok=True tools ok=True
+[20:24:45] runtime default=True manifest=True compat=True
+[20:25:31] mime exe=True msi=True
+[20:25:32] inspect exe=True msi=True
+[20:25:35] consent=True malformed=True truncated=True nothing=True
+[20:26:22] exe install=True registered=True
+[20:26:23] prefix=True desktop=True shortcut/perms=True
+[20:26:29] launch runs=True bwrap=True argv=True user=True nohome=True netdenied=True
+[20:26:34] network toggle share-net=True
+[20:26:40] file arg=True ungranted refused=True home grant refused=True
+[20:27:23] msi install=True registered=True
+[20:27:28] msi launch=True separate=True logs=True
+[20:28:06] cancel job=appjob-install-1798309647-10 state=cancelled cleaned=True
+[20:28:23] timeout fails=True nothing=True
+[20:28:30] appd stop desktop=True files=True reactivates=True
+[20:28:35] uninstall vendor=True prefixgone=True deleteonly=True allgone=True history=True
+[20:28:37] M4 test PASS: all M4 EXE/MSI engine checks passed (342.01s)
+{"status": "PASS", "reason": "all M4 EXE/MSI engine checks passed", "failed_checks": []}

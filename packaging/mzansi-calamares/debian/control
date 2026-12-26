@@ -1,0 +1,16 @@
+Source: mzansi-calamares
+Section: admin
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-calamares
+Architecture: all
+Depends: ${misc:Depends}, calamares, mzansi-release, mzansi-theme, mzansi-hwd, mzansi-secd, mzansi-pkgd, mzansi-recd, mzansi-appd, sddm, pkexec
+Description: Mzansi OS installer configuration and branding for Calamares
+ Calamares settings, original Mzansi OS branding, slideshow and QSS, module
+ configuration for offline squashfs installation, and initial installed-system
+ service enablement. Prototype for M6 validation; partitioning/encryption
+ options are not release-ready until the G6 matrix passes.

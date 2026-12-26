@@ -1,0 +1,45 @@
+---
+componentName: mzansi
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 1024px,660px
+windowPlacement: center
+
+sidebar:
+  show: true
+  textPosition: center
+  background: "#0a1c2f"
+  text: "#f4f1de"
+  highlight: "#f4b942"
+  highlightText: "#081827"
+
+style:
+  SidebarBackground: "#0a1c2f"
+  SidebarText: "#f4f1de"
+  SidebarTextCurrent: "#081827"
+  SidebarBackgroundCurrent: "#f4b942"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+images:
+  productLogo: "/usr/share/pixmaps/mzansi-logo.png"
+  productWelcome: "/usr/share/wallpapers/Mzansi/contents/images/1920x1080.svg"
+
+strings:
+  productName: "Mzansi OS"
+  shortProductName: "Mzansi"
+  version: "0.1.0 Development"
+  shortVersion: "0.1.0-dev"
+  versionedName: "Mzansi OS 0.1.0 Development"
+  bootloaderEntryName: "Mzansi OS"
+  productUrl: "https://mzansi.invalid/"
+  supportUrl: "https://mzansi.invalid/"
+  knownIssuesUrl: "https://mzansi.invalid/"
+  releaseNotesUrl: "https://mzansi.invalid/"
+
+uploadServer:
+  type: none

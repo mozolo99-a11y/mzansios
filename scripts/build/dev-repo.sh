@@ -16,7 +16,7 @@ work_dir="${build_root}/repo-work"
 gnupg_home="${MZANSI_DEV_GNUPGHOME:-${HOME}/.config/mzansi/dev-gnupg}"
 key_uid="${MZANSI_DEV_KEY_UID:-Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>}"
 keyring="${work_dir}/mzansi-archive-keyring.gpg"
-packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer" "mzansi-app-installer" "mzansi-recovery" "mzansi-engine" "mzansi-wine-runtime" "mzansi-testpkg")
+packages=("mzansi-release" "mzansi-theme" "mzansi-start" "mzansi-settings" "mzansi-explorer" "mzansi-app-installer" "mzansi-recovery" "mzansi-calamares" "mzansi-engine" "mzansi-wine-runtime" "mzansi-testpkg")
 
 if [[ "${EUID}" -eq 0 && "${MZANSI_ALLOW_ROOT:-0}" != "1" ]]; then
     echo "error: run dev-repo.sh as the non-root builder account (for example: su - mzansi -c '...')" >&2
@@ -136,8 +136,8 @@ build_package() {
             # debian/rules builds all crates and installs the four binary packages.
             cp -a "${repo_root}/engine/." "${stage}/"
             ;;
-        mzansi-wine-runtime|mzansi-testpkg)
-            # Static packaging trees (debian/ + rootfs/) are copied as-is.
+        mzansi-wine-runtime|mzansi-testpkg|mzansi-calamares)
+            # Static packaging trees (debian/ + rootfs/ + optional data/) are copied as-is.
             ;;
         *)
             echo "error: no staged build recipe for package ${pkg}" >&2
