@@ -44,6 +44,7 @@ profile mzansi-recd /usr/libexec/mzansi/mzansi-recd flags=(attach_disconnected,m
   /bin/** rix,
   /sbin/** rix,
   /etc/** r,
+  /var/log/** r,
   /home/** rwklm,
   /var/lib/mzansi/** rwklm,
   /mnt/** rwklm,
