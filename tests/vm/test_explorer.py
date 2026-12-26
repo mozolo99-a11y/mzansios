@@ -395,7 +395,7 @@ def main() -> int:
         if not result["folder_created"]:
             reasons.append("Documents navigation + New folder did not create Documents/VM Test")
         if not result["kate_opened_file"]:
-            reasons.append("search result + Enter did not open mzansi-plan.txt in Kate")
+            reasons.append("double-clicking the search result did not open mzansi-plan.txt in Kate")
         if not result["permission_denied_logged"]:
             reasons.append("permission-denied case did not produce the expected error")
         if not result["sftp_error_logged"]:
@@ -411,7 +411,7 @@ def main() -> int:
         if not reasons:
             result["status"] = "PASS"
             result["reason"] = (
-                "Explorer listed home, opened Documents, created Documents/VM Test, search + Enter opened "
+                "Explorer listed home, opened Documents, created Documents/VM Test, searching and double-clicking the hit opened "
                 "mzansi-plan.txt in Kate, permission denied and sftp connection errors were reported, "
                 "remote:/ and the USB volume listed without errors"
             )
