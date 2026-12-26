@@ -27,8 +27,11 @@ pub const BWRAP: &str = "/usr/bin/bwrap";
 pub const SANDBOX_HOME: &str = "/home/user";
 /// Fixed read-only mount point for the installer being executed.
 pub const INSTALLER_MOUNT: &str = "/input/installer";
-/// Virtual runtime directory inside the sandbox (holds only the Wayland socket).
-pub const SANDBOX_RUNTIME_DIR: &str = "/run/user/1000";
+/// Virtual runtime directory inside the sandbox for the given host uid (holds
+/// only the Wayland socket, never the session bus).
+pub fn sandbox_runtime_dir(user_id: u32) -> String {
+    format!("/run/user/{user_id}")
+}
 
 /// Windows user folder names that may receive a granted host folder.
 pub const ALLOWED_GRANTS: [&str; 7] = ["Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos", "Public"];
@@ -72,6 +75,9 @@ pub struct SandboxSpec {
     pub x11_socket_dir: Option<PathBuf>,
     /// Desktop user name (informational, exported as USER).
     pub user_name: String,
+    /// Numeric host user id; selects `/run/user/<uid>` inside the sandbox so
+    /// the exposed Wayland socket has a valid runtime directory.
+    pub user_id: u32,
     /// Command executed inside the sandbox (program + arguments).
     pub command: Vec<String>,
 }
@@ -212,13 +218,14 @@ pub fn build_invocation(spec: &SandboxSpec, apps_root: &Path, host_home: &Path) 
     }
 
     // Display sockets: Wayland (preferred) and/or X11 Unix socket directory.
+    let runtime_dir = sandbox_runtime_dir(spec.user_id);
     if let Some(socket) = &spec.wayland_socket {
         validate_absolute(socket, "wayland socket")?;
         args.push("--dir".to_string());
-        args.push(SANDBOX_RUNTIME_DIR.to_string());
+        args.push(runtime_dir.clone());
         args.push("--bind".to_string());
         args.push(socket.to_string_lossy().into_owned());
-        args.push(format!("{SANDBOX_RUNTIME_DIR}/wayland-0"));
+        args.push(format!("{runtime_dir}/wayland-0"));
     }
     if let Some(x11_dir) = &spec.x11_socket_dir {
         validate_absolute(x11_dir, "x11 socket directory")?;
@@ -237,7 +244,7 @@ pub fn build_invocation(spec: &SandboxSpec, apps_root: &Path, host_home: &Path) 
         ("WINEDLLOVERRIDES", "mscoree,mshtml=".to_string()),
         ("PATH", "/usr/bin:/bin".to_string()),
         ("LANG", "C.UTF-8".to_string()),
-        ("XDG_RUNTIME_DIR", SANDBOX_RUNTIME_DIR.to_string()),
+        ("XDG_RUNTIME_DIR", runtime_dir),
         ("XDG_SESSION_TYPE", "wayland".to_string()),
     ];
     for (key, value) in &env {
@@ -301,6 +308,7 @@ mod tests {
             wayland_socket: None,
             x11_socket_dir: None,
             user_name: "alice".to_string(),
+            user_id: 1000,
             command: vec!["wine".to_string(), "C:\\Program Files\\Demo\\demo.exe".to_string()],
         }
     }
