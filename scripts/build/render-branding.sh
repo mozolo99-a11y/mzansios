@@ -21,6 +21,8 @@ for asset in \
     "${repo_root}/branding/logos/mzansi-mark.svg" \
     "${repo_root}/branding/logos/mzansi-emblem.png" \
     "${repo_root}/branding/logos/mzansi-emblem-square.png" \
+    "${repo_root}/branding/logos/mzansi-logo-source.png" \
+    "${repo_root}/branding/logos/mzansi-logo-square.png" \
     "${repo_root}/branding/logos/mzansi-lockup.png" \
     "${repo_root}/branding/wallpapers/mzansi-dev.svg" \
     "${repo_root}/branding/wallpapers/mzansi-proudly-sa.png" \
@@ -73,6 +75,10 @@ install -m 0644 "${repo_root}/branding/logos/mzansi-lockup.png" \
     "${dest}/usr/share/mzansi/branding/mzansi-lockup.png"
 install -m 0644 "${repo_root}/branding/logos/mzansi-emblem-square.png" \
     "${dest}/usr/share/mzansi/branding/mzansi-emblem-square.png"
+install -m 0644 "${repo_root}/branding/logos/mzansi-logo-source.png" \
+    "${dest}/usr/share/mzansi/branding/mzansi-logo.png"
+install -m 0644 "${repo_root}/branding/logos/mzansi-logo-square.png" \
+    "${dest}/usr/share/mzansi/branding/mzansi-logo-square.png"
 
 # Default wallpaper: attached Mzansi OS "Proudly South African" artwork.
 install -m 0644 "${repo_root}/branding/wallpapers/mzansi-proudly-sa.png" \
@@ -87,7 +93,7 @@ install -m 0644 "${repo_root}/branding/wallpapers/mzansi-dev.svg" \
     "${dest}/usr/share/wallpapers/Mzansi/contents/images/1920x1080.svg"
 
 # Application / launcher icon extracted from the wallpaper emblem.
-scale_image cover "${repo_root}/branding/logos/mzansi-emblem-square.png" \
+scale_image contain "${repo_root}/branding/logos/mzansi-logo-square.png" \
     "${dest}/usr/share/icons/hicolor/256x256/apps/mzansi-logo.png" 256 256
 install -m 0644 "${dest}/usr/share/icons/hicolor/256x256/apps/mzansi-logo.png" \
     "${dest}/usr/share/pixmaps/mzansi-logo.png"

@@ -98,6 +98,8 @@ mzansi-calamares
 # Installer storage/boot dependencies for the Calamares target: FAT32 ESP
 # formatting, LUKS2/cryptsetup, EFI/BIOS GRUB and NVRAM tools.
 dosfstools
+squashfs-tools
+os-prober
 cryptsetup
 cryptsetup-initramfs
 lvm2
