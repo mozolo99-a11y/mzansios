@@ -466,8 +466,9 @@ def main() -> int:
         checks["appd_stop_native_files"] = note_content in stop_out and "DESKTOP_ENTRY=present" in stop_out
         # Next launch request reactivates the session service via D-Bus.
         react_out = shell.text(
-            f"rm -f '{log1}'; mzansi-launch {app1_id}; sleep 2; echo APPD_AFTER=$(pgrep -f '/usr/libexec/mzansi/mzansi-appd' | wc -l); "
+            f"rm -f '{log1}'; mzansi-launch {app1_id}; "
             f"for i in $(seq 1 100); do [ -s '{log1}' ] && break; sleep 0.5; done; echo LAUNCH_AFTER_STOP=$(test -s '{log1}' && echo yes || echo no); "
+            "echo APPD_AFTER=$(pgrep -f '/usr/libexec/mzansi/mzansi-appd' | wc -l); "
             "for i in $(seq 1 40); do pgrep -af '/usr/bin/bwrap' | grep -v pgrep >/dev/null || break; sleep 0.5; done",
             timeout=120,
         )

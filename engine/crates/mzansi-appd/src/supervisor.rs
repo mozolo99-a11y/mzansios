@@ -8,6 +8,7 @@
 //! `systemd-run` is unavailable the request fails with a diagnostic.
 
 use std::fs::File;
+use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 use std::process::{Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -63,8 +64,27 @@ pub fn validate_unit_name(unit: &str) -> bool {
         && !unit.contains("..")
 }
 
+/// Build a `systemctl`/`systemd-run` command for the current user's manager.
+/// D-Bus activation does not always pass the runtime directory or session bus
+/// address in the environment, so supply the standard per-user defaults when
+/// they are missing.
+fn user_command(program: &str) -> Command {
+    let mut command = Command::new(program);
+    let uid = std::fs::metadata("/proc/self").map_or(1000, |metadata| metadata.uid());
+    if std::env::var_os("XDG_RUNTIME_DIR").is_none() {
+        command.env("XDG_RUNTIME_DIR", format!("/run/user/{uid}"));
+    }
+    if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_none() {
+        command.env(
+            "DBUS_SESSION_BUS_ADDRESS",
+            format!("unix:path=/run/user/{uid}/bus"),
+        );
+    }
+    command
+}
+
 fn scope_state(unit: &str) -> Option<(String, String)> {
-    let output = Command::new("systemctl")
+    let output = user_command("systemctl")
         .args([
             "--user",
             "show",
@@ -117,13 +137,13 @@ impl SystemdScopeRunner {
         // `systemctl stop` on a scope kills every process in its cgroup and
         // waits for the unit to become inactive. The kill command is a
         // belt-and-braces second signal for processes ignoring SIGTERM.
-        let _ = Command::new("systemctl")
+        let _ = user_command("systemctl")
             .args(["--user", "stop", unit])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status();
-        let _ = Command::new("systemctl")
+        let _ = user_command("systemctl")
             .args([
                 "--user",
                 "kill",
@@ -146,7 +166,7 @@ impl ScopeRunner for SystemdScopeRunner {
         if request.argv.is_empty() {
             return Err("empty sandbox command".to_string());
         }
-        let mut command = Command::new("systemd-run");
+        let mut command = user_command("systemd-run");
         command
             .args([
                 "--user",

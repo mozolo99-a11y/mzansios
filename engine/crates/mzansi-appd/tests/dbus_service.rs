@@ -411,6 +411,7 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     );
     assert!(app["prefix_size_bytes"].as_u64().unwrap() > 0);
     let app_id = app["app_id"].as_str().unwrap().to_string();
+    assert_eq!(job["app_id"], app_id);
     let desktop = env.paths.desktop_file(&app_id);
     let desktop_text = fs::read_to_string(&desktop).expect("desktop entry");
     assert!(desktop_text.contains("Exec=mzansi-launch mzansi-7b582bd9532f %f"));
