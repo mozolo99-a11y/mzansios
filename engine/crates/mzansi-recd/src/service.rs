@@ -178,7 +178,7 @@ impl RecoveryService {
         json!({ "available": false, "validated_in": "M6", "reason": RECOVERY_USB_REASON })
     }
 
-    fn status_json_inner(&self) -> String {
+    pub fn status_json_inner(&self) -> String {
         let root_fs = self
             .runner
             .root_filesystem()
@@ -233,7 +233,7 @@ impl RecoveryService {
         .to_string()
     }
 
-    fn snapshots_json_inner(&self) -> String {
+    pub fn snapshots_json_inner(&self) -> String {
         let state = load_state(&self.paths.state_file()).unwrap_or_default();
         let snapshots: Vec<serde_json::Value> = state
             .snapshots
@@ -252,7 +252,7 @@ impl RecoveryService {
         json!({ "schema": 1, "snapshots": snapshots, "caveat": SNAPSHOT_CAVEAT }).to_string()
     }
 
-    fn history_json_inner(&self) -> String {
+    pub fn history_json_inner(&self) -> String {
         let state = load_state(&self.paths.state_file()).unwrap_or_default();
         let history: Vec<&HistoryEntry> = state.history.iter().rev().collect();
         json!({ "schema": 1, "history": history }).to_string()

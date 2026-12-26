@@ -8,7 +8,7 @@ Status: **implemented and unit/D-Bus tested; live-ISO verification in progress**
 | --- | --- | --- |
 | Recovery service | `mzansi-recd` → `/usr/libexec/mzansi/mzansi-recd` | System-bus service `os.mzansi.Recovery` (`os.mzansi.Recovery1` at `/os/mzansi/Recovery`). Root with polkit on every mutating method; hardened systemd unit, D-Bus policy/activation, AppArmor profile `mzansi-recd`. |
 | CLI | `/usr/bin/mzansi-recovery` (package `mzansi-recd`) | Scriptable client for status, snapshots, history, snapshot create/delete, backup, restore, diagnostics, boot/USB status and the disabled M6 hooks. |
-| Recovery Manager | `mzansi-recovery` (`desktop/mzansi-recovery`) | Qt 6/QML app over the real service: always-visible snapshot caveat, snapshot list/create/delete, encrypted restic backup/restore fields, diagnostics button, recovery history, and honest M6 "not enabled yet" cards for boot repair and recovery USB. |
+| Recovery Manager | `mzansi-recovery-manager` (`desktop/mzansi-recovery`, package `mzansi-recovery`) | Qt 6/QML app over the real service: always-visible snapshot caveat, snapshot list/create/delete, encrypted restic backup/restore fields, diagnostics button, recovery history, and honest M6 "not enabled yet" cards for boot repair and recovery USB. |
 | Btrfs tools | `btrfs-progs` | Required by `mzansi-recd` for root snapshots. |
 | Backup engine | `restic` | Required by `mzansi-recd` for encrypted repository backup/restore. Passphrase is passed to the restic child only through `RESTIC_PASSWORD` in its environment; it never appears in argv, history, replies or logs. |
 | Polkit agent | `polkit-kde-agent-1` (Plasma session) | Required for interactive authorization when a desktop application asks the system services to perform an administrative action. |
@@ -70,7 +70,8 @@ Passphrases can also be supplied to the CLI through the `MZANSI_RECOVERY_PASSPHR
 
 - Rust: `cargo test -p mzansi-recd` — 8 unit tests (mount parsing, validation, state persistence, non-Btrfs refusal, snapshot create/list/prune with fake runner, backup/restore round trip and no passphrase in argv/history, diagnostics, disabled M6 hooks) and a private-bus D-Bus integration test covering health, status, fail-closed/authorized polkit behavior, snapshots, backup, restore, diagnostics, history and disabled M6 hooks.
 - Live VM: `tests/vm/test_m5_recovery.py --iso <iso> --out-dir <dir>` boots the live ISO, verifies the service, AppArmor confinement, non-root denials, diagnostics bundle, non-Btrfs snapshot refusal, real restic backup/restore round trip with wrong-passphrase failure, M6 disabled hooks, history redaction and the Recovery Manager offscreen render.
-- A real Btrfs snapshot/prune test requires a Btrfs root with a separately mounted snapshot directory; the live ISO root is not Btrfs. Unit/D-Bus tests exercise the command construction and state machine with an injected runner; the full Btrfs VM validation belongs to the installed-system/recovery milestone M6 (G5.4/G6 evidence).
+- Host-level integration (`tests/integration/m5_btrfs_restic.sh`): creates a loopback Btrfs filesystem with separate root and snapshot subvolumes, runs real `btrfs subvolume snapshot -r` and delete through the service backend, verifies the snapshot is read-only and prunable, then runs a real restic encrypted backup/restore and wrong-passphrase failure. This is host evidence; a Btrfs **VM** round trip on the installed system still belongs to the M6 validation (G5.4/G6).
+- The live ISO root is not Btrfs, so root snapshot creation is expected to be unavailable there and to fail honestly.
 
 ## Limits (must stay visible)
 
