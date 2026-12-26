@@ -1,7 +1,7 @@
 # Mzansi OS Project Status
 
 **Last updated:** 2026-12-26  
-**Overall state:** **M1 is QEMU-verified; the first M2 desktop-foundation slice is implemented and verified.** This is **not production ready**: M2 is incomplete, M3–M8 are not started, and no physical Intel/AMD hardware or ARM64 target has been validated.  
+**Overall state:** **M1 is QEMU-verified; M2 is in progress with two slices implemented and verified in QEMU (Mzansi Start/taskbar, Mzansi Settings hub).** This is **not production ready**: M2 is incomplete (Mzansi Explorer and shell polish remain), M3–M8 are not started, and no physical Intel/AMD hardware or ARM64 target has been validated.  
 **Plan of record:** [Implementation Plan](../plans/IMPLEMENTATION_PLAN.md)  
 **Latest evidence:** [M2 Desktop-Foundation Test Report](../testing/M2_TEST_REPORT.md) · [M2 evidence](../testing/evidence/m2/) · [M1 Test Report](../testing/M1_TEST_REPORT.md) · [M1 evidence](../testing/evidence/m1/)
 
@@ -19,7 +19,7 @@ This document reports what is completed, in progress, blocked or not started, an
 | --- | --- | --- | --- |
 | M0 — Planning | **Completed** | Not applicable | Plan, ADRs, environment/foundation docs |
 | M1 — Operating system foundation | **Completed** (implementation) | **Partially tested** — QEMU boot matrix PASS; qualification `M1-Q1` (clean-from-empty rebuild rerun) still open; physical USB, Plymouth splash visual and SDDM greeter visual not tested | [M1 Test Report](../testing/M1_TEST_REPORT.md) |
-| M2 — Mzansi desktop | **In progress** — first slice complete | **Partially tested** — Mzansi Start, panel button, custom taskbar, desktop shortcuts and wallpaper verified in QEMU; Explorer, Settings hub and further shell polish not started | [M2 Test Report](../testing/M2_TEST_REPORT.md), [ADR-0009](../adr/0009-mzansi-start-menu.md) |
+| M2 — Mzansi desktop | **In progress** — Start/taskbar and Settings hub slices complete | **Partially tested** — Mzansi Start, panel button, custom taskbar, shortcuts and wallpaper verified; Mzansi Settings hub verified opening real KDE KCMs (Display, Network) in QEMU; Explorer and further shell polish remain | [M2 Test Report](../testing/M2_TEST_REPORT.md), [ADR-0009](../adr/0009-mzansi-start-menu.md), [ADR-0010](../adr/0010-mzansi-settings-hub.md) |
 | M3 — Rust system engine | **Not started** | Not tested | Only the M1 `mzansi-core` foundation crate exists; no service, D-Bus interface or CLI |
 | M4 — EXE/MSI compatibility | **Not started** | Not tested | No Wine runtime management, prefix isolation, installer engine, compatibility database or tested Windows application |
 | M5 — Mzansi applications | **Not started** | Not tested | Mzansi Start exists from M2; Welcome, Software Centre, Security Centre, Hardware Manager, Update Manager and Recovery Manager do not |
@@ -33,7 +33,7 @@ This document reports what is completed, in progress, blocked or not started, an
 | --- | --- |
 | Toolchain bootstrap, Rust/Qt/QML checks | PASS |
 | Pinned snapshot + signed local repo + BIOS/UEFI hybrid ISO | PASS |
-| QEMU UEFI Secure Boot, UEFI and BIOS boot to Plasma Wayland + live checks | PASS (re-verified on the M2 ISO) |
+| QEMU UEFI Secure Boot, UEFI and BIOS boot to Plasma Wayland + live checks | PASS (re-verified on the M2 Settings ISO) |
 | Manifest/SBOM/checksums/artifact consistency | PASS (`verify_artifacts.py` ok=true) |
 | **Clean-from-empty end-to-end rebuild of final scripts** | **OPEN — `M1-Q1`** |
 | Physical USB/hardware, Plymouth splash visual, SDDM greeter visual | Not tested |
@@ -45,17 +45,18 @@ This document reports what is completed, in progress, blocked or not started, an
 | Artifact | Value |
 | --- | --- |
 | ISO filename | `Mzansi-OS-0.1.0-dev.20261226-amd64.iso` |
-| ISO size | 1,834,393,600 bytes (1.71 GiB) |
-| ISO SHA-256 | `c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512` |
-| Source commit | `ff8f5751926ad2973cb9357afc37d1d4451cd78a` |
-| Build date (UTC) | 2026-12-26T07:27:33Z |
-| Installed packages | 1046 (`mzansi-release`, `mzansi-theme`, `mzansi-start` built by Mzansi) |
-| SBOM | 1047 entries (ISO + 1046 packages), SPDX-2.3 JSON seed; license fields `NOASSERTION` pending M7 audit |
+| ISO size | 1,842,579,456 bytes (1.72 GiB) |
+| ISO SHA-256 | `202d13d9945c575d9c58617739b7982be00e214a533c937ddf20ad59e3a34b6c` |
+| Source commit | `1a50b84edba6c288e11c824f775cf78f408747ef` |
+| Build date (UTC) | 2026-12-26T10:08:45Z |
+| Installed packages | 1065 (`mzansi-release`, `mzansi-theme`, `mzansi-start`, `mzansi-settings` built by Mzansi; `bluedevil`, `print-manager`, `kde-config-screenlocker` added for KCM coverage) |
+| SBOM | 1066 entries (ISO + 1065 packages), SPDX-2.3 JSON seed; license fields `NOASSERTION` pending M7 audit |
 | Signing | Non-production development key `5496BACC…8ABA8EA9` only; **not a release artifact** |
-| QEMU matrix | PASS: UEFI Secure Boot 67.33 s, UEFI 80.64 s, BIOS 99.21 s (KVM, 3 GiB, 2 vCPU) |
-| Interactive Mzansi Start test | PASS in 202.1 s: taskbar button → menu → search "dolphin" → Enter → Dolphin running |
+| QEMU matrix | PASS: UEFI Secure Boot 79.12 s, UEFI 110.51 s, BIOS 70.66 s (KVM, 3 GiB, 2 vCPU) |
+| Interactive Mzansi Start test | PASS in 195.17 s on rerun: taskbar button → menu (4 pins incl. Mzansi Settings) → search "dolphin" → Enter → Dolphin running. A first attempt on the same ISO failed at the panel-click step; source was hardened afterwards (activation-race fix, to be re-verified in the next ISO) |
+| Interactive Mzansi Settings test | PASS in 394.61 s: hub → Display Configuration card → `systemsettings kcm_kscreen`; search `wifi` + Enter → Network page → card → `systemsettings kcm_networkmanagement`; `--page about` deep link; no QML errors |
 
-The previous M1 ISO (`…20261225-amd64.iso`, SHA-256 `e95fc70d…ffcd6`) is superseded by this development image.
+The previous M2 Start ISO (`…20261226-amd64.iso`, SHA-256 `c4a7c8ba…c512`) and M1 ISO (`…20261225-amd64.iso`, SHA-256 `e95fc70d…ffcd6`) are superseded by this development image.
 
 Artifacts are at `/home/mzansi/mzansi-build/m1/out/` on the builder and copied to the ignored `out/` directory of the working copy. Tracked evidence is under [`docs/testing/evidence/m1/`](../testing/evidence/m1/) and [`docs/testing/evidence/m2/`](../testing/evidence/m2/).
 
@@ -80,13 +81,15 @@ Artifacts are at `/home/mzansi/mzansi-build/m1/out/` on the builder and copied t
 | --- | --- | --- | --- |
 | Mzansi Start application (C++/Qt 6/QML, layer-shell, search, pinned/recent, app launch, power actions) | Completed for first slice | Tested in QEMU + unit tests | `desktop/mzansi-start`, package `mzansi-start 0.1.0`; interactive panel-click/search/launch test PASS. Session power buttons not clicked end-to-end |
 | Minimal Plasma applet `org.mzansi.start` | Completed | Tested in QEMU | `Plasma5Support.DataSource` executable engine; panel click launches menu |
-| Custom default taskbar layout | Completed (workaround) | Tested in QEMU | Mzansi Start button, pager, labelled Task Manager (Dolphin/Konsole/System Settings pinned), tray, clock, Show Desktop; applied via `defaultPanel` template override in live hook — must become versioned packaging before production |
-| Desktop shortcuts | Completed | Observed in QEMU screenshots | `/etc/skel/Desktop`: Mzansi Start, Dolphin, Konsole, System Settings |
+| Custom default taskbar layout | Completed (workaround) | Tested in QEMU | Mzansi Start button, pager, labelled Task Manager (Dolphin/Konsole/Mzansi Settings pinned), tray, clock, Show Desktop; applied via `defaultPanel` template override in live hook — must become versioned packaging before production |
+| Desktop shortcuts | Completed | Observed in QEMU screenshots | `/etc/skel/Desktop`: Dolphin, Konsole, Mzansi Settings, Mzansi Start, System Settings |
 | Wallpaper/icon polish | Completed for first slice | Tested in QEMU | wordmark moved top-right; original embedded PNG toolbar icons; Start header/footer polished |
-| Mzansi Explorer | Not started | Not tested | Need M2 spike (dedicated KIO/QML app vs Dolphin-derived) and ADR |
-| Mzansi Settings hub and Mzansi KCMs | Not started | Not tested | Standard KDE KCM integration still pending |
+| Mzansi Settings hub (`desktop/mzansi-settings`, package `mzansi-settings 0.1.0`) | Completed for M2 scope | Tested in QEMU + unit tests | 16 pages / 39 real KDE KCMs covering the M2 coverage matrix; honest "Not installed" detection; search; live About page; Privacy PREVIEW page (M3 backend pending); deep links; ADR-0010 |
+| Settings rows deferred to later milestones | Not started (by design) | Not tested | Security (M3/M5), Storage (M5), Applications/Wine permissions (M4/M5), Updates (M3/M5) are deliberately absent from the hub until real backends exist; they are not faked |
+| Mzansi Explorer | In progress | Not verified | Dedicated KIO/Solid/Baloo + Ark QML app under construction (spike code, unit tests and ADR pending); must cover home/desktop/documents/downloads/pictures/music/videos, external/network locations, search, properties, archives, file associations, permission errors |
 | Notification centre, quick settings, virtual-desktop/tray customisation | Not started beyond default Plasma components | Not tested | M2 acceptance matrix pending |
 | Lock-screen action, file/settings search, jump lists, drag-to-pin, broader theme/icons | Not started | Not tested | Start menu limits listed in `docs/user/MZANSI_START.md` |
+| Start launch reliability | Hardened after this ISO | Not yet re-verified | One intermittent panel-click failure on this ISO; auto-close now only starts after the first activation since shown; startup info line added; re-test on next ISO |
 | SDDM greeter and Plymouth splash visual verification | Not started | Not tested | Autologin hides the greeter; no splash capture |
 
 ## 6. Environment readiness checklist
@@ -108,7 +111,7 @@ Artifacts are at `/home/mzansi/mzansi-build/m1/out/` on the builder and copied t
 | Item | Type | State | Effect / next step |
 | --- | --- | --- | --- |
 | `M1-Q1` clean-from-empty rebuild rerun | Gate qualification | Open | Run the pipeline from an empty `/home/mzansi/mzansi-build/m1`, repeat artifact verification + QEMU matrix, then update G1 |
-| M2 remaining scope | Milestone work | In progress | Explorer, Settings hub/KCMs, shell gaps, Start limits; do not mark M2 complete without the G2 matrix |
+| M2 remaining scope | Milestone work | In progress | Mzansi Explorer (spike/ADR + implementation + evidence), notification centre/quick settings acceptance matrix, lock action, file/settings search, jump lists, drag-to-pin, SDDM/Plymouth visuals; do not mark M2 complete without the G2 matrix |
 | Session power buttons end-to-end test | Test gap | Not tested | Click Log Out/Restart/Shut Down in a disposable VM; currently implemented via `org.kde.Shutdown` |
 | SDDM greeter / Plymouth splash visual checks | Test gap | Not tested | Capture greeter with autologin disabled and a boot-splash screenshot |
 | Panel layout delivered by template override | Packaging debt | Open | Replace image-hook override with versioned package/hook that survives `plasma-desktop-data` upgrades and retest on Plasma updates |
@@ -123,8 +126,9 @@ Artifacts are at `/home/mzansi/mzansi-build/m1/out/` on the builder and copied t
 | Claim | State | Truth |
 | --- | --- | --- |
 | "Mzansi OS dev ISO boots in QEMU" | **Tested** | UEFI Secure Boot, UEFI, BIOS PASS on KVM for the latest image. Physical hardware/USB not tested |
-| "Desktop has a custom Start menu and taskbar" | **Tested in QEMU** | Mzansi Start opens from the panel button; search + Enter launches Dolphin; custom taskbar visible. Further polish/M2 scope remains |
-| "Desktop is production-polished" | **Not yet** | First M2 slice only; Explorer, Settings hub, search providers, lock action etc. missing; SDDM/Plymouth visuals untested |
+| "Desktop has a custom Start menu and taskbar" | **Tested in QEMU** | Mzansi Start opens from the panel button (one intermittent failure seen before a passing rerun; race hardened for the next build); search + Enter launches Dolphin; custom taskbar visible. Further polish/M2 scope remains |
+| "Mzansi Settings hub covers the M2 settings rows" | **Tested in QEMU** | Display and Network KCM launches, settings search and About deep link verified interactively; all 14 probed KCM backends installed; 39 of 39 modules available. Privacy is a labelled preview; Security/Storage/Wine/Updates pages are deferred to M3–M5 |
+| "Desktop is production-polished" | **Not yet** | Start and Settings slices only; Explorer, search providers, lock action, notification/quick-settings matrix, SDDM/Plymouth visuals untested |
 | "Rust system engine exists" | **Foundation only** | `mzansi-core` types/errors crate only; no services/D-Bus/polkit yet |
 | "Windows EXE/MSI installation works" | **Not started / false today** | No engine; zero applications tested; no compatibility entries |
 | "Antivirus included" | **False / not claimed** | No scanning engine integrated or tested |
@@ -146,11 +150,18 @@ Artifacts are at `/home/mzansi/mzansi-build/m1/out/` on the builder and copied t
 | 2026-12-26 | Final QEMU boot matrix | PASS uefi-sb 67.33 s, uefi 80.64 s, bios 99.21 s |
 | 2026-12-26 | Interactive Start test | PASS 202.1 s — panel button opens Start; search + Enter launches Dolphin |
 | 2026-12-26 | M2 evidence + docs collected | `docs/testing/evidence/m2/`, `docs/testing/M2_TEST_REPORT.md` |
+| 2026-12-26 | Mzansi Settings hub code committed | `1a50b84` — `desktop/mzansi-settings`, `packaging/mzansi-settings`, KCM packages, Start pins/shortcut/taskbar layout, ADR-0010, user doc |
+| 2026-12-26 | Settings ISO build | `Mzansi-OS-0.1.0-dev.20261226-amd64.iso`, SHA-256 `202d13d9…34b6c`, 1065 packages, 527.0 s |
+| 2026-12-26 | `verify_artifacts.py` (builder) | ok=true, 0 errors |
+| 2026-12-26 | QEMU boot matrix on Settings ISO | PASS uefi-sb 79.12 s, uefi 110.51 s, bios 70.66 s |
+| 2026-12-26 | Interactive Settings hub test | PASS 394.61 s — Display card → `kcm_kscreen`; search `wifi` + Enter + card → `kcm_networkmanagement`; About deep link; no QML errors |
+| 2026-12-26 | Interactive Start regression | First attempt FAIL (panel click, intermittent), rerun PASS 195.17 s; source hardened afterwards (activation race) |
+| 2026-12-26 | Settings evidence + docs collected | `docs/testing/evidence/m2/settings-hub/`, updated `M2_TEST_REPORT.md`, ADR-0010, `MZANSI_SETTINGS.md` |
 
 ## 10. Next actions
 
 1. Close `M1-Q1` (clean-from-empty rebuild) before treating the foundation gate as unqualified.
-2. Continue M2: decide and implement Mzansi Explorer, Mzansi Settings hub/KCMs, shell gaps and Start limitations; test the session power actions and the SDDM/Plymouth visuals.
+2. Continue M2: complete Mzansi Explorer (spike tests → ADR → implementation → live-ISO evidence), then the shell gaps (notification centre/quick settings acceptance matrix, lock action, settings search, jump lists, drag-to-pin, theme/icon coverage), re-test Start after the activation-race fix, and test session power actions and SDDM/Plymouth visuals.
 3. Move the panel layout from the image-hook template override into a versioned package/integration path.
 4. Start M3 (Rust services, D-Bus/polkit, hardware/security/package services) only with tests and failure-isolation evidence; then M4 (EXE/MSI) remains the highest-risk core milestone.
 5. ARM64 (M8) requires separate builders, firmware/device profiles and physical hardware validation; no ARM64 support is claimed now.

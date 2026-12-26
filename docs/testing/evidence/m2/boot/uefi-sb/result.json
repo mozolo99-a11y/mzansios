@@ -3,8 +3,8 @@
   "accel": "kvm",
   "iso": "/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
   "iso_name": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
-  "started_utc": "2026-12-26T07:38:31.108696+00:00",
-  "duration_seconds": 67.33,
+  "started_utc": "2026-12-26T10:19:52.136056+00:00",
+  "duration_seconds": 79.12,
   "status": "PASS",
   "reason": "selftest status=PASS checks_failed=0",
   "checks": {
@@ -22,7 +22,7 @@
     "failed_units": "PASS"
   },
   "qemu_returncode": 0,
-  "screenshot": "/home/mzansi/mzansi-build/m1/vm-m2-final/uefi-sb/screenshot.png",
-  "serial_log": "/home/mzansi/mzansi-build/m1/vm-m2-final/uefi-sb/serial.log",
-  "qemu_log": "/home/mzansi/mzansi-build/m1/vm-m2-final/uefi-sb/qemu.log"
+  "screenshot": "/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/screenshot.png",
+  "serial_log": "/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/serial.log",
+  "qemu_log": "/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/qemu.log"
 }

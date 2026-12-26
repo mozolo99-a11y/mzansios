@@ -5,7 +5,7 @@
   "name": "SPDXRef-ISO-Mzansi-OS",
   "documentNamespace": "https://mzansi.invalid/spdx/Mzansi-OS-0.1.0-dev.20261226-amd64.iso/0.1.0/20261226",
   "creationInfo": {
-    "created": "2026-12-26T07:27:33Z",
+    "created": "2026-12-26T10:08:45Z",
     "creators": [
       "Tool: tools/mzansi_image/build_image.py",
       "Organization: Mzansi OS"
@@ -26,7 +26,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512"
+          "checksumValue": "202d13d9945c575d9c58617739b7982be00e214a533c937ddf20ad59e3a34b6c"
         }
       ]
     },
@@ -261,6 +261,60 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/bash@5.3-2ubuntu1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-bluedevil-4-6.6.7-0ubuntu0.1",
+      "name": "bluedevil",
+      "versionInfo": "4:6.6.7-0ubuntu0.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/bluedevil@4:6.6.7-0ubuntu0.1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-bluez-5.85-4ubuntu0.5",
+      "name": "bluez",
+      "versionInfo": "5.85-4ubuntu0.5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/bluez@5.85-4ubuntu0.5?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-bluez-obexd-5.85-4ubuntu0.5",
+      "name": "bluez-obexd",
+      "versionInfo": "5.85-4ubuntu0.5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/bluez-obexd@5.85-4ubuntu0.5?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -1017,6 +1071,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/ethtool@1:6.19-1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-evolution-data-server-common-3.56.2-8",
+      "name": "evolution-data-server-common",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/evolution-data-server-common@3.56.2-8?arch=all&distro=resolute"
         }
       ]
     },
@@ -1921,6 +1993,24 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Package-kde-config-screenlocker-6.6.5-0ubuntu0.1",
+      "name": "kde-config-screenlocker",
+      "versionInfo": "6.6.5-0ubuntu0.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/kde-config-screenlocker@6.6.5-0ubuntu0.1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-Package-kde-style-breeze-4-6.6.5-0ubuntu0.1",
       "name": "kde-style-breeze",
       "versionInfo": "4:6.6.5-0ubuntu0.1",
@@ -2295,6 +2385,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/layer-shell-qt@6.6.4-0ubuntu1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libabsl20260107-20260107.0-4",
+      "name": "libabsl20260107",
+      "versionInfo": "20260107.0-4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libabsl20260107@20260107.0-4?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -3361,6 +3469,24 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Package-libcamel-1.2-64t64-3.56.2-8",
+      "name": "libcamel-1.2-64t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libcamel-1.2-64t64@3.56.2-8?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-Package-libcanberra0-0.30-18ubuntu3",
       "name": "libcanberra0",
       "versionInfo": "0.30-18ubuntu3",
@@ -4023,6 +4149,96 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/libdw1t64@0.194-4?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libebackend-1.2-11t64-3.56.2-8",
+      "name": "libebackend-1.2-11t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libebackend-1.2-11t64@3.56.2-8?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libebook-1.2-21t64-3.56.2-8",
+      "name": "libebook-1.2-21t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libebook-1.2-21t64@3.56.2-8?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libebook-contacts-1.2-4t64-3.56.2-8",
+      "name": "libebook-contacts-1.2-4t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libebook-contacts-1.2-4t64@3.56.2-8?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libedata-book-1.2-27t64-3.56.2-8",
+      "name": "libedata-book-1.2-27t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libedata-book-1.2-27t64@3.56.2-8?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libedataserver-1.2-27t64-3.56.2-8",
+      "name": "libedataserver-1.2-27t64",
+      "versionInfo": "3.56.2-8",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libedataserver-1.2-27t64@3.56.2-8?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -5751,6 +5967,42 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/libkf6baloowidgets6@4:25.12.3-0ubuntu1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libkf6bluezqt-data-6.24.0-0ubuntu1",
+      "name": "libkf6bluezqt-data",
+      "versionInfo": "6.24.0-0ubuntu1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libkf6bluezqt-data@6.24.0-0ubuntu1?arch=all&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libkf6bluezqt6-6.24.0-0ubuntu1",
+      "name": "libkf6bluezqt6",
+      "versionInfo": "6.24.0-0ubuntu1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libkf6bluezqt6@6.24.0-0ubuntu1?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -9787,6 +10039,24 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Package-libphonenumber8-8.13.51-ds-5",
+      "name": "libphonenumber8",
+      "versionInfo": "8.13.51+ds-5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libphonenumber8@8.13.51+ds-5?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-Package-libpipewire-0.3-0t64-1.6.2-1ubuntu1.3",
       "name": "libpipewire-0.3-0t64",
       "versionInfo": "1.6.2-1ubuntu1.3",
@@ -10197,6 +10467,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/libprocesscore10@4:6.6.7-0ubuntu0.1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libprotobuf32t64-3.21.12-15ubuntu1.1",
+      "name": "libprotobuf32t64",
+      "versionInfo": "3.21.12-15ubuntu1.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/libprotobuf32t64@3.21.12-15ubuntu1.1?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -15619,6 +15907,24 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Package-mzansi-settings-0.1.0",
+      "name": "mzansi-settings",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/mzansi/mzansi-settings@0.1.0?arch=amd64"
+        }
+      ]
+    },
+    {
       "SPDXID": "SPDXRef-Package-mzansi-start-0.1.0",
       "name": "mzansi-start",
       "versionInfo": "0.1.0",
@@ -16299,6 +16605,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/powerdevil-data@4:6.6.7-0ubuntu0.1?arch=all&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-print-manager-6-6.6.7-0ubuntu0.1",
+      "name": "print-manager",
+      "versionInfo": "6:6.6.7-0ubuntu0.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/print-manager@6:6.6.7-0ubuntu0.1?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -17001,6 +17325,24 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:deb/ubuntu/qml6-module-org-kde-baloo@6.24.0-0ubuntu1?arch=amd64&distro=resolute"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-qml6-module-org-kde-bluezqt-6.24.0-0ubuntu1",
+      "name": "qml6-module-org-kde-bluezqt",
+      "versionInfo": "6.24.0-0ubuntu1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "LIBRARY",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/ubuntu/qml6-module-org-kde-bluezqt@6.24.0-0ubuntu1?arch=amd64&distro=resolute"
         }
       ]
     },
@@ -18933,6 +19275,21 @@
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-bluedevil-4-6.6.7-0ubuntu0.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-bluez-5.85-4ubuntu0.5"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-bluez-obexd-5.85-4ubuntu0.5"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-breeze-4-6.6.5-0ubuntu0.1"
     },
     {
@@ -19139,6 +19496,11 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-ethtool-1-6.19-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-evolution-data-server-common-3.56.2-8"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -19393,6 +19755,11 @@
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-kde-config-screenlocker-6.6.5-0ubuntu0.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-kde-style-breeze-4-6.6.5-0ubuntu0.1"
     },
     {
@@ -19494,6 +19861,11 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-layer-shell-qt-6.6.4-0ubuntu1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libabsl20260107-20260107.0-4"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -19793,6 +20165,11 @@
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libcamel-1.2-64t64-3.56.2-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-libcanberra0-0.30-18ubuntu3"
     },
     {
@@ -19974,6 +20351,31 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-libdw1t64-0.194-4"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libebackend-1.2-11t64-3.56.2-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libebook-1.2-21t64-3.56.2-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libebook-contacts-1.2-4t64-3.56.2-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libedata-book-1.2-27t64-3.56.2-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libedataserver-1.2-27t64-3.56.2-8"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -20454,6 +20856,16 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-libkf6baloowidgets6-4-25.12.3-0ubuntu1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libkf6bluezqt-data-6.24.0-0ubuntu1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libkf6bluezqt6-6.24.0-0ubuntu1"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -21578,6 +21990,11 @@
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libphonenumber8-8.13.51-ds-5"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-libpipewire-0.3-0t64-1.6.2-1ubuntu1.3"
     },
     {
@@ -21689,6 +22106,11 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-libprocesscore10-4-6.6.7-0ubuntu0.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libprotobuf32t64-3.21.12-15ubuntu1.1"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -23198,6 +23620,11 @@
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-mzansi-settings-0.1.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-mzansi-start-0.1.0"
     },
     {
@@ -23384,6 +23811,11 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-powerdevil-data-4-6.6.7-0ubuntu0.1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-print-manager-6-6.6.7-0ubuntu0.1"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
@@ -23579,6 +24011,11 @@
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-Package-qml6-module-org-kde-baloo-6.24.0-0ubuntu1"
+    },
+    {
+      "spdxElementId": "SPDXRef-ISO-Mzansi-OS",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-qml6-module-org-kde-bluezqt-6.24.0-0ubuntu1"
     },
     {
       "spdxElementId": "SPDXRef-ISO-Mzansi-OS",

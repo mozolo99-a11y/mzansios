@@ -1,0 +1,39 @@
+[12:30:20] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for interactive Mzansi Start test
+[12:31:46] session environment: ]3008;start=461e5f22-cac3-4abf-adea-ca3ec02ee638;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\SESSION_ENV wayland=wayland-0 xdg=/run/user/1000 dbus=unix:path=/run/user/1000/bus
+[12:33:05] panel-click output:
+[?2004l
+]3008;start=7c93d1b0-ccc0-42b8-9da4-eb1be45d45fc;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\MZSTART_DEAD
+--- mzansi-start log ---
+]3008;end=7c93d1b0-ccc0-42b8-9da4-eb1be45d45fc;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=bc103cc8-e3f9-409a-8374-55e9250e6429;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\__MZCMD_4__
+]3008;end=bc103cc8-e3f9-409a-8374-55e9250e6429;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:33:31] journal after panel click:
+[?2004l
+]3008;start=9da8c374-ff21-41d4-9805-100475cae14d;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\Dec 26 10:33:04 mzansi-live sudo[1495]:   mzansi : TTY=ttyS0 ; PWD=/home/mzansi ; USER=root ; COMMAND=/usr/bin/journalctl -b --no-pager _UID=1000 --since '-45 seconds'
+Dec 26 10:33:04 mzansi-live sudo[1495]: pam_unix(sudo:session): session opened for user root(uid=0) by mzansi(uid=1000)
+]3008;end=9da8c374-ff21-41d4-9805-100475cae14d;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=8e22bcf6-753e-434d-8888-a748541f9863;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\__MZCMD_5__
+]3008;end=8e22bcf6-753e-434d-8888-a748541f9863;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:33:31] panel Start button did not launch mzansi-start; starting it from the session shell for diagnostics
+[12:33:56] serial fallback output:
+[?2004l
+]3008;start=c206ceb2-4a20-4bbf-b78e-3a1263cb0b7d;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[1] 1507
+MZSTART_ALIVE
+--- mzansi-start log ---
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+]3008;end=c206ceb2-4a20-4bbf-b78e-3a1263cb0b7d;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=8485795f-5dc4-4ae8-b235-3787e0a1bc0c;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\__MZCMD_6__
+]3008;end=8485795f-5dc4-4ae8-b235-3787e0a1bc0c;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:34:33] after launch:
+[?2004l
+]3008;start=1a18514e-e713-4d2d-add0-fcb55d50f44a;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\--- procs ---
+[1]+  Done                       nohup mzansi-start > /tmp/mzansi-start.log 2>&1
+1529 /usr/bin/dolphin
+--- start log ---
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+]3008;end=1a18514e-e713-4d2d-add0-fcb55d50f44a;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=afb997f4-7919-4ace-a14d-d5bccf515198;type=command;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\__MZCMD_7__
+]3008;end=afb997f4-7919-4ace-a14d-d5bccf515198;exit=success\]3008;start=c8768f9b-bbce-42f6-a9dd-0170df5dd902;type=shell;machineid=4780749979254528b0d4e00d435c5fdf;user=mzansi;hostname=mzansi-live;bootid=3a62ca34-24c0-4266-a946-ffbe84cec23b;pid=1022;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:34:33] result: FAIL (panel Start button did not launch Mzansi Start) in 252.92s

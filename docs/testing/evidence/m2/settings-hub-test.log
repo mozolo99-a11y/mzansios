@@ -1,0 +1,26 @@
+[12:23:36] booting Mzansi-OS-0.1.0-dev.20261226-amd64.iso under UEFI Secure Boot for interactive Mzansi Settings test
+[12:24:59] session environment: ]3008;start=4989ba70-07b9-4018-8339-263875cd21ab;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\SESSION_ENV wayland=wayland-0 xdg=/run/user/1000 dbus=unix:path=/run/user/1000/bus
+[12:25:25] KCM probe: all present
+[12:26:21] first launch output:
+[?2004l
+]3008;start=584e65e5-2eba-415e-a53c-c43a84e3745a;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[1] 1461
+MZSETTINGS_ALIVE
+--- mzansi-settings log ---
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+]3008;end=584e65e5-2eba-415e-a53c-c43a84e3745a;exit=success\]3008;start=48601518-84d6-4beb-a384-23505fe13aa1;type=shell;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=fc0f8481-f5e3-4107-8421-1bfd468d7f12;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\__MZCMD_4__
+]3008;end=fc0f8481-f5e3-4107-8421-1bfd468d7f12;exit=success\]3008;start=48601518-84d6-4beb-a384-23505fe13aa1;type=shell;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:26:52] after clicking Display Configuration: ]3008;start=9ab98b80-15c8-4a79-ba49-140ea23a375b;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\/usr/bin/systemsettings kcm_kscreen 
+[12:27:53] after search + Enter + card click: ]3008;start=3a4f393e-5ae7-4769-8ef1-ec6e18391122;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\/usr/bin/systemsettings kcm_networkmanagement 
+[12:29:16] about launch output:
+[?2004l
+]3008;start=3db7b444-3e8b-4d3c-bf9f-e684a6611868;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[1] 1570
+MZSETTINGS_ALIVE
+--- mzansi-settings log ---
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: egl: failed to create dri2 screen
+]3008;end=3db7b444-3e8b-4d3c-bf9f-e684a6611868;exit=success\]3008;start=48601518-84d6-4beb-a384-23505fe13aa1;type=shell;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$ [?2004l
+]3008;start=725d7f12-8f80-4780-9bbf-8aff0a422a1b;type=command;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\__MZCMD_10__
+]3008;end=725d7f12-8f80-4780-9bbf-8aff0a422a1b;exit=success\]3008;start=48601518-84d6-4beb-a384-23505fe13aa1;type=shell;machineid=8918e5d5fdf34e5c864d1048d2585083;user=mzansi;hostname=mzansi-live;bootid=64e996cf-524f-449e-b606-18f1dff0e940;pid=1029;cwd=/home/mzansi\[?2004hmzansi@mzansi-live:~$
+[12:30:11] result: PASS (Settings hub opened, Display card launched kcm_kscreen, search+Enter+card launched kcm_networkmanagement, About deep link opened) in 394.61s

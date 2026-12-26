@@ -1,0 +1,26 @@
+ISO: /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+out: /home/mzansi/mzansi-build/m2-evidence/boot
+accelerator: kvm
+
+== QEMU boot test: uefi-sb ==
+[12:18:33] mode=uefi-sb accel=kvm iso=/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+[12:18:33] qemu: qemu-system-x86_64 -name mzansi-m1-boot-test -m 3072 -smp 2 -no-reboot -boot order=d,menu=off -cdrom /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso -netdev user,id=net0 -device virtio-net-pci,netdev=net0 -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=800 -display none -serial file:/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/serial.log -qmp unix:/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/qmp.sock,server=on,wait=off -monitor none -accel kvm -machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,file=/home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/ovmf-vars.fd
+[12:19:48] screenshot saved: /home/mzansi/mzansi-build/m2-evidence/boot/uefi-sb/screenshot.png
+[12:19:52] result: PASS (selftest status=PASS checks_failed=0) in 79.12s
+result uefi-sb: PASS
+
+== QEMU boot test: uefi ==
+[12:19:56] mode=uefi accel=kvm iso=/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+[12:19:56] qemu: qemu-system-x86_64 -name mzansi-m1-boot-test -m 3072 -smp 2 -no-reboot -boot order=d,menu=off -cdrom /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso -netdev user,id=net0 -device virtio-net-pci,netdev=net0 -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=800 -display none -serial file:/home/mzansi/mzansi-build/m2-evidence/boot/uefi/serial.log -qmp unix:/home/mzansi/mzansi-build/m2-evidence/boot/uefi/qmp.sock,server=on,wait=off -monitor none -accel kvm -machine q35 -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=/home/mzansi/mzansi-build/m2-evidence/boot/uefi/ovmf-vars.fd
+[12:21:22] screenshot saved: /home/mzansi/mzansi-build/m2-evidence/boot/uefi/screenshot.png
+[12:21:48] result: PASS (selftest status=PASS checks_failed=0) in 110.51s
+result uefi: PASS
+
+== QEMU boot test: bios ==
+[12:22:24] mode=bios accel=kvm iso=/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso
+[12:22:24] qemu: qemu-system-x86_64 -name mzansi-m1-boot-test -m 3072 -smp 2 -no-reboot -boot order=d,menu=off -cdrom /home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261226-amd64.iso -netdev user,id=net0 -device virtio-net-pci,netdev=net0 -audiodev none,id=snd0 -device intel-hda -device hda-duplex,audiodev=snd0 -device virtio-vga,xres=1280,yres=800 -display none -serial file:/home/mzansi/mzansi-build/m2-evidence/boot/bios/serial.log -qmp unix:/home/mzansi/mzansi-build/m2-evidence/boot/bios/qmp.sock,server=on,wait=off -monitor none -accel kvm -machine pc
+[12:23:35] screenshot saved: /home/mzansi/mzansi-build/m2-evidence/boot/bios/screenshot.png
+[12:23:35] result: PASS (selftest status=PASS checks_failed=0) in 70.66s
+result bios: PASS
+
+all QEMU boot modes passed

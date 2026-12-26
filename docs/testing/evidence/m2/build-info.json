@@ -4,13 +4,13 @@
   "version": "0.1.0",
   "version_id": "0.1",
   "edition": "Development",
-  "build_date_utc": "2026-12-26T07:27:33Z",
+  "build_date_utc": "2026-12-26T10:08:45Z",
   "architecture": "amd64",
   "iso_filename": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
-  "iso_size_bytes": 1834393600,
-  "iso_sha256": "c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512",
-  "squashfs_sha256": "38406185b278c26c59be25cfaa2b871f30ab0b7bf3ba57f1f18c8730a7479766",
-  "source_commit": "ff8f5751926ad2973cb9357afc37d1d4451cd78a",
+  "iso_size_bytes": 1842579456,
+  "iso_sha256": "202d13d9945c575d9c58617739b7982be00e214a533c937ddf20ad59e3a34b6c",
+  "squashfs_sha256": "70c37d0c06e0eda32deed807f0658ee1f76dd6d90a679121df80986c06af75ab",
+  "source_commit": "1a50b84edba6c288e11c824f775cf78f408747ef",
   "ubuntu": {
     "series": "resolute",
     "snapshot": "20261224T000000Z",
@@ -24,7 +24,7 @@
     "key_status": "NON-PRODUCTION development key; release artifacts are not signed with this key"
   },
   "packages": {
-    "count": 1046,
+    "count": 1065,
     "manifest": "package-manifest.txt",
     "sbom": "sbom.spdx.json",
     "sbom_format": "SPDX-2.3 JSON (seed; license audit pending)"

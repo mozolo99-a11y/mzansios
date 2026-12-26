@@ -15,10 +15,10 @@
       "El Torito img path :   2  /boot/grub/efi.img"
     ],
     "iso": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
-    "iso_size_bytes": 1834393600,
-    "iso_sha256": "c4a7c8ba4bc5fd385a7336835210bc76b7cf6d73d790f3952fec550403a2c512",
-    "package_count": 1046,
-    "sbom_package_count": 1047,
+    "iso_size_bytes": 1842579456,
+    "iso_sha256": "202d13d9945c575d9c58617739b7982be00e214a533c937ddf20ad59e3a34b6c",
+    "package_count": 1065,
+    "sbom_package_count": 1066,
     "bios_efi_checks": true
   }
 }
