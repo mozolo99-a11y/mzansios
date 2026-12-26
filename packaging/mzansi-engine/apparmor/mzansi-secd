@@ -1,8 +1,8 @@
 # AppArmor profile for the Mzansi OS security posture service (mzansi-secd).
 # Reads security state from /sys, /proc and /etc; the only mutating action is
-# the polkit-protected ufw enable/disable, which runs ufw and iptables helpers
-# inherited into this profile. It needs CAP_NET_ADMIN/CAP_NET_RAW and never
-# needs to read account secrets.
+# the polkit-protected ufw enable/disable, which runs ufw (Python) and the
+# iptables/nft helpers inherited into this profile. Account secrets and user
+# home directories are denied.
 abi <abi/5.0>,
 
 #include <tunables/global>
@@ -11,6 +11,7 @@ profile mzansi-secd /usr/libexec/mzansi/mzansi-secd flags=(attach_disconnected,m
   #include <abstractions/base>
 
   unix (connect, send, receive) type=stream peer=(label=unconfined),
+  unix (send, receive) type=dgram peer=(label=unconfined),
   dbus,
   network,
   capability net_admin,
@@ -29,40 +30,26 @@ profile mzansi-secd /usr/libexec/mzansi/mzansi-secd flags=(attach_disconnected,m
   deny /var/lib/mzansi/pkgd/** rwklm,
 
   /usr/libexec/mzansi/mzansi-secd mr,
-  /usr/lib/x86_64-linux-gnu/** mr,
-  /lib/x86_64-linux-gnu/** mr,
-  /usr/lib/locale/** r,
-  /usr/share/** r,
+  /usr/lib/** mr,
+  /usr/lib64/** mr,
+  /lib/** mr,
+  /lib64/** mr,
+  /usr/** r,
+  /usr/bin/** rix,
+  /usr/sbin/** rix,
+  /usr/libexec/** rix,
+  /usr/lib/ufw/** rix,
+  /lib/ufw/** rix,
+  /bin/** rix,
+  /sbin/** rix,
   /etc/** r,
   /etc/ufw/** rwk,
-  /etc/default/ufw r,
   /run/** rwk,
-  /run/xtables.lock rwk,
-  /run/ufw/** rwk,
   /var/lib/ufw/** rwk,
-  /proc/** r,
+  /var/log/ufw.log rwk,
+  /proc/** rw,
   /sys/** r,
-  /dev/null rw,
-  /dev/urandom r,
+  /dev/** rwk,
   /tmp/** rwk,
-
-  # Tools executed by the polkit-protected firewall action and their helpers.
-  /usr/sbin/ufw rix,
-  /usr/sbin/iptables* rix,
-  /usr/sbin/ip6tables* rix,
-  /usr/sbin/xtables* rix,
-  /usr/sbin/nft rix,
-  /usr/sbin/sysctl rix,
-  /usr/bin/rm rix,
-  /usr/bin/cp rix,
-  /usr/bin/mv rix,
-  /usr/bin/mkdir rix,
-  /usr/bin/cat rix,
-  /usr/bin/awk rix,
-  /usr/bin/sed rix,
-  /usr/bin/grep rix,
-  /usr/bin/sha512sum rix,
-  /bin/sh rix,
-  /usr/bin/dash rix,
-  /usr/bin/bash rix,
+  /var/tmp/** rwk,
 }

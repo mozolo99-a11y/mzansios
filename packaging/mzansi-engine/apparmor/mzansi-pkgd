@@ -1,9 +1,9 @@
 # AppArmor profile for the Mzansi OS package service (mzansi-pkgd).
-# The service drives apt-get/dpkg (inherited into this profile) to manage
-# packages, so it needs broad write access to package and system paths. The
-# profile denies account secrets, user home directories and other Mzansi
-# service state; tightening maintainer-script confinement with child profiles
-# is tracked for the M7 security audit.
+# The service drives apt-get/dpkg and their maintainer scripts (inherited into
+# this profile), so it needs broad write access to package and system paths.
+# Account secrets, user home directories and other Mzansi service state are
+# denied; tightening maintainer-script confinement with child profiles is
+# tracked for the M7 security audit.
 abi <abi/5.0>,
 
 #include <tunables/global>
@@ -12,6 +12,7 @@ profile mzansi-pkgd /usr/libexec/mzansi/mzansi-pkgd flags=(attach_disconnected,m
   #include <abstractions/base>
 
   unix (connect, send, receive) type=stream peer=(label=unconfined),
+  unix (send, receive) type=dgram peer=(label=unconfined),
   dbus,
   network,
   capability,
@@ -29,22 +30,24 @@ profile mzansi-pkgd /usr/libexec/mzansi/mzansi-pkgd flags=(attach_disconnected,m
   deny /var/lib/mzansi/secd/** rwklm,
 
   /usr/libexec/mzansi/mzansi-pkgd mr,
+  /usr/lib/** mr,
+  /usr/lib64/** mr,
+  /lib/** mr,
+  /lib64/** mr,
+  /usr/** rwk,
   /usr/bin/** rix,
   /usr/sbin/** rix,
+  /usr/libexec/** rix,
   /bin/** rix,
   /sbin/** rix,
-  /usr/lib/** rm,
-  /lib/** rm,
-  /usr/share/** rwk,
-  /usr/libexec/** rix,
-  /usr/src/** r,
-  /opt/** rwk,
   /etc/** rwk,
   /var/** rwk,
   /run/** rwk,
-  /proc/** r,
-  /sys/** r,
+  /proc/** rw,
+  /sys/** rw,
   /dev/** rwk,
   /tmp/** rwk,
   /var/tmp/** rwk,
+  /opt/** rwk,
+  /srv/** rwk,
 }
