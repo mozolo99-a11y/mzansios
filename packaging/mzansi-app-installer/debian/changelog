@@ -1,0 +1,5 @@
+mzansi-app-installer (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi App Installer GUI for the M4 EXE/MSI flow.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000

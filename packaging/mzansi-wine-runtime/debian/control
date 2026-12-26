@@ -1,0 +1,17 @@
+Source: mzansi-wine-runtime
+Section: otherosfs
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-wine-runtime
+Architecture: amd64
+Depends: ${misc:Depends}, wine64, libwine
+Description: Mzansi OS Wine 10 runtime (wine-10.0-amd64)
+ Versioned Wine runtime manifest and dependency set used by mzansi-appd.
+ Wine is installed from the Ubuntu 26.04 archive as a signed package set;
+ 32-bit x86 installers rely on Wine's experimental WoW64 because Ubuntu 26.04
+ does not ship wine32. Wine is a compatibility layer, not a security sandbox:
+ every installer and application runs inside Bubblewrap with a per-app prefix.

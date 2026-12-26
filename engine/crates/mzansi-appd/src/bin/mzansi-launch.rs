@@ -40,7 +40,9 @@ fn main() -> ExitCode {
         eprintln!("usage: mzansi-launch <app-id> [file]");
         return ExitCode::from(2);
     };
-    let file = args.next().map_or_else(String::new, |argument| file_argument(&argument));
+    let file = args
+        .next()
+        .map_or_else(String::new, |argument| file_argument(&argument));
     let connection = match zbus::blocking::Connection::session() {
         Ok(connection) => connection,
         Err(error) => {

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "wine-10.0-amd64",
+  "wine_version": "10.0",
+  "host_architecture": "amd64",
+  "components": [
+    "wine64",
+    "libwine",
+    "wow64"
+  ],
+  "notes": "Wine 10.0 from the Ubuntu 26.04 archive. Ubuntu 26.04 does not ship wine32; 32-bit x86 installers run through Wine's experimental WoW64 support included in wine64. Wine is a compatibility layer, not a security sandbox; mzansi-appd always runs it inside Bubblewrap with a per-application prefix. No Microsoft DLLs, fonts or system files are redistributed."
+}

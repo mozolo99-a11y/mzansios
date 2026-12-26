@@ -58,6 +58,17 @@ override_dh_auto_install:
 	install -m 0755 build/release/mzansi debian/mzansi-cli/usr/bin/mzansi
 	printf '%s\n' 'mzansi is the command line client for the Mzansi OS system services.' 'See docs/developer/M3_SERVICES.md in the source tree for the API and commands.' > debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
 	chmod 0644 debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+	# mzansi-appd (per-user session service, launcher and CLI)
+	install -d debian/mzansi-appd/usr/libexec/mzansi debian/mzansi-appd/usr/bin \
+		debian/mzansi-appd/usr/lib/systemd/user debian/mzansi-appd/usr/share/dbus-1/services \
+		debian/mzansi-appd/usr/share/doc/mzansi-appd
+	install -m 0755 build/release/mzansi-appd debian/mzansi-appd/usr/libexec/mzansi/mzansi-appd
+	install -m 0755 build/release/mzansi-launch debian/mzansi-appd/usr/bin/mzansi-launch
+	install -m 0755 build/release/mzansi-apps debian/mzansi-appd/usr/bin/mzansi-apps
+	install -m 0644 units/mzansi-appd.user.service debian/mzansi-appd/usr/lib/systemd/user/mzansi-appd.service
+	install -m 0644 dbus-services/os.mzansi.Apps.service debian/mzansi-appd/usr/share/dbus-1/services/os.mzansi.Apps.service
+	printf '%s\n' 'mzansi-appd is the per-user Windows application service (session bus os.mzansi.Apps).' 'mzansi-apps is its command line client and mzansi-launch is used by generated desktop shortcuts.' 'See docs/developer/M4_APPS.md in the source tree for details.' > debian/mzansi-appd/usr/share/doc/mzansi-appd/README.Debian
+	chmod 0644 debian/mzansi-appd/usr/share/doc/mzansi-appd/README.Debian
 
 override_dh_auto_clean:
 	rm -rf build .cargo/config.toml

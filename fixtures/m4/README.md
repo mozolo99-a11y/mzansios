@@ -4,14 +4,18 @@ These fixtures are original Mzansi OS test installers built from the sources in 
 
 | Fixture | Built with | Properties |
 | --- | --- | --- |
-| `dist/mzansi-demo-setup.exe` | NSIS 3.10 (`scripts/build/m4-fixtures.sh`) | PE32 GUI x86, NSIS installer, unsigned (no Authenticode certificate table), installs `payload.txt` to `%LOCALAPPDATA%\\MzansiDemo`, creates a Start Menu `.lnk` and an uninstaller |
+| `dist/mzansi-demo-app.exe` | MinGW-w64 i686 (`scripts/build/m4-fixtures.sh` from `src/demo-app.c`) | Original GUI-subsystem PE32 x86 test application; appends its command line and any opened file argument to `%APPDATA%\\MzansiDemo\\launch.log` |
+| `dist/mzansi-msi-app.exe` | MinGW-w64 x86_64 | Original GUI-subsystem PE32+ x64 test application with the same behaviour, installed by the MSI fixture |
+| `dist/mzansi-demo-setup.exe` | NSIS 3.10 (`scripts/build/m4-fixtures.sh`) | PE32 GUI x86, NSIS installer, unsigned (no Authenticode certificate table), installs `payload.txt`, `mzansi-demo-app.exe` and `uninstall.exe` to `%LOCALAPPDATA%\\MzansiDemo`, creates a Start Menu `.lnk` pointing to `mzansi-demo-app.exe` | |
 | `dist/mzansi-demo.msi` | wixl 0.106 (`msitools`) | Windows Installer database, per-user install of `payload.txt`, SummaryInformation: Author `Mzansi OS Test Fixtures`, Template `Intel;1033`, product subject `Mzansi Demo MSI`, package-code GUID, embedded `demo.cab` |
 | `dist/mzansi-demo.lnk` | Captured from the NSIS installer run under Wine 10 (host spike) | Start Menu shortcut created by the fixture: UTF-16 shell link with ID list, LinkInfo, working directory `C:\\users\\root\\AppData\\Local\\MzansiDemo` |
 
 SHA-256 at generation time (2026-12-26):
 
-- `mzansi-demo-setup.exe`: `639bc5b4935e3b89629cfac04b59daed50937c80e3ac0b3370ca81fff499b698`
-- `mzansi-demo.msi`: `d59877d7f81b828cdb3cff287cc4f81eac2702017e5587beb5de1842308687dd`
+- `mzansi-demo-app.exe`: `162172d557e8775df1c7f7920d01eeb8d1eafeba39376473a1fd3464652d4b7b`
+- `mzansi-msi-app.exe`: `eeafda6ee72f80c3e91d9aa7f645ea419c100c5bb42ba74b23e5bd29e21b2648`
+- `mzansi-demo-setup.exe`: `e57544676cc4cd0b7986ff46acc1eff90d73ffe5180ccfd73a6e27d02b96d90b`
+- `mzansi-demo.msi`: `05009198c0f44f0361890b0ee9e14d4df36df29fe8832856f3526af662567420`
 
 Rebuild with:
 

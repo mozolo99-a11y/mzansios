@@ -12,3 +12,7 @@ application/x-compressed-tar=org.kde.ark.desktop
 application/x-7z-compressed=org.kde.ark.desktop
 application/x-rar=org.kde.ark.desktop
 application/gzip=org.kde.ark.desktop
+application/x-ms-dos-executable=mzansi-app-installer.desktop
+application/vnd.microsoft.portable-executable=mzansi-app-installer.desktop
+application/x-msdownload=mzansi-app-installer.desktop
+application/x-msi=mzansi-app-installer.desktop

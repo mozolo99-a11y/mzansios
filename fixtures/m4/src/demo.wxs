@@ -13,6 +13,7 @@
         <Directory Id="INSTALLDIR" Name="MzansiDemoMsi">
           <Component Id="MainComponent" Guid="2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f" Win64="yes">
             <File Id="PayloadFile" Name="payload.txt" Source="payload.txt" KeyPath="yes" />
+            <File Id="MsiAppExe" Name="mzansi-msi-app.exe" Source="$(var.MSIAPPSOURCE)" />
           </Component>
         </Directory>
       </Directory>

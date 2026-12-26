@@ -1,0 +1,6 @@
+mzansi-wine-runtime (0.1.0) unstable; urgency=medium
+
+  * Initial Mzansi OS Wine 10 runtime package (runtime id
+    wine-10.0-amd64) depending on Ubuntu 26.04 wine64 and libwine.
+
+ -- Mzansi OS Release Engineering <release@mzansi.invalid>  Sat, 26 Dec 2026 00:00:00 +0000

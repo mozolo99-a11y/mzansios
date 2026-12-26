@@ -119,7 +119,10 @@ pub struct CompatDatabase {
 
 /// Canonical lowercase installer type derived from a file name.
 pub fn installer_type_from_name(name: &str) -> Option<&'static str> {
-    let extension = std::path::Path::new(name).extension()?.to_str()?.to_ascii_lowercase();
+    let extension = std::path::Path::new(name)
+        .extension()?
+        .to_str()?
+        .to_ascii_lowercase();
     match extension.as_str() {
         "exe" => Some("exe"),
         "msi" => Some("msi"),
@@ -128,7 +131,10 @@ pub fn installer_type_from_name(name: &str) -> Option<&'static str> {
 }
 
 fn is_hex_sha256(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
 fn is_iso_date(value: &str) -> bool {
@@ -136,7 +142,10 @@ fn is_iso_date(value: &str) -> bool {
     bytes.len() == 10
         && bytes[4] == b'-'
         && bytes[7] == b'-'
-        && bytes.iter().enumerate().all(|(index, byte)| index == 4 || index == 7 || byte.is_ascii_digit())
+        && bytes
+            .iter()
+            .enumerate()
+            .all(|(index, byte)| index == 4 || index == 7 || byte.is_ascii_digit())
 }
 
 /// Validate database structure and the honesty rules for ratings.
@@ -154,30 +163,53 @@ pub fn validate_database(database: &CompatDatabase) -> Result<(), Vec<String>> {
         if entry.application_name.trim().is_empty() {
             errors.push(format!("{label}: application_name is empty"));
         }
-        if entry.installer_type != "any" && !INSTALLER_TYPES.contains(&entry.installer_type.as_str()) {
-            errors.push(format!("{label}: invalid installer_type '{}'", entry.installer_type));
+        if entry.installer_type != "any"
+            && !INSTALLER_TYPES.contains(&entry.installer_type.as_str())
+        {
+            errors.push(format!(
+                "{label}: invalid installer_type '{}'",
+                entry.installer_type
+            ));
         }
         if !HOST_ARCHITECTURES.contains(&entry.host_architecture.as_str()) {
-            errors.push(format!("{label}: invalid host_architecture '{}'", entry.host_architecture));
+            errors.push(format!(
+                "{label}: invalid host_architecture '{}'",
+                entry.host_architecture
+            ));
         }
         if !is_hex_sha256(&entry.installer_sha256) {
-            errors.push(format!("{label}: installer_sha256 must be 64 lowercase hex characters"));
+            errors.push(format!(
+                "{label}: installer_sha256 must be 64 lowercase hex characters"
+            ));
         }
         if entry.rating.is_tested() {
             if !entry.tested {
-                errors.push(format!("{label}: rating {} requires tested=true", entry.rating.as_str()));
+                errors.push(format!(
+                    "{label}: rating {} requires tested=true",
+                    entry.rating.as_str()
+                ));
             }
             if !is_iso_date(&entry.test_date) {
-                errors.push(format!("{label}: rating {} requires a YYYY-MM-DD test_date", entry.rating.as_str()));
+                errors.push(format!(
+                    "{label}: rating {} requires a YYYY-MM-DD test_date",
+                    entry.rating.as_str()
+                ));
             }
             if entry.evidence.trim().is_empty() {
-                errors.push(format!("{label}: rating {} requires an evidence reference", entry.rating.as_str()));
+                errors.push(format!(
+                    "{label}: rating {} requires an evidence reference",
+                    entry.rating.as_str()
+                ));
             }
             if entry.wine_version.trim().is_empty() || entry.runtime_id.trim().is_empty() {
-                errors.push(format!("{label}: tested entries must name the wine_version and runtime_id"));
+                errors.push(format!(
+                    "{label}: tested entries must name the wine_version and runtime_id"
+                ));
             }
         } else if entry.tested {
-            errors.push(format!("{label}: tested=true is inconsistent with rating untested"));
+            errors.push(format!(
+                "{label}: tested=true is inconsistent with rating untested"
+            ));
         }
         // Lookup keys must be unique so results are deterministic.
         let key = (
@@ -187,7 +219,9 @@ pub fn validate_database(database: &CompatDatabase) -> Result<(), Vec<String>> {
             entry.runtime_id.clone(),
         );
         if !seen.insert(key) {
-            errors.push(format!("{label}: duplicate compatibility entry for the same installer, host and runtime"));
+            errors.push(format!(
+                "{label}: duplicate compatibility entry for the same installer, host and runtime"
+            ));
         }
     }
     if errors.is_empty() {
@@ -199,7 +233,8 @@ pub fn validate_database(database: &CompatDatabase) -> Result<(), Vec<String>> {
 
 /// Parse and validate a database JSON document.
 pub fn parse_database(json: &[u8]) -> Result<CompatDatabase, Vec<String>> {
-    let database: CompatDatabase = serde_json::from_slice(json).map_err(|error| vec![format!("invalid JSON: {error}")])?;
+    let database: CompatDatabase =
+        serde_json::from_slice(json).map_err(|error| vec![format!("invalid JSON: {error}")])?;
     validate_database(&database)?;
     Ok(database)
 }
@@ -258,7 +293,8 @@ mod tests {
             known_problems: Vec::new(),
             tested: true,
             rating: Rating::Gold,
-            installation_instructions: "Run the installer, then launch from Mzansi Start.".to_string(),
+            installation_instructions: "Run the installer, then launch from Mzansi Start."
+                .to_string(),
             test_date: "2026-12-26".to_string(),
             host_architecture: "amd64".to_string(),
             installer_sha256: sha('a'),
@@ -318,15 +354,23 @@ mod tests {
     fn lookup_requires_exact_hash_host_and_type() {
         let db = database(vec![tested_entry()]);
         let hit = lookup(&db, "amd64", "exe", &sha('a'), "wine-10.0-amd64");
-        assert!(matches!(hit, Lookup::Tested(entry) if entry.application_name == "Mzansi Demo App"));
+        assert!(
+            matches!(hit, Lookup::Tested(entry) if entry.application_name == "Mzansi Demo App")
+        );
         // Different hash (tampered or other build), wrong host, wrong installer type: untested.
         assert_eq!(lookup(&db, "amd64", "exe", &sha('b'), ""), Lookup::Untested);
         assert_eq!(lookup(&db, "arm64", "exe", &sha('a'), ""), Lookup::Untested);
         assert_eq!(lookup(&db, "amd64", "msi", &sha('a'), ""), Lookup::Untested);
         // Different runtime id does not match an entry pinned to another runtime.
-        assert_eq!(lookup(&db, "amd64", "exe", &sha('a'), "wine-11.0-amd64"), Lookup::Untested);
+        assert_eq!(
+            lookup(&db, "amd64", "exe", &sha('a'), "wine-11.0-amd64"),
+            Lookup::Untested
+        );
         // Case-insensitive hex matching.
-        assert!(matches!(lookup(&db, "amd64", "exe", &sha('A'), ""), Lookup::Tested(_)));
+        assert!(matches!(
+            lookup(&db, "amd64", "exe", &sha('A'), ""),
+            Lookup::Tested(_)
+        ));
     }
 
     #[test]

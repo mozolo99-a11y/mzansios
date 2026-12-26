@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=os.mzansi.Apps
+Exec=/usr/libexec/mzansi/mzansi-appd
+SystemdService=mzansi-appd.service

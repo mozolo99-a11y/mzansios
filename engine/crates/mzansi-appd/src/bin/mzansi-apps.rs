@@ -13,7 +13,11 @@ const OBJECT_PATH: &str = "/os/mzansi/Apps";
 const INTERFACE: &str = "os.mzansi.Apps1";
 
 #[derive(Parser)]
-#[command(name = "mzansi-apps", version, about = "Mzansi OS Windows application manager client")]
+#[command(
+    name = "mzansi-apps",
+    version,
+    about = "Mzansi OS Windows application manager client"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -115,18 +119,43 @@ fn proxy(connection: &Connection) -> Result<Proxy<'static>, String> {
     Proxy::new(connection, BUS_NAME, OBJECT_PATH, INTERFACE).map_err(|error| error.to_string())
 }
 
-fn call_string(proxy: &Proxy<'_>, method: &str, args: &(impl serde::Serialize + zbus::zvariant::DynamicType)) -> Result<String, String> {
-    let reply = proxy.call_method(method, args).map_err(|error| error.to_string())?;
-    reply.body().deserialize::<String>().map_err(|error| error.to_string())
+fn call_string(
+    proxy: &Proxy<'_>,
+    method: &str,
+    args: &(impl serde::Serialize + zbus::zvariant::DynamicType),
+) -> Result<String, String> {
+    let reply = proxy
+        .call_method(method, args)
+        .map_err(|error| error.to_string())?;
+    reply
+        .body()
+        .deserialize::<String>()
+        .map_err(|error| error.to_string())
 }
 
-fn call_unit(proxy: &Proxy<'_>, method: &str, args: &(impl serde::Serialize + zbus::zvariant::DynamicType)) -> Result<(), String> {
-    proxy.call_method(method, args).map_err(|error| error.to_string()).map(|_| ())
+fn call_unit(
+    proxy: &Proxy<'_>,
+    method: &str,
+    args: &(impl serde::Serialize + zbus::zvariant::DynamicType),
+) -> Result<(), String> {
+    proxy
+        .call_method(method, args)
+        .map_err(|error| error.to_string())
+        .map(|_| ())
 }
 
-fn call_bool(proxy: &Proxy<'_>, method: &str, args: &(impl serde::Serialize + zbus::zvariant::DynamicType)) -> Result<bool, String> {
-    let reply = proxy.call_method(method, args).map_err(|error| error.to_string())?;
-    reply.body().deserialize::<bool>().map_err(|error| error.to_string())
+fn call_bool(
+    proxy: &Proxy<'_>,
+    method: &str,
+    args: &(impl serde::Serialize + zbus::zvariant::DynamicType),
+) -> Result<bool, String> {
+    let reply = proxy
+        .call_method(method, args)
+        .map_err(|error| error.to_string())?;
+    reply
+        .body()
+        .deserialize::<bool>()
+        .map_err(|error| error.to_string())
 }
 
 fn pretty_json(text: &str) -> String {
@@ -148,7 +177,10 @@ fn print_job(job: &serde_json::Value) {
         job["state"].as_str().unwrap_or("?"),
         job["progress"].as_u64().unwrap_or(0),
         job["phase"].as_str().unwrap_or("?"),
-        if job["detail"].as_str().is_some_and(|detail| !detail.is_empty()) {
+        if job["detail"]
+            .as_str()
+            .is_some_and(|detail| !detail.is_empty())
+        {
             format!(" - {}", job["detail"].as_str().unwrap_or(""))
         } else {
             String::new()
@@ -156,7 +188,11 @@ fn print_job(job: &serde_json::Value) {
     );
 }
 
-fn wait_for_job(proxy: &Proxy<'_>, id: &str, timeout: Option<u64>) -> Result<serde_json::Value, String> {
+fn wait_for_job(
+    proxy: &Proxy<'_>,
+    id: &str,
+    timeout: Option<u64>,
+) -> Result<serde_json::Value, String> {
     let started = Instant::now();
     let mut last = String::new();
     loop {
@@ -191,7 +227,11 @@ fn list_row(value: &serde_json::Value) {
         value["display_name"].as_str().unwrap_or("?"),
         value["architecture"].as_str().unwrap_or("?"),
         value["runtime_id"].as_str().unwrap_or("?"),
-        if value["network"].as_bool().unwrap_or(false) { "yes" } else { "no" }
+        if value["network"].as_bool().unwrap_or(false) {
+            "yes"
+        } else {
+            "no"
+        }
     );
 }
 
@@ -208,12 +248,18 @@ fn main() -> ExitCode {
 }
 
 fn run(cli: Cli) -> Result<ExitCode, String> {
-    let connection = Connection::session().map_err(|error| format!("session bus is not available: {error}"))?;
+    let connection =
+        Connection::session().map_err(|error| format!("session bus is not available: {error}"))?;
     let proxy = proxy(&connection)?;
     match cli.command {
         Commands::Health => {
-            let reply = proxy.call_method("Health", &()).map_err(|error| error.to_string())?;
-            let map: std::collections::HashMap<String, OwnedValue> = reply.body().deserialize().map_err(|error| error.to_string())?;
+            let reply = proxy
+                .call_method("Health", &())
+                .map_err(|error| error.to_string())?;
+            let map: std::collections::HashMap<String, OwnedValue> = reply
+                .body()
+                .deserialize()
+                .map_err(|error| error.to_string())?;
             let get = |key: &str| -> String {
                 map.get(key)
                     .and_then(|value| String::try_from(value.try_clone().ok()?).ok())
@@ -224,7 +270,9 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
                 get("service"),
                 get("status"),
                 get("version"),
-                map.get("uptime_seconds").and_then(|value| u64::try_from(value.try_clone().ok()?).ok()).unwrap_or(0),
+                map.get("uptime_seconds")
+                    .and_then(|value| u64::try_from(value.try_clone().ok()?).ok())
+                    .unwrap_or(0),
                 get("backend"),
                 get("detail")
             );
@@ -234,9 +282,16 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if json {
                 println!("{text}");
             } else {
-                let value: serde_json::Value = serde_json::from_str(&text).map_err(|error| error.to_string())?;
-                println!("Host architecture: {}", value["host_architecture"].as_str().unwrap_or("?"));
-                println!("Default runtime: {}", value["default_runtime_id"].as_str().unwrap_or("(none)"));
+                let value: serde_json::Value =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                println!(
+                    "Host architecture: {}",
+                    value["host_architecture"].as_str().unwrap_or("?")
+                );
+                println!(
+                    "Default runtime: {}",
+                    value["default_runtime_id"].as_str().unwrap_or("(none)")
+                );
                 for runtime in value["runtimes"].as_array().into_iter().flatten() {
                     println!(
                         "  {}  Wine {}  arch={}  compatible={}  path={}",
@@ -250,7 +305,9 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
                 println!(
                     "Compatibility database: {} entries (generated {})",
                     value["compatibility_database"]["entries"],
-                    value["compatibility_database"]["generated_at"].as_str().unwrap_or("unknown")
+                    value["compatibility_database"]["generated_at"]
+                        .as_str()
+                        .unwrap_or("unknown")
                 );
                 if let Some(error) = value["compatibility_database"]["error"].as_str() {
                     println!("Compatibility database error: {error}");
@@ -270,16 +327,23 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if json {
                 println!("{text}");
             } else {
-                let value: serde_json::Value = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                let value: serde_json::Value =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
                 println!(
                     "{} ({} bytes)  kind={}  architecture={}  hint={}",
-                    value["file_name"], value["file_size"], value["kind"], value["architecture"], value["installer_hint"]
+                    value["file_name"],
+                    value["file_size"],
+                    value["kind"],
+                    value["architecture"],
+                    value["installer_hint"]
                 );
                 println!("SHA-256: {}", value["sha256"].as_str().unwrap_or("?"));
                 println!(
                     "Signature: {} (cryptographically verified: {})",
                     value["signature"]["state"].as_str().unwrap_or("?"),
-                    value["signature"]["cryptographically_verified"].as_bool().unwrap_or(false)
+                    value["signature"]["cryptographically_verified"]
+                        .as_bool()
+                        .unwrap_or(false)
                 );
                 println!(
                     "Compatibility: {} {}",
@@ -334,7 +398,8 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if json {
                 println!("{text}");
             } else {
-                let jobs: Vec<serde_json::Value> = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                let jobs: Vec<serde_json::Value> =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
                 for job in &jobs {
                     print_job(job);
                 }
@@ -345,7 +410,8 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             if json {
                 println!("{text}");
             } else {
-                let job: serde_json::Value = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                let job: serde_json::Value =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
                 println!("{}", pretty_json(&text));
                 if let Some(note) = job["detail"].as_str().filter(|note| !note.is_empty()) {
                     println!("detail: {note}");
@@ -354,14 +420,22 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
         }
         Commands::Cancel { id } => {
             let cancelled = call_bool(&proxy, "Cancel", &(id.as_str(),))?;
-            println!("{}", if cancelled { "cancellation requested" } else { "job is not running" });
+            println!(
+                "{}",
+                if cancelled {
+                    "cancellation requested"
+                } else {
+                    "job is not running"
+                }
+            );
         }
         Commands::List { json } => {
             let text = call_string(&proxy, "ListApps", &())?;
             if json {
                 println!("{text}");
             } else {
-                let apps: Vec<serde_json::Value> = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                let apps: Vec<serde_json::Value> =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
                 if apps.is_empty() {
                     println!("No Windows applications are installed.");
                 }
@@ -416,7 +490,11 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             host_path,
             windows_dir,
         } => {
-            call_unit(&proxy, "GrantFolder", &(id.as_str(), host_path.as_str(), windows_dir.as_str()))?;
+            call_unit(
+                &proxy,
+                "GrantFolder",
+                &(id.as_str(), host_path.as_str(), windows_dir.as_str()),
+            )?;
             println!("Granted {host_path} as {windows_dir} to {id}");
         }
         Commands::Revoke {
@@ -424,23 +502,34 @@ fn run(cli: Cli) -> Result<ExitCode, String> {
             host_path,
             windows_dir,
         } => {
-            call_unit(&proxy, "RevokeFolder", &(id.as_str(), host_path.as_str(), windows_dir.as_str()))?;
+            call_unit(
+                &proxy,
+                "RevokeFolder",
+                &(id.as_str(), host_path.as_str(), windows_dir.as_str()),
+            )?;
             println!("Revoked {host_path} from {id}");
         }
         Commands::SetNetwork { id, enabled } => {
             call_unit(&proxy, "SetNetwork", &(id.as_str(), enabled))?;
-            println!("Network access for {id}: {}", if enabled { "enabled" } else { "disabled" });
+            println!(
+                "Network access for {id}: {}",
+                if enabled { "enabled" } else { "disabled" }
+            );
         }
         Commands::SetDesktop { id, enabled } => {
             call_unit(&proxy, "SetDesktopShortcut", &(id.as_str(), enabled))?;
-            println!("Desktop shortcut for {id}: {}", if enabled { "enabled" } else { "disabled" });
+            println!(
+                "Desktop shortcut for {id}: {}",
+                if enabled { "enabled" } else { "disabled" }
+            );
         }
         Commands::History { json } => {
             let text = call_string(&proxy, "InstallHistory", &())?;
             if json {
                 println!("{text}");
             } else {
-                let history: Vec<serde_json::Value> = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+                let history: Vec<serde_json::Value> =
+                    serde_json::from_str(&text).map_err(|error| error.to_string())?;
                 for record in &history {
                     println!(
                         "{}  {}  {}  {}  {}",

@@ -1,0 +1,16 @@
+Source: mzansi-app-installer
+Section: utils
+Priority: optional
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Build-Depends: debhelper-compat (= 13), cmake, ninja-build, qt6-base-dev, qt6-declarative-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: mzansi-app-installer
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, mzansi-appd, qml6-module-qtquick, qml6-module-qtquick-window
+Description: Mzansi OS Windows application installer
+ Graphical installer for Windows EXE/MSI applications: shows the inspection
+ summary, signature state, honest compatibility verdict and consent warnings,
+ then hands the install to mzansi-appd so the wizard runs in a Bubblewrap
+ sandbox with its own Wine prefix. No terminal or Wine knowledge is required.

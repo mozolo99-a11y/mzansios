@@ -141,8 +141,12 @@ impl<'a> CompoundFile<'a> {
         let major = u16_at(data, 0x1a).ok_or(MsiError::BadHeader("version"))?;
         let sector_shift = u16_at(data, 0x1e).ok_or(MsiError::BadHeader("sector shift"))?;
         let mini_shift = u16_at(data, 0x20).ok_or(MsiError::BadHeader("mini sector shift"))?;
-        let sector_size = 1usize.checked_shl(u32::from(sector_shift)).ok_or(MsiError::BadHeader("sector size"))?;
-        let mini_sector_size = 1usize.checked_shl(u32::from(mini_shift)).ok_or(MsiError::BadHeader("mini sector size"))?;
+        let sector_size = 1usize
+            .checked_shl(u32::from(sector_shift))
+            .ok_or(MsiError::BadHeader("sector size"))?;
+        let mini_sector_size = 1usize
+            .checked_shl(u32::from(mini_shift))
+            .ok_or(MsiError::BadHeader("mini sector size"))?;
         if !(512..=65536).contains(&sector_size) || major != 3 && major != 4 {
             return Err(MsiError::BadHeader("unsupported sector size or version"));
         }
@@ -150,7 +154,8 @@ impl<'a> CompoundFile<'a> {
         let first_dir_sector = u32_at(data, 0x30).ok_or(MsiError::BadHeader("directory sector"))?;
         let mini_cutoff = u32_at(data, 0x38).ok_or(MsiError::BadHeader("mini cutoff"))? as usize;
         let first_mini_fat_sector = u32_at(data, 0x3c).ok_or(MsiError::BadHeader("mini fat"))?;
-        let num_mini_fat_sectors = u32_at(data, 0x40).ok_or(MsiError::BadHeader("mini fat count"))?;
+        let num_mini_fat_sectors =
+            u32_at(data, 0x40).ok_or(MsiError::BadHeader("mini fat count"))?;
         let first_difat_sector = u32_at(data, 0x44).ok_or(MsiError::BadHeader("difat"))?;
         let num_difat_sectors = u32_at(data, 0x48).ok_or(MsiError::BadHeader("difat count"))?;
 
@@ -165,7 +170,9 @@ impl<'a> CompoundFile<'a> {
         }
         let mut difat_sector = first_difat_sector;
         let mut difat_seen = HashSet::new();
-        let max_difat = usize::try_from(num_difat_sectors).unwrap_or(0).min(MAX_CHAIN_SECTORS);
+        let max_difat = usize::try_from(num_difat_sectors)
+            .unwrap_or(0)
+            .min(MAX_CHAIN_SECTORS);
         for _ in 0..max_difat {
             if difat_sector == ENDOFCHAIN || difat_sector == FREESECT {
                 break;
@@ -173,31 +180,42 @@ impl<'a> CompoundFile<'a> {
             if !difat_seen.insert(difat_sector) {
                 return Err(MsiError::BadChain("difat loop"));
             }
-            let start = Self::sector_offset(difat_sector, sector_size).ok_or(MsiError::BadChain("difat sector out of range"))?;
+            let start = Self::sector_offset(difat_sector, sector_size)
+                .ok_or(MsiError::BadChain("difat sector out of range"))?;
             let slots = sector_size / 4 - 1;
             for index in 0..slots {
-                let value = u32_at(data, start + index * 4).ok_or(MsiError::BadChain("difat entry"))?;
+                let value =
+                    u32_at(data, start + index * 4).ok_or(MsiError::BadChain("difat entry"))?;
                 if value != FREESECT && value != ENDOFCHAIN {
                     fat_sectors.push(value);
                 }
             }
-            difat_sector = u32_at(data, start + slots * 4).ok_or(MsiError::BadChain("difat next"))?;
+            difat_sector =
+                u32_at(data, start + slots * 4).ok_or(MsiError::BadChain("difat next"))?;
         }
-        let fat_sector_count = usize::try_from(num_fat_sectors).unwrap_or(0).min(fat_sectors.len());
+        let fat_sector_count = usize::try_from(num_fat_sectors)
+            .unwrap_or(0)
+            .min(fat_sectors.len());
         if fat_sector_count == 0 {
             return Err(MsiError::BadHeader("no FAT sectors"));
         }
         let mut fat: Vec<u32> = Vec::with_capacity(fat_sector_count * (sector_size / 4));
         for &sector in fat_sectors.iter().take(fat_sector_count) {
-            let start = Self::sector_offset(sector, sector_size).ok_or(MsiError::BadChain("fat sector out of range"))?;
-            let end = start.checked_add(sector_size).ok_or(MsiError::BadChain("fat sector overflow"))?;
-            let bytes = data.get(start..end).ok_or(MsiError::BadChain("fat sector truncated"))?;
+            let start = Self::sector_offset(sector, sector_size)
+                .ok_or(MsiError::BadChain("fat sector out of range"))?;
+            let end = start
+                .checked_add(sector_size)
+                .ok_or(MsiError::BadChain("fat sector overflow"))?;
+            let bytes = data
+                .get(start..end)
+                .ok_or(MsiError::BadChain("fat sector truncated"))?;
             for chunk in bytes.chunks_exact(4) {
                 fat.push(u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
             }
         }
 
-        let dir_bytes = Self::read_chain(data, &fat, first_dir_sector, sector_size, None, "directory")?;
+        let dir_bytes =
+            Self::read_chain(data, &fat, first_dir_sector, sector_size, None, "directory")?;
         if dir_bytes.len() % 128 != 0 {
             return Err(MsiError::BadDirectory);
         }
@@ -231,7 +249,9 @@ impl<'a> CompoundFile<'a> {
         }
 
         let mut mini_fat = Vec::new();
-        let mini_fat_count = usize::try_from(num_mini_fat_sectors).unwrap_or(0).min(MAX_CHAIN_SECTORS);
+        let mini_fat_count = usize::try_from(num_mini_fat_sectors)
+            .unwrap_or(0)
+            .min(MAX_CHAIN_SECTORS);
         let mut mini_sector = first_mini_fat_sector;
         let mut seen_mini = HashSet::new();
         for _ in 0..mini_fat_count {
@@ -241,13 +261,21 @@ impl<'a> CompoundFile<'a> {
             if !seen_mini.insert(mini_sector) {
                 return Err(MsiError::BadChain("mini fat loop"));
             }
-            let start = Self::sector_offset(mini_sector, sector_size).ok_or(MsiError::BadChain("mini fat sector out of range"))?;
-            let end = start.checked_add(sector_size).ok_or(MsiError::BadChain("mini fat overflow"))?;
-            let bytes = data.get(start..end).ok_or(MsiError::BadChain("mini fat truncated"))?;
+            let start = Self::sector_offset(mini_sector, sector_size)
+                .ok_or(MsiError::BadChain("mini fat sector out of range"))?;
+            let end = start
+                .checked_add(sector_size)
+                .ok_or(MsiError::BadChain("mini fat overflow"))?;
+            let bytes = data
+                .get(start..end)
+                .ok_or(MsiError::BadChain("mini fat truncated"))?;
             for chunk in bytes.chunks_exact(4) {
                 mini_fat.push(u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
             }
-            mini_sector = fat.get(usize::try_from(mini_sector).unwrap_or(usize::MAX)).copied().unwrap_or(ENDOFCHAIN);
+            mini_sector = fat
+                .get(usize::try_from(mini_sector).unwrap_or(usize::MAX))
+                .copied()
+                .unwrap_or(ENDOFCHAIN);
         }
 
         Ok(Self {
@@ -278,17 +306,27 @@ impl<'a> CompoundFile<'a> {
         let mut sector = start;
         let mut seen = HashSet::new();
         let max_sectors = expected_size
-            .map_or(MAX_CHAIN_SECTORS, |size| size.div_ceil(sector_size).saturating_add(1))
+            .map_or(MAX_CHAIN_SECTORS, |size| {
+                size.div_ceil(sector_size).saturating_add(1)
+            })
             .min(MAX_CHAIN_SECTORS);
         while sector != ENDOFCHAIN && sector != FREESECT && out.len() / sector_size < max_sectors {
             if !seen.insert(sector) {
                 return Err(MsiError::BadChain(what));
             }
-            let start_offset = Self::sector_offset(sector, sector_size).ok_or(MsiError::BadChain(what))?;
-            let end_offset = start_offset.checked_add(sector_size).ok_or(MsiError::BadChain(what))?;
-            let bytes = data.get(start_offset..end_offset).ok_or(MsiError::BadChain(what))?;
+            let start_offset =
+                Self::sector_offset(sector, sector_size).ok_or(MsiError::BadChain(what))?;
+            let end_offset = start_offset
+                .checked_add(sector_size)
+                .ok_or(MsiError::BadChain(what))?;
+            let bytes = data
+                .get(start_offset..end_offset)
+                .ok_or(MsiError::BadChain(what))?;
             out.extend_from_slice(bytes);
-            let next = fat.get(usize::try_from(sector).unwrap_or(usize::MAX)).copied().ok_or(MsiError::BadChain(what))?;
+            let next = fat
+                .get(usize::try_from(sector).unwrap_or(usize::MAX))
+                .copied()
+                .ok_or(MsiError::BadChain(what))?;
             sector = next;
         }
         if let Some(size) = expected_size {
@@ -307,10 +345,15 @@ impl<'a> CompoundFile<'a> {
         let Some(root) = self.entries.iter().find(|entry| entry.kind == 5) else {
             return Err(MsiError::BadDirectory);
         };
-        let Some(entry) = self.entries.iter().find(|entry| entry.kind == 2 && entry.name == name) else {
+        let Some(entry) = self
+            .entries
+            .iter()
+            .find(|entry| entry.kind == 2 && entry.name == name)
+        else {
             return Ok(None);
         };
-        let size = usize::try_from(entry.size).map_err(|_| MsiError::BadChain("stream too large"))?;
+        let size =
+            usize::try_from(entry.size).map_err(|_| MsiError::BadChain("stream too large"))?;
         if size > self.data.len().saturating_mul(4).max(1 << 20) {
             return Err(MsiError::BadChain("declared stream size exceeds file"));
         }
@@ -330,11 +373,22 @@ impl<'a> CompoundFile<'a> {
                 if !seen.insert(sector) {
                     return Err(MsiError::BadChain("mini stream loop"));
                 }
-                let start = usize::try_from(sector).ok().and_then(|s| s.checked_mul(self.mini_sector_size)).ok_or(MsiError::BadChain("mini sector"))?;
-                let end = start.checked_add(self.mini_sector_size).ok_or(MsiError::BadChain("mini sector"))?;
-                let bytes = root_data.get(start..end).ok_or(MsiError::BadChain("mini sector out of range"))?;
+                let start = usize::try_from(sector)
+                    .ok()
+                    .and_then(|s| s.checked_mul(self.mini_sector_size))
+                    .ok_or(MsiError::BadChain("mini sector"))?;
+                let end = start
+                    .checked_add(self.mini_sector_size)
+                    .ok_or(MsiError::BadChain("mini sector"))?;
+                let bytes = root_data
+                    .get(start..end)
+                    .ok_or(MsiError::BadChain("mini sector out of range"))?;
                 out.extend_from_slice(bytes);
-                sector = self.mini_fat.get(usize::try_from(sector).unwrap_or(usize::MAX)).copied().ok_or(MsiError::BadChain("mini fat"))?;
+                sector = self
+                    .mini_fat
+                    .get(usize::try_from(sector).unwrap_or(usize::MAX))
+                    .copied()
+                    .ok_or(MsiError::BadChain("mini fat"))?;
             }
             if out.len() < size {
                 return Err(MsiError::BadChain("mini stream truncated"));
@@ -342,7 +396,14 @@ impl<'a> CompoundFile<'a> {
             out.truncate(size);
             return Ok(Some(out));
         }
-        let bytes = Self::read_chain(self.data, &self.fat, entry.start_sector, self.sector_size, Some(size), "stream")?;
+        let bytes = Self::read_chain(
+            self.data,
+            &self.fat,
+            entry.start_sector,
+            self.sector_size,
+            Some(size),
+            "stream",
+        )?;
         Ok(Some(bytes))
     }
 }
@@ -373,9 +434,14 @@ fn parse_summary(data: &[u8]) -> Result<MsiSummary, MsiError> {
     if set_count == 0 {
         return Err(MsiError::BadSummary("no property sets"));
     }
-    let section_offset = usize::try_from(u32_at(data, 44).ok_or(MsiError::BadSummary("section offset"))?).map_err(|_| MsiError::BadSummary("section offset"))?;
-    let section = data.get(section_offset..).ok_or(MsiError::BadSummary("section out of range"))?;
-    let size = usize::try_from(u32_at(section, 0).ok_or(MsiError::BadSummary("section size"))?).map_err(|_| MsiError::BadSummary("section size"))?;
+    let section_offset =
+        usize::try_from(u32_at(data, 44).ok_or(MsiError::BadSummary("section offset"))?)
+            .map_err(|_| MsiError::BadSummary("section offset"))?;
+    let section = data
+        .get(section_offset..)
+        .ok_or(MsiError::BadSummary("section out of range"))?;
+    let size = usize::try_from(u32_at(section, 0).ok_or(MsiError::BadSummary("section size"))?)
+        .map_err(|_| MsiError::BadSummary("section size"))?;
     if size < 8 || size > section.len() {
         return Err(MsiError::BadSummary("section size out of range"));
     }
@@ -385,21 +451,35 @@ fn parse_summary(data: &[u8]) -> Result<MsiSummary, MsiError> {
     let mut index = 0_usize;
     while index < usize::try_from(count).unwrap_or(0).min(256) {
         let entry = 8 + index * 8;
-        let Some(id) = u32_at(section, entry) else { break };
-        let Some(offset) = u32_at(section, entry + 4) else { break };
+        let Some(id) = u32_at(section, entry) else {
+            break;
+        };
+        let Some(offset) = u32_at(section, entry + 4) else {
+            break;
+        };
         index += 1;
-        let Some(offset) = usize::try_from(offset).ok() else { continue };
-        let Some(value) = section.get(offset..) else { continue };
-        let Some(vtype) = u32_at(value, 0) else { continue };
+        let Some(offset) = usize::try_from(offset).ok() else {
+            continue;
+        };
+        let Some(value) = section.get(offset..) else {
+            continue;
+        };
+        let Some(vtype) = u32_at(value, 0) else {
+            continue;
+        };
         let text = match vtype {
             // VT_LPSTR
             30 => {
-                let len = usize::try_from(u32_at(value, 4).unwrap_or(0)).unwrap_or(0).min(value.len().saturating_sub(8));
+                let len = usize::try_from(u32_at(value, 4).unwrap_or(0))
+                    .unwrap_or(0)
+                    .min(value.len().saturating_sub(8));
                 decode_lpstr(&value[8..8 + len])
             }
             // VT_LPWSTR
             31 => {
-                let chars = usize::try_from(u32_at(value, 4).unwrap_or(0)).unwrap_or(0).min(value.len().saturating_sub(8) / 2);
+                let chars = usize::try_from(u32_at(value, 4).unwrap_or(0))
+                    .unwrap_or(0)
+                    .min(value.len().saturating_sub(8) / 2);
                 decode_lpwstr(&value[8..8 + chars * 2])
             }
             // VT_I4 / VT_UI4
@@ -454,9 +534,13 @@ pub fn parse_msi(data: &[u8]) -> Result<MsiInfo, MsiError> {
     // (`!_StringPool`/`_Tables`, when exposed by the writer) or by a SummaryInformation
     // stream whose template carries a platform/language pair and whose revision is a
     // package-code GUID with an installer creator/title signature.
-    let has_database_streams = streams
-        .iter()
-        .any(|name| name == "!_StringPool" || name.ends_with("_StringPool") || name == "!_StringData" || name == "_Tables" || name == "!_Tables");
+    let has_database_streams = streams.iter().any(|name| {
+        name == "!_StringPool"
+            || name.ends_with("_StringPool")
+            || name == "!_StringData"
+            || name == "_Tables"
+            || name == "!_Tables"
+    });
     let looks_like_installer_summary = summary.template.contains(';')
         && summary.revision.starts_with('{')
         && summary.revision.ends_with('}')
@@ -465,7 +549,9 @@ pub fn parse_msi(data: &[u8]) -> Result<MsiInfo, MsiError> {
             || summary.app_name.to_ascii_lowercase().contains("msitools")
             || summary.keywords.to_ascii_lowercase().contains("installer"));
     let is_msi = has_database_streams || looks_like_installer_summary;
-    let product_name = if summary.title.eq_ignore_ascii_case("Installation Database") && !summary.subject.is_empty() {
+    let product_name = if summary.title.eq_ignore_ascii_case("Installation Database")
+        && !summary.subject.is_empty()
+    {
         summary.subject.clone()
     } else {
         summary.title.clone()
@@ -587,16 +673,34 @@ mod tests {
         dir_entries.push(make_entry(
             "Root Entry",
             5,
-            if mini_container_count > 0 { mini_container_start } else { ENDOFCHAIN },
+            if mini_container_count > 0 {
+                mini_container_start
+            } else {
+                ENDOFCHAIN
+            },
             mini_container_bytes.len() as u64,
-            if streams.is_empty() && mini_streams.is_empty() { 0xFFFF_FFFF } else { 1 },
+            if streams.is_empty() && mini_streams.is_empty() {
+                0xFFFF_FFFF
+            } else {
+                1
+            },
         ));
 
         // Regular streams
         for ((name, content), chunks) in streams.iter().zip(stream_data_sectors.iter()) {
-            let start = if chunks.is_empty() { ENDOFCHAIN } else { next_sector };
+            let start = if chunks.is_empty() {
+                ENDOFCHAIN
+            } else {
+                next_sector
+            };
             next_sector += chunks.len() as u32;
-            dir_entries.push(make_entry(name, 2, start, content.len() as u64, 0xFFFF_FFFF));
+            dir_entries.push(make_entry(
+                name,
+                2,
+                start,
+                content.len() as u64,
+                0xFFFF_FFFF,
+            ));
         }
         // Mini streams stored in the mini stream container, tracked in a mini FAT (sector after regular data).
         let mini_fat_sector = next_sector;
@@ -607,27 +711,49 @@ mod tests {
             let start = mini_sector_index;
             let count = content.len().div_ceil(64).max(1) as u32;
             for index in 0..count {
-                mini_fat.push(if index + 1 < count { mini_sector_index + 1 } else { ENDOFCHAIN });
+                mini_fat.push(if index + 1 < count {
+                    mini_sector_index + 1
+                } else {
+                    ENDOFCHAIN
+                });
                 mini_sector_index += 1;
             }
-            dir_entries.push(make_entry(name, 2, start, content.len() as u64, 0xFFFF_FFFF));
+            dir_entries.push(make_entry(
+                name,
+                2,
+                start,
+                content.len() as u64,
+                0xFFFF_FFFF,
+            ));
         }
         let total_sectors = next_sector as usize;
         // Build FAT entries for fixed regions.
         let mut full_fat: Vec<u32> = vec![FREESECT; total_sectors];
         full_fat[0] = FATSECT;
         for s in 1..=dir_sector_count {
-            full_fat[s as usize] = if s < dir_sector_count { s + 1 } else { ENDOFCHAIN };
+            full_fat[s as usize] = if s < dir_sector_count {
+                s + 1
+            } else {
+                ENDOFCHAIN
+            };
         }
         for i in 0..mini_container_count {
             let s = mini_container_start + i;
-            full_fat[s as usize] = if i + 1 < mini_container_count { s + 1 } else { ENDOFCHAIN };
+            full_fat[s as usize] = if i + 1 < mini_container_count {
+                s + 1
+            } else {
+                ENDOFCHAIN
+            };
         }
         // Regular stream chains and the mini FAT sector.
         let mut cursor = mini_container_start + mini_container_count;
         for chunks in &stream_data_sectors {
             for index in 0..chunks.len() {
-                full_fat[cursor as usize] = if index + 1 < chunks.len() { cursor + 1 } else { ENDOFCHAIN };
+                full_fat[cursor as usize] = if index + 1 < chunks.len() {
+                    cursor + 1
+                } else {
+                    ENDOFCHAIN
+                };
                 cursor += 1;
             }
         }
@@ -692,25 +818,38 @@ mod tests {
     fn parses_msi_streams_and_summary_metadata() {
         let summary = build_summary_stream();
         let data = build_cfbf(
-            &[("!_StringPool", vec![0_u8; 5000]), ("_Tables", vec![1_u8; 600])],
+            &[
+                ("!_StringPool", vec![0_u8; 5000]),
+                ("_Tables", vec![1_u8; 600]),
+            ],
             &[("\u{5}SummaryInformation", summary.clone())],
         );
         let info = parse_msi(&data).expect("valid compound file");
         assert!(info.is_msi);
         assert!(info.streams.iter().any(|name| name == "!_StringPool"));
         assert!(info.streams.iter().any(|name| name == "_Tables"));
-        assert!(info.streams.iter().any(|name| name == "\u{5}SummaryInformation"));
+        assert!(
+            info.streams
+                .iter()
+                .any(|name| name == "\u{5}SummaryInformation")
+        );
         assert_eq!(info.summary.title, "Mzansi Test App");
         assert_eq!(info.summary.author, "Mzansi Labs");
         assert_eq!(info.summary.template, "x64;1033");
-        assert_eq!(info.summary.revision, "{11111111-2222-3333-4444-555555555555}");
+        assert_eq!(
+            info.summary.revision,
+            "{11111111-2222-3333-4444-555555555555}"
+        );
         assert_eq!(info.architecture, "x64");
     }
 
     #[test]
     fn regular_stream_summary_and_architectures() {
         let summary = build_summary_stream();
-        let data = build_cfbf(&[("!_StringData", vec![0_u8; 5000])], &[("\u{5}SummaryInformation", summary)]);
+        let data = build_cfbf(
+            &[("!_StringData", vec![0_u8; 5000])],
+            &[("\u{5}SummaryInformation", summary)],
+        );
         let info = parse_msi(&data).expect("valid compound file");
         assert!(info.is_msi);
         assert_eq!(info.summary.title, "Mzansi Test App");
@@ -732,7 +871,10 @@ mod tests {
         assert_eq!(parse_msi(b"not an ole file"), Err(MsiError::NotOle));
         let mut data = build_cfbf(&[("!_StringPool", vec![0_u8; 5000])], &[]);
         data[0x30..0x34].copy_from_slice(&0x00FF_FFFF_u32.to_le_bytes()); // directory sector out of range
-        assert!(matches!(parse_msi(&data), Err(MsiError::BadChain(_) | MsiError::BadDirectory)));
+        assert!(matches!(
+            parse_msi(&data),
+            Err(MsiError::BadChain(_) | MsiError::BadDirectory)
+        ));
         // Header truncated to every prefix must fail cleanly, never panic.
         let valid = build_cfbf(&[("!_StringPool", vec![0_u8; 5000])], &[]);
         for length in (0..valid.len()).step_by(97) {

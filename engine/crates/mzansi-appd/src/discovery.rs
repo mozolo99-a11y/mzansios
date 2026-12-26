@@ -134,7 +134,9 @@ pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
         let stem = link
             .file_stem()
             .map_or_else(String::new, |stem| stem.to_string_lossy().into_owned());
-        let info = std::fs::read(&link).ok().and_then(|data| mzansi_lnk::parse_lnk(&data).ok());
+        let info = std::fs::read(&link)
+            .ok()
+            .and_then(|data| mzansi_lnk::parse_lnk(&data).ok());
         let (name, working_dir, arguments) = match info {
             Some(info) => {
                 let name = if info.name.trim().is_empty() {
@@ -176,12 +178,16 @@ pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
         };
         let prefix_relative = relative.strip_prefix(".wine/").unwrap_or(&relative);
         let lower = prefix_relative.to_ascii_lowercase();
-        if file.extension().and_then(|extension| extension.to_str()).is_none_or(|extension| !extension.eq_ignore_ascii_case("exe")) {
+        if file
+            .extension()
+            .and_then(|extension| extension.to_str())
+            .is_none_or(|extension| !extension.eq_ignore_ascii_case("exe"))
+        {
             continue;
         }
-        let file_name = file
-            .file_name()
-            .map_or_else(String::new, |name| name.to_string_lossy().to_ascii_lowercase());
+        let file_name = file.file_name().map_or_else(String::new, |name| {
+            name.to_string_lossy().to_ascii_lowercase()
+        });
         if is_uninstaller(&file_name) {
             if discovery.uninstaller.is_none() {
                 discovery.uninstaller = Some(relative);
@@ -211,13 +217,18 @@ pub fn discover_prefix(app_home: &Path) -> PrefixDiscovery {
                 "/{}",
                 file.parent()
                     .and_then(Path::file_name)
-                    .map_or_else(String::new, |name| name.to_string_lossy().to_ascii_lowercase())
+                    .map_or_else(String::new, |name| name
+                        .to_string_lossy()
+                        .to_ascii_lowercase())
             )) || work.ends_with(&lower)
         });
         candidates.push((u8::from(!referenced), priority, depth, relative));
     }
     candidates.sort();
-    discovery.executables = candidates.into_iter().map(|(_, _, _, relative)| relative).collect();
+    discovery.executables = candidates
+        .into_iter()
+        .map(|(_, _, _, relative)| relative)
+        .collect();
     discovery.primary_executable = discovery.executables.first().cloned();
     discovery.has_executable = discovery.primary_executable.is_some();
     discovery
@@ -234,7 +245,8 @@ mod tests {
 
     #[test]
     fn discovers_shortcut_executable_and_uninstaller() {
-        let base = std::env::temp_dir().join(format!("mzansi-discovery-test-{}", std::process::id()));
+        let base =
+            std::env::temp_dir().join(format!("mzansi-discovery-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         let prefix = base.join(".wine/drive_c");
         touch(
@@ -245,13 +257,14 @@ mod tests {
             &prefix.join("users/alice/AppData/Local/MzansiDemo/uninstall.exe"),
             b"MZ",
         );
+        touch(&prefix.join("windows/system32/notepad.exe"), b"MZ");
         touch(
-            &prefix.join("windows/system32/notepad.exe"),
-            b"MZ",
+            &prefix.join("users/alice/AppData/Local/MzansiDemo/data.txt"),
+            b"hi",
         );
-        touch(&prefix.join("users/alice/AppData/Local/MzansiDemo/data.txt"), b"hi");
         // Copy the real captured Wine shortcut fixture into the fake prefix.
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/m4/dist/mzansi-demo.lnk");
+        let fixture =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/m4/dist/mzansi-demo.lnk");
         if let Ok(link) = std::fs::read(&fixture) {
             touch(
                 &prefix.join("users/alice/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Mzansi Demo/Mzansi Demo.lnk"),
@@ -268,7 +281,12 @@ mod tests {
             Some(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/uninstall.exe")
         );
         assert!(discovery.has_executable);
-        assert!(!discovery.executables.iter().any(|path| path.contains("system32")));
+        assert!(
+            !discovery
+                .executables
+                .iter()
+                .any(|path| path.contains("system32"))
+        );
         assert!(discovery.prefix_size_bytes >= 6);
         assert_eq!(discovery.files, 4);
         if fixture.exists() {
@@ -281,7 +299,8 @@ mod tests {
 
     #[test]
     fn empty_or_missing_prefix_is_reported_honestly() {
-        let base = std::env::temp_dir().join(format!("mzansi-discovery-empty-{}", std::process::id()));
+        let base =
+            std::env::temp_dir().join(format!("mzansi-discovery-empty-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(&base).unwrap();
         let discovery = discover_prefix(&base);
@@ -289,8 +308,14 @@ mod tests {
         assert!(discovery.primary_executable.is_none());
         assert_eq!(discovery.prefix_size_bytes, 0);
         // Temp and system executables are never chosen as the primary app.
-        touch(&base.join(".wine/drive_c/windows/system32/regedit.exe"), b"MZ");
-        touch(&base.join(".wine/drive_c/users/a/AppData/Local/Temp/setup.exe"), b"MZ");
+        touch(
+            &base.join(".wine/drive_c/windows/system32/regedit.exe"),
+            b"MZ",
+        );
+        touch(
+            &base.join(".wine/drive_c/users/a/AppData/Local/Temp/setup.exe"),
+            b"MZ",
+        );
         let discovery = discover_prefix(&base);
         assert!(!discovery.has_executable);
         let _ = std::fs::remove_dir_all(&base);

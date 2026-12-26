@@ -34,7 +34,15 @@ pub fn sandbox_runtime_dir(user_id: u32) -> String {
 }
 
 /// Windows user folder names that may receive a granted host folder.
-pub const ALLOWED_GRANTS: [&str; 7] = ["Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos", "Public"];
+pub const ALLOWED_GRANTS: [&str; 7] = [
+    "Desktop",
+    "Documents",
+    "Downloads",
+    "Pictures",
+    "Music",
+    "Videos",
+    "Public",
+];
 
 /// A user-granted folder bound into the sandbox.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -105,7 +113,10 @@ fn validate_absolute(path: &Path, what: &str) -> Result<(), String> {
     if !path.is_absolute() {
         return Err(format!("{what} must be an absolute path"));
     }
-    if path.components().any(|component| matches!(component, Component::ParentDir | Component::CurDir)) {
+    if path
+        .components()
+        .any(|component| matches!(component, Component::ParentDir | Component::CurDir))
+    {
         return Err(format!("{what} must not contain '.' or '..' components"));
     }
     if path == Path::new("/") {
@@ -120,7 +131,10 @@ fn validate_relative_under(path: &Path, base: &Path, what: &str) -> Result<(), S
         return Err(format!("{what} must live under {}", base.display()));
     }
     if path == base {
-        return Err(format!("{what} must be a subdirectory of {}", base.display()));
+        return Err(format!(
+            "{what} must be a subdirectory of {}",
+            base.display()
+        ));
     }
     Ok(())
 }
@@ -129,7 +143,10 @@ fn validate_app_id(app_id: &str) -> Result<(), String> {
     if app_id.len() < 3 || app_id.len() > 64 {
         return Err("app id must be 3..=64 characters".to_string());
     }
-    if !app_id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
+    if !app_id
+        .chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    {
         return Err("app id may only contain lowercase letters, digits and '-'".to_string());
     }
     Ok(())
@@ -141,13 +158,20 @@ fn validate_app_id(app_id: &str) -> Result<(), String> {
 /// (`~/.local/share/mzansi/apps`); `app_home` must be a direct child of it.
 /// `host_home` is the invoking user's real home directory, which must never
 /// appear in the sandbox arguments.
-pub fn build_invocation(spec: &SandboxSpec, apps_root: &Path, host_home: &Path) -> Result<SandboxInvocation, String> {
+pub fn build_invocation(
+    spec: &SandboxSpec,
+    apps_root: &Path,
+    host_home: &Path,
+) -> Result<SandboxInvocation, String> {
     validate_app_id(&spec.app_id)?;
     validate_absolute(apps_root, "apps root")?;
     validate_absolute(host_home, "host home")?;
     validate_relative_under(&spec.app_home, apps_root, "app home")?;
     validate_absolute(&spec.runtime_dir, "runtime directory")?;
-    if spec.runtime_dir.starts_with(host_home) || spec.app_home.starts_with(&spec.runtime_dir) || spec.runtime_dir.starts_with(&spec.app_home) {
+    if spec.runtime_dir.starts_with(host_home)
+        || spec.app_home.starts_with(&spec.runtime_dir)
+        || spec.runtime_dir.starts_with(&spec.app_home)
+    {
         return Err("runtime directory must not overlap the user home or app home".to_string());
     }
     if spec.command.is_empty() || spec.command[0].is_empty() {
@@ -191,10 +215,16 @@ pub fn build_invocation(spec: &SandboxSpec, apps_root: &Path, host_home: &Path) 
     for grant in &spec.grants {
         validate_absolute(&grant.host, "grant")?;
         if !ALLOWED_GRANTS.contains(&grant.windows_dir.as_str()) {
-            return Err(format!("grant folder '{}' is not allowed", grant.windows_dir));
+            return Err(format!(
+                "grant folder '{}' is not allowed",
+                grant.windows_dir
+            ));
         }
         if grant.host == host_home || host_home.starts_with(&grant.host) {
-            return Err("grant must not be the user's real home directory or one of its parents".to_string());
+            return Err(
+                "grant must not be the user's real home directory or one of its parents"
+                    .to_string(),
+            );
         }
         if grant.host == spec.app_home || grant.host.starts_with(&spec.app_home) {
             return Err("grant must not overlap the app home".to_string());
@@ -309,7 +339,10 @@ mod tests {
             x11_socket_dir: None,
             user_name: "alice".to_string(),
             user_id: 1000,
-            command: vec!["wine".to_string(), "C:\\Program Files\\Demo\\demo.exe".to_string()],
+            command: vec![
+                "wine".to_string(),
+                "C:\\Program Files\\Demo\\demo.exe".to_string(),
+            ],
         }
     }
 
@@ -322,7 +355,9 @@ mod tests {
     }
 
     fn value_after<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
-        args.windows(2).find(|pair| pair[0] == flag).map(|pair| pair[1].as_str())
+        args.windows(2)
+            .find(|pair| pair[0] == flag)
+            .map(|pair| pair[1].as_str())
     }
 
     #[test]
@@ -331,7 +366,10 @@ mod tests {
         assert_eq!(invocation.program, "/usr/bin/bwrap");
         let args = &invocation.args;
         assert!(args.contains(&"--unshare-all".to_string()));
-        assert!(!args.contains(&"--share-net".to_string()), "network must be denied by default");
+        assert!(
+            !args.contains(&"--share-net".to_string()),
+            "network must be denied by default"
+        );
         assert!(args.contains(&"--die-with-parent".to_string()));
         assert!(args.contains(&"--new-session".to_string()));
         assert!(value_after(args, "--proc") == Some("/proc"));
@@ -339,20 +377,52 @@ mod tests {
         assert!(value_after(args, "--tmpfs") == Some("/tmp"));
         assert_eq!(value_after(args, "--chdir"), Some(SANDBOX_HOME));
         // Host home never appears; only the app home is bound at /home/user.
-        assert!(!args.iter().any(|arg| arg == "/home/alice"), "host home leaked: {args:?}");
-        assert!(args.windows(3).any(|w| w[0] == "--bind" && w[1] == "/home/alice/.local/share/mzansi/apps/mzansi-demo-app/home" && w[2] == "/home/user"));
-        assert!(args.windows(3).any(|w| w[0] == "--ro-bind" && w[1] == "/usr/lib/mzansi/wine/wine-10.0" && w[2] == "/usr/lib/mzansi/wine/wine-10.0"));
+        assert!(
+            !args.iter().any(|arg| arg == "/home/alice"),
+            "host home leaked: {args:?}"
+        );
+        assert!(args.windows(3).any(|w| w[0] == "--bind"
+            && w[1] == "/home/alice/.local/share/mzansi/apps/mzansi-demo-app/home"
+            && w[2] == "/home/user"));
+        assert!(args.windows(3).any(|w| w[0] == "--ro-bind"
+            && w[1] == "/usr/lib/mzansi/wine/wine-10.0"
+            && w[2] == "/usr/lib/mzansi/wine/wine-10.0"));
         // No session/system bus, no host /run or real /tmp.
-        assert!(!args.iter().any(|arg| arg.contains("dbus") || arg.contains("/run/user/1000/bus")), "bus leaked: {args:?}");
-        assert!(!args.windows(3).any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1] == "/tmp"));
-        assert!(!args.windows(3).any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1] == "/home"));
+        assert!(
+            !args
+                .iter()
+                .any(|arg| arg.contains("dbus") || arg.contains("/run/user/1000/bus")),
+            "bus leaked: {args:?}"
+        );
+        assert!(
+            !args
+                .windows(3)
+                .any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1] == "/tmp")
+        );
+        assert!(
+            !args
+                .windows(3)
+                .any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1] == "/home")
+        );
         // Environment is cleared and rebuilt with fixed values.
         assert!(args.contains(&"--clearenv".to_string()));
-        assert!(args.windows(3).any(|w| w[0] == "--setenv" && w[1] == "HOME" && w[2] == "/home/user"));
-        assert!(args.windows(3).any(|w| w[0] == "--setenv" && w[1] == "WINEPREFIX" && w[2] == "/home/user/.wine"));
+        assert!(
+            args.windows(3)
+                .any(|w| w[0] == "--setenv" && w[1] == "HOME" && w[2] == "/home/user")
+        );
+        assert!(
+            args.windows(3)
+                .any(|w| w[0] == "--setenv" && w[1] == "WINEPREFIX" && w[2] == "/home/user/.wine")
+        );
         // Command follows the "--" separator.
         let separator = args.iter().position(|arg| arg == "--").expect("separator");
-        assert_eq!(&args[separator + 1..], &["wine".to_string(), "C:\\Program Files\\Demo\\demo.exe".to_string()]);
+        assert_eq!(
+            &args[separator + 1..],
+            &[
+                "wine".to_string(),
+                "C:\\Program Files\\Demo\\demo.exe".to_string()
+            ]
+        );
         assert_eq!(invocation.argv()[0], "/usr/bin/bwrap");
     }
 
@@ -371,10 +441,21 @@ mod tests {
             host: PathBuf::from("/home/alice/Downloads/mzansi-demo-setup.exe"),
             extension: "EXE".to_string(),
         });
-        spec.command = vec!["wine".to_string(), "/input/installer.exe".to_string(), "/S".to_string()];
+        spec.command = vec![
+            "wine".to_string(),
+            "/input/installer.exe".to_string(),
+            "/S".to_string(),
+        ];
         let invocation = build_invocation(&spec, &apps_root(), &home()).unwrap();
-        assert!(invocation.args.windows(3).any(|w| w[0] == "--ro-bind" && w[1] == "/home/alice/Downloads/mzansi-demo-setup.exe" && w[2] == "/input/installer.exe"));
-        assert!(!invocation.args.windows(3).any(|w| w[0] == "--bind" && w[2] == "/input/installer.exe"));
+        assert!(invocation.args.windows(3).any(|w| w[0] == "--ro-bind"
+            && w[1] == "/home/alice/Downloads/mzansi-demo-setup.exe"
+            && w[2] == "/input/installer.exe"));
+        assert!(
+            !invocation
+                .args
+                .windows(3)
+                .any(|w| w[0] == "--bind" && w[2] == "/input/installer.exe")
+        );
 
         let mut bad = spec.clone();
         bad.installer = Some(InstallerMount {
@@ -392,7 +473,9 @@ mod tests {
             windows_dir: "Documents".to_string(),
         });
         let invocation = build_invocation(&spec, &apps_root(), &home()).unwrap();
-        assert!(invocation.args.windows(3).any(|w| w[0] == "--bind" && w[1] == "/home/alice/Documents/Shared Work" && w[2] == "/home/user/Documents"));
+        assert!(invocation.args.windows(3).any(|w| w[0] == "--bind"
+            && w[1] == "/home/alice/Documents/Shared Work"
+            && w[2] == "/home/user/Documents"));
 
         for bad_dir in ["/home/user", "AppData", "..", "Desktop/../.."] {
             let mut bad = base_spec();
@@ -400,16 +483,27 @@ mod tests {
                 host: PathBuf::from("/home/alice/Documents"),
                 windows_dir: bad_dir.to_string(),
             });
-            assert!(build_invocation(&bad, &apps_root(), &home()).is_err(), "accepted windows_dir {bad_dir}");
+            assert!(
+                build_invocation(&bad, &apps_root(), &home()).is_err(),
+                "accepted windows_dir {bad_dir}"
+            );
         }
         // Host home itself, paths outside absolute form or containing '..' are refused.
-        for bad_host in ["/home/alice", "/home/alice/../bob/Documents", "relative/path", "/"] {
+        for bad_host in [
+            "/home/alice",
+            "/home/alice/../bob/Documents",
+            "relative/path",
+            "/",
+        ] {
             let mut bad = base_spec();
             bad.grants.push(Grant {
                 host: PathBuf::from(bad_host),
                 windows_dir: "Documents".to_string(),
             });
-            assert!(build_invocation(&bad, &apps_root(), &home()).is_err(), "accepted host {bad_host}");
+            assert!(
+                build_invocation(&bad, &apps_root(), &home()).is_err(),
+                "accepted host {bad_host}"
+            );
         }
     }
 
@@ -418,9 +512,21 @@ mod tests {
         let mut spec = base_spec();
         spec.wayland_socket = Some(PathBuf::from("/run/user/1000/wayland-0"));
         let invocation = build_invocation(&spec, &apps_root(), &home()).unwrap();
-        assert!(invocation.args.windows(3).any(|w| w[0] == "--bind" && w[1] == "/run/user/1000/wayland-0" && w[2] == "/run/user/1000/wayland-0"));
-        assert!(invocation.args.windows(3).any(|w| w[0] == "--setenv" && w[1] == "WAYLAND_DISPLAY" && w[2] == "wayland-0"));
-        assert!(!invocation.args.windows(3).any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1].contains("bus")));
+        assert!(invocation.args.windows(3).any(|w| w[0] == "--bind"
+            && w[1] == "/run/user/1000/wayland-0"
+            && w[2] == "/run/user/1000/wayland-0"));
+        assert!(
+            invocation
+                .args
+                .windows(3)
+                .any(|w| w[0] == "--setenv" && w[1] == "WAYLAND_DISPLAY" && w[2] == "wayland-0")
+        );
+        assert!(
+            !invocation
+                .args
+                .windows(3)
+                .any(|w| (w[0] == "--bind" || w[0] == "--ro-bind") && w[1].contains("bus"))
+        );
     }
 
     #[test]

@@ -12,12 +12,14 @@ Page instfiles
 Section "Mzansi Demo App"
   SetOutPath "$INSTDIR"
   File "${PAYLOAD}"
+  File "${APPSOURCE}\mzansi-demo-app.exe"
   CreateDirectory "$SMPROGRAMS\Mzansi Demo"
-  CreateShortCut "$SMPROGRAMS\Mzansi Demo\Mzansi Demo.lnk" "$INSTDIR\payload.txt"
+  CreateShortCut "$SMPROGRAMS\Mzansi Demo\Mzansi Demo.lnk" "$INSTDIR\mzansi-demo-app.exe"
   WriteUninstaller "$INSTDIR\uninstall.exe"
 SectionEnd
 
 Section "Uninstall"
+  Delete "$INSTDIR\mzansi-demo-app.exe"
   Delete "$INSTDIR\payload.txt"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"

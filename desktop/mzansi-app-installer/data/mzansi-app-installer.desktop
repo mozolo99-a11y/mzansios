@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Mzansi App Installer
+GenericName=Windows Application Installer
+Comment=Inspect and install Windows EXE/MSI applications in an isolated prefix
+Exec=mzansi-app-installer %f
+Icon=mzansi-logo
+Terminal=false
+Categories=System;PackageManager;Utility;
+Keywords=windows;exe;msi;wine;install;application;
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.microsoft.portable-executable;
+StartupNotify=true
+StartupWMClass=mzansi-app-installer
+NoDisplay=false

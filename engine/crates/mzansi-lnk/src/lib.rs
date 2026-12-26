@@ -94,15 +94,24 @@ fn read_string(data: &[u8], cursor: &mut usize, unicode: bool) -> Result<String,
     let count = usize::from(u16_at(data, *cursor).ok_or(LnkError::Truncated("string count"))?);
     *cursor += 2;
     let byte_count = if unicode {
-        count.checked_mul(2).ok_or(LnkError::Truncated("string data"))?
+        count
+            .checked_mul(2)
+            .ok_or(LnkError::Truncated("string data"))?
     } else {
         count
     };
-    let end = cursor.checked_add(byte_count).ok_or(LnkError::Truncated("string data"))?;
-    let bytes = data.get(*cursor..end).ok_or(LnkError::Truncated("string data"))?;
+    let end = cursor
+        .checked_add(byte_count)
+        .ok_or(LnkError::Truncated("string data"))?;
+    let bytes = data
+        .get(*cursor..end)
+        .ok_or(LnkError::Truncated("string data"))?;
     *cursor = end;
     let text = if unicode {
-        let units: Vec<u16> = bytes.chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+        let units: Vec<u16> = bytes
+            .chunks_exact(2)
+            .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+            .collect();
         String::from_utf16_lossy(&units)
     } else {
         bytes.iter().map(|&byte| char::from(byte)).collect()
@@ -135,12 +144,15 @@ pub fn parse_lnk(data: &[u8]) -> Result<LnkInfo, LnkError> {
     }
     let has_link_info = flags & FLAG_HAS_LINK_INFO != 0;
     if has_link_info {
-        let size = usize::try_from(u32_at(data, cursor).ok_or(LnkError::Truncated("link info size"))?)
-            .map_err(|_| LnkError::Truncated("link info"))?;
+        let size =
+            usize::try_from(u32_at(data, cursor).ok_or(LnkError::Truncated("link info size"))?)
+                .map_err(|_| LnkError::Truncated("link info"))?;
         if size < 4 {
             return Err(LnkError::Truncated("link info"));
         }
-        cursor = cursor.checked_add(size).ok_or(LnkError::Truncated("link info"))?;
+        cursor = cursor
+            .checked_add(size)
+            .ok_or(LnkError::Truncated("link info"))?;
         if cursor > data.len() {
             return Err(LnkError::Truncated("link info"));
         }
@@ -202,10 +214,21 @@ mod tests {
 
     #[test]
     fn parses_unicode_strings_and_flags() {
-        let flags = FLAG_HAS_NAME | FLAG_HAS_RELATIVE_PATH | FLAG_HAS_WORKING_DIR | FLAG_HAS_ARGUMENTS | FLAG_HAS_ICON_LOCATION | FLAG_IS_UNICODE;
+        let flags = FLAG_HAS_NAME
+            | FLAG_HAS_RELATIVE_PATH
+            | FLAG_HAS_WORKING_DIR
+            | FLAG_HAS_ARGUMENTS
+            | FLAG_HAS_ICON_LOCATION
+            | FLAG_IS_UNICODE;
         let data = build_lnk(
             true,
-            &["Mzansi Demo App", "..\\App\\demo.exe", "C:\\App", "--silent", "C:\\App\\app.ico"],
+            &[
+                "Mzansi Demo App",
+                "..\\App\\demo.exe",
+                "C:\\App",
+                "--silent",
+                "C:\\App\\app.ico",
+            ],
             flags,
         );
         let info = parse_lnk(&data).expect("valid lnk");
@@ -223,7 +246,8 @@ mod tests {
     #[test]
     fn parses_ansi_strings_and_skips_idlist_and_linkinfo() {
         let mut data = vec![0_u8; HEADER_SIZE];
-        let flags = FLAG_HAS_LINK_TARGET_ID_LIST | FLAG_HAS_LINK_INFO | FLAG_HAS_NAME | FLAG_HAS_ARGUMENTS;
+        let flags =
+            FLAG_HAS_LINK_TARGET_ID_LIST | FLAG_HAS_LINK_INFO | FLAG_HAS_NAME | FLAG_HAS_ARGUMENTS;
         data[0..4].copy_from_slice(&(HEADER_SIZE as u32).to_le_bytes());
         data[4..20].copy_from_slice(&LINK_CLSID);
         data[0x14..0x18].copy_from_slice(&flags.to_le_bytes());
@@ -260,16 +284,27 @@ mod tests {
         bad[HEADER_SIZE..HEADER_SIZE + 2].copy_from_slice(&500_u16.to_le_bytes());
         assert!(matches!(parse_lnk(&bad), Err(LnkError::Truncated(_))));
         // ID list size out of range.
-        let mut bad = build_lnk(true, &["Name"], FLAG_HAS_LINK_TARGET_ID_LIST | FLAG_HAS_NAME | FLAG_IS_UNICODE);
+        let mut bad = build_lnk(
+            true,
+            &["Name"],
+            FLAG_HAS_LINK_TARGET_ID_LIST | FLAG_HAS_NAME | FLAG_IS_UNICODE,
+        );
         bad[HEADER_SIZE..HEADER_SIZE + 2].copy_from_slice(&60000_u16.to_le_bytes());
         assert!(matches!(parse_lnk(&bad), Err(LnkError::Truncated(_))));
         // Every prefix of a valid file fails cleanly, never panics.
-        let full = build_lnk(true, &["Mzansi", "rel.exe"], FLAG_HAS_NAME | FLAG_HAS_RELATIVE_PATH | FLAG_IS_UNICODE);
+        let full = build_lnk(
+            true,
+            &["Mzansi", "rel.exe"],
+            FLAG_HAS_NAME | FLAG_HAS_RELATIVE_PATH | FLAG_IS_UNICODE,
+        );
         for length in 0..full.len() {
             let result = std::panic::catch_unwind(|| parse_lnk(&full[..length]));
             assert!(result.is_ok(), "panicked at length {length}");
             if length < full.len() {
-                assert!(result.unwrap().is_err(), "prefix {length} unexpectedly parsed");
+                assert!(
+                    result.unwrap().is_err(),
+                    "prefix {length} unexpectedly parsed"
+                );
             }
         }
     }

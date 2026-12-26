@@ -35,7 +35,15 @@ pub const MAX_INSTALLER_BYTES: u64 = 256 * 1024 * 1024;
 const MAX_INSTALLER_ARGS: usize = 16;
 const MAX_ARG_LEN: usize = 256;
 /// Accepted Windows user folders for folder grants (must match the sandbox).
-const ALLOWED_WINDOWS_DIRS: [&str; 7] = ["Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos", "Public"];
+const ALLOWED_WINDOWS_DIRS: [&str; 7] = [
+    "Desktop",
+    "Documents",
+    "Downloads",
+    "Pictures",
+    "Music",
+    "Videos",
+    "Public",
+];
 
 /// Per-user filesystem layout used by the service.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -69,15 +77,15 @@ impl AppPaths {
             .map(PathBuf::from)
             .filter(|path| path.is_absolute())
             .ok_or_else(|| "HOME is not set to an absolute path".to_string())?;
-        Self::for_home(
-            &home,
-            Path::new(RUNTIMES_ROOT),
-            Path::new(COMPAT_DB_PATH),
-        )
+        Self::for_home(&home, Path::new(RUNTIMES_ROOT), Path::new(COMPAT_DB_PATH))
     }
 
     /// Build a layout for a given home directory and runtime/compat locations.
-    pub fn for_home(home: &Path, runtime_root: &Path, compat_db_path: &Path) -> Result<Self, String> {
+    pub fn for_home(
+        home: &Path,
+        runtime_root: &Path,
+        compat_db_path: &Path,
+    ) -> Result<Self, String> {
         if !home.is_absolute() || !home.is_dir() {
             return Err("home directory must exist and be absolute".to_string());
         }
@@ -85,10 +93,17 @@ impl AppPaths {
         let user_id = metadata.uid();
         let user_name = std::env::var("USER")
             .ok()
-            .filter(|name| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')))
+            .filter(|name| {
+                !name.is_empty()
+                    && name
+                        .chars()
+                        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+            })
             .unwrap_or_else(|| {
-                home.file_name()
-                    .map_or_else(|| format!("user{user_id}"), |name| name.to_string_lossy().into_owned())
+                home.file_name().map_or_else(
+                    || format!("user{user_id}"),
+                    |name| name.to_string_lossy().into_owned(),
+                )
             });
         let apps_root = home.join(".local/share/mzansi/apps");
         Ok(Self {
@@ -117,7 +132,8 @@ impl AppPaths {
 
     /// Installed desktop entry path for an application.
     pub fn desktop_file(&self, app_id: &str) -> PathBuf {
-        self.applications_dir.join(format!("mzansi-app-{app_id}.desktop"))
+        self.applications_dir
+            .join(format!("mzansi-app-{app_id}.desktop"))
     }
 
     /// Optional user desktop shortcut path.
@@ -125,7 +141,9 @@ impl AppPaths {
         let mut safe: String = display_name
             .chars()
             .map(|character| {
-                if character.is_ascii_alphanumeric() || matches!(character, ' ' | '-' | '_' | '.' | '(' | ')') {
+                if character.is_ascii_alphanumeric()
+                    || matches!(character, ' ' | '-' | '_' | '.' | '(' | ')')
+                {
                     character
                 } else {
                     '_'
@@ -288,7 +306,9 @@ fn validate_args(args: &[String], what: &str) -> Result<(), String> {
     }
     for argument in args {
         if argument.len() > MAX_ARG_LEN || argument.contains('\0') {
-            return Err(format!("{what} must be at most {MAX_ARG_LEN} bytes and contain no NUL"));
+            return Err(format!(
+                "{what} must be at most {MAX_ARG_LEN} bytes and contain no NUL"
+            ));
         }
     }
     Ok(())
@@ -461,7 +481,8 @@ fn inspect_source(
     if !path.is_absolute() {
         return Err("installer path must be absolute".to_string());
     }
-    let metadata = fs::metadata(path).map_err(|error| format!("installer cannot be read: {error}"))?;
+    let metadata =
+        fs::metadata(path).map_err(|error| format!("installer cannot be read: {error}"))?;
     if !metadata.is_file() {
         return Err("installer path is not a regular file".to_string());
     }
@@ -502,15 +523,21 @@ fn inspect_source(
         SignatureState::Unsigned => "unsigned",
         SignatureState::CertificatePresentUnverified => "certificate-present-unverified",
     };
-    let mut value = serde_json::to_value(&report).map_err(|error| format!("report serialisation failed: {error}"))?;
+    let mut value = serde_json::to_value(&report)
+        .map_err(|error| format!("report serialisation failed: {error}"))?;
     value["host_architecture"] = json!(host_arch);
     value["runtime"] = json!({
         "id": runtime_id,
         "available": runtime.is_some(),
     });
     value["requires_consent"] = json!(requires_consent);
-    value["consent_reason"] = json!(if requires_consent { consent_reason } else { "none" });
-    value["architecture_supported"] = json!(architecture_supported(host_arch, &report.architecture));
+    value["consent_reason"] = json!(if requires_consent {
+        consent_reason
+    } else {
+        "none"
+    });
+    value["architecture_supported"] =
+        json!(architecture_supported(host_arch, &report.architecture));
     Ok((data, report, value))
 }
 
@@ -542,7 +569,11 @@ pub struct AppsService {
 impl AppsService {
     /// Create the real service with the system `systemd-run` supervisor.
     pub fn new(paths: AppPaths, signals: Sender<SignalEvent>) -> Result<Self, String> {
-        Self::with_runner(paths, Arc::new(crate::supervisor::SystemdScopeRunner), signals)
+        Self::with_runner(
+            paths,
+            Arc::new(crate::supervisor::SystemdScopeRunner),
+            signals,
+        )
     }
 
     /// Create a service with an explicit supervisor (tests).
@@ -693,18 +724,26 @@ impl AppsService {
         if !path.is_absolute() {
             return Err("grant host path must be absolute".to_string());
         }
-        let metadata = fs::symlink_metadata(path).map_err(|error| format!("grant folder is not accessible: {error}"))?;
+        let metadata = fs::symlink_metadata(path)
+            .map_err(|error| format!("grant folder is not accessible: {error}"))?;
         if !metadata.is_dir() || metadata.file_type().is_symlink() {
-            return Err("grant host path must be a real directory (not a symbolic link)".to_string());
+            return Err(
+                "grant host path must be a real directory (not a symbolic link)".to_string(),
+            );
         }
-        let canonical = fs::canonicalize(path).map_err(|error| format!("grant folder cannot be resolved: {error}"))?;
-        let home_canonical = fs::canonicalize(&self.paths.home).map_err(|error| format!("home cannot be resolved: {error}"))?;
+        let canonical = fs::canonicalize(path)
+            .map_err(|error| format!("grant folder cannot be resolved: {error}"))?;
+        let home_canonical = fs::canonicalize(&self.paths.home)
+            .map_err(|error| format!("home cannot be resolved: {error}"))?;
         if canonical == home_canonical || !canonical.starts_with(&home_canonical) {
             return Err("grant folder must be a subdirectory of the user's home directory, not the home itself".to_string());
         }
-        let apps_canonical = fs::canonicalize(&self.paths.apps_root).unwrap_or_else(|_| self.paths.apps_root.clone());
+        let apps_canonical = fs::canonicalize(&self.paths.apps_root)
+            .unwrap_or_else(|_| self.paths.apps_root.clone());
         if canonical == apps_canonical || canonical.starts_with(&apps_canonical) {
-            return Err("grant folder must not overlap the Mzansi application data directory".to_string());
+            return Err(
+                "grant folder must not overlap the Mzansi application data directory".to_string(),
+            );
         }
         Ok(canonical.to_string_lossy().into_owned())
     }
@@ -721,7 +760,12 @@ impl AppsService {
             (app, grants)
         };
         let runtime = find_runtime(&self.paths.runtime_root, &app.runtime_id, &self.host_arch)
-            .ok_or_else(|| format!("runtime '{}' is not installed or not compatible with this host", app.runtime_id))?;
+            .ok_or_else(|| {
+                format!(
+                    "runtime '{}' is not installed or not compatible with this host",
+                    app.runtime_id
+                )
+            })?;
         let app_home = self.paths.app_home(app_id);
         if !app_home.is_dir() {
             return Err("application prefix directory is missing".to_string());
@@ -729,13 +773,19 @@ impl AppsService {
         let relative_exe = sanitize_relative_executable(&app.executable)?;
         let host_exe = app_home.join(&relative_exe);
         if !host_exe.is_file() {
-            return Err(format!("application executable '{}' is missing", app.executable));
+            return Err(format!(
+                "application executable '{}' is missing",
+                app.executable
+            ));
         }
         let mut sandbox_grants = Vec::new();
         for grant in &grants {
             let host = PathBuf::from(&grant.host_path);
             if !host.is_dir() {
-                return Err(format!("granted folder '{}' is no longer available", grant.host_path));
+                return Err(format!(
+                    "granted folder '{}' is no longer available",
+                    grant.host_path
+                ));
             }
             sandbox_grants.push(Grant {
                 host,
@@ -751,7 +801,8 @@ impl AppsService {
             if !requested.is_absolute() {
                 return Err("file path must be absolute".to_string());
             }
-            let canonical = fs::canonicalize(requested).map_err(|error| format!("file cannot be resolved: {error}"))?;
+            let canonical = fs::canonicalize(requested)
+                .map_err(|error| format!("file cannot be resolved: {error}"))?;
             let mut mapped = None;
             for grant in &grants {
                 let Ok(grant_root) = fs::canonicalize(&grant.host_path) else {
@@ -800,7 +851,10 @@ impl AppsService {
         };
         let invocation = build_invocation(&spec, &self.paths.apps_root, &self.paths.home)?;
         let job_id = self.next_job_id("launch");
-        let unit = format!("mzansi-run-{app_id}-{}.scope", self.jobs.lock().expect("job store poisoned").counter);
+        let unit = format!(
+            "mzansi-run-{app_id}-{}.scope",
+            self.jobs.lock().expect("job store poisoned").counter
+        );
         let cancel = self.new_job(&job_id, "launch", Some(app_id.to_string()));
         // Keep the unit name on the job.
         {
@@ -828,18 +882,43 @@ impl AppsService {
             let (state, summary, detail) = match result {
                 Ok(outcome) => {
                     if outcome.cancelled {
-                        (JobState::Cancelled, format!("Closed {}", app_id_thread), outcome.detail)
+                        (
+                            JobState::Cancelled,
+                            format!("Closed {}", app_id_thread),
+                            outcome.detail,
+                        )
                     } else if outcome.timed_out {
-                        (JobState::Failed, format!("Timed out {}", app_id_thread), outcome.detail)
+                        (
+                            JobState::Failed,
+                            format!("Timed out {}", app_id_thread),
+                            outcome.detail,
+                        )
                     } else if outcome.exit_code == Some(0) {
-                        (JobState::Succeeded, format!("Exited {}", app_id_thread), outcome.detail)
+                        (
+                            JobState::Succeeded,
+                            format!("Exited {}", app_id_thread),
+                            outcome.detail,
+                        )
                     } else {
-                        (JobState::Failed, format!("Exited with error: {}", app_id_thread), outcome.detail)
+                        (
+                            JobState::Failed,
+                            format!("Exited with error: {}", app_id_thread),
+                            outcome.detail,
+                        )
                     }
                 }
                 Err(error) => (JobState::Failed, "Launch failed".to_string(), error),
             };
-            finish_external_job(&jobs, &signals, &paths, &job_id_thread, state, summary, detail, Some(&log_path));
+            finish_external_job(
+                &jobs,
+                &signals,
+                &paths,
+                &job_id_thread,
+                state,
+                summary,
+                detail,
+                Some(&log_path),
+            );
         });
         Ok((job_id, unit))
     }
@@ -863,7 +942,11 @@ fn finish_external_job(
         };
         entry.view.state = state;
         entry.view.phase = state.as_str().to_string();
-        entry.view.progress = if state == JobState::Succeeded { 100 } else { entry.view.progress };
+        entry.view.progress = if state == JobState::Succeeded {
+            100
+        } else {
+            entry.view.progress
+        };
         entry.view.summary = summary;
         entry.view.detail = detail;
         entry.view.finished_at = Some(now_rfc3339());
@@ -957,8 +1040,13 @@ fn install_worker(
                     .to_string(),
             )
         })?;
-        let (data, report, _) = inspect_source(&source_path, &host_arch, Some(&runtime), &paths.compat_db_path)
-            .map_err(|error| (JobState::Failed, "Installer rejected".to_string(), error))?;
+        let (data, report, _) = inspect_source(
+            &source_path,
+            &host_arch,
+            Some(&runtime),
+            &paths.compat_db_path,
+        )
+        .map_err(|error| (JobState::Failed, "Installer rejected".to_string(), error))?;
         installer_sha256 = report.sha256.clone();
         if report.kind != "exe" && report.kind != "msi" {
             return Err((
@@ -968,7 +1056,8 @@ fn install_worker(
                     .to_string(),
             ));
         }
-        let extension_matches = mzansi_compat::installer_type_from_name(&file_name) == Some(report.kind.as_str());
+        let extension_matches =
+            mzansi_compat::installer_type_from_name(&file_name) == Some(report.kind.as_str());
         if !extension_matches {
             return Err((
                 JobState::Failed,
@@ -995,7 +1084,8 @@ fn install_worker(
                     "The installer signature state is '{}' and no cryptographic verification is available; set allow_unsigned=true only after reviewing the warning.",
                     match report.signature.state {
                         SignatureState::Unsigned => "unsigned",
-                        SignatureState::CertificatePresentUnverified => "certificate-present-unverified",
+                        SignatureState::CertificatePresentUnverified =>
+                            "certificate-present-unverified",
                     }
                 ),
             ));
@@ -1003,14 +1093,19 @@ fn install_worker(
         let app_id = app_id_for_installer(&report.sha256);
         {
             let registry = registry.lock().expect("registry poisoned");
-            let existing = registry
-                .get_app(&app_id)
-                .map_err(|error| (JobState::Failed, "Registry error".to_string(), error.to_string()))?;
+            let existing = registry.get_app(&app_id).map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Registry error".to_string(),
+                    error.to_string(),
+                )
+            })?;
             if existing.is_some() {
                 return Err((
                     JobState::Failed,
                     format!("{app_id} is already installed"),
-                    "The same installer is already registered; uninstall it before reinstalling.".to_string(),
+                    "The same installer is already registered; uninstall it before reinstalling."
+                        .to_string(),
                 ));
             }
         }
@@ -1020,22 +1115,45 @@ fn install_worker(
         }
         fs::create_dir_all(&staging_dir)
             .and_then(|()| fs::set_permissions(&staging_dir, fs::Permissions::from_mode(0o700)))
-            .map_err(|error| (JobState::Failed, "Could not stage installer".to_string(), error.to_string()))?;
+            .map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Could not stage installer".to_string(),
+                    error.to_string(),
+                )
+            })?;
         let staged_installer = staging_dir.join(format!("installer.{}", report.kind));
         fs::write(&staged_installer, &data)
-            .and_then(|()| fs::set_permissions(&staged_installer, fs::Permissions::from_mode(0o600)))
-            .map_err(|error| (JobState::Failed, "Could not stage installer".to_string(), error.to_string()))?;
+            .and_then(|()| {
+                fs::set_permissions(&staged_installer, fs::Permissions::from_mode(0o600))
+            })
+            .map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Could not stage installer".to_string(),
+                    error.to_string(),
+                )
+            })?;
         let app_dir = paths.app_dir(&app_id);
         let home = paths.app_home(&app_id);
         fs::create_dir_all(home.join("logs"))
             .and_then(|()| fs::set_permissions(&app_dir, fs::Permissions::from_mode(0o700)))
             .and_then(|()| fs::set_permissions(&home, fs::Permissions::from_mode(0o700)))
-            .map_err(|error| (JobState::Failed, "Could not create prefix directory".to_string(), error.to_string()))?;
+            .map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Could not create prefix directory".to_string(),
+                    error.to_string(),
+                )
+            })?;
         app_home = Some(home.clone());
 
         let wayland = detect_wayland(&host_runtime_dir(&paths));
         let x11 = detect_x11();
-        let make_invocation = |unit_prefix: &str, command: Vec<String>, installer: Option<InstallerMount>| -> Result<SandboxInvocation, String> {
+        let make_invocation = |unit_prefix: &str,
+                               command: Vec<String>,
+                               installer: Option<InstallerMount>|
+         -> Result<SandboxInvocation, String> {
             let spec = SandboxSpec {
                 app_id: app_id.clone(),
                 app_home: home.clone(),
@@ -1056,10 +1174,24 @@ fn install_worker(
         // Phase 1: initialise the fresh prefix with wineboot inside the sandbox.
         update_external_job(&jobs, &signals, &job_id, "preparing prefix", 20, None, None);
         let boot_unit = format!("mzansi-app-{job_id}-boot.scope");
-        let boot_invocation = make_invocation("boot", wine_command(&["wineboot".to_string(), "--init".to_string()]), None)
-            .map_err(|error| (JobState::Failed, "Sandbox construction failed".to_string(), error))?;
+        let boot_invocation = make_invocation(
+            "boot",
+            wine_command(&["wineboot".to_string(), "--init".to_string()]),
+            None,
+        )
+        .map_err(|error| {
+            (
+                JobState::Failed,
+                "Sandbox construction failed".to_string(),
+                error,
+            )
+        })?;
         if cancel.load(Ordering::SeqCst) {
-            return Err((JobState::Cancelled, "Installation cancelled".to_string(), "Cancelled before the installer started.".to_string()));
+            return Err((
+                JobState::Cancelled,
+                "Installation cancelled".to_string(),
+                "Cancelled before the installer started.".to_string(),
+            ));
         }
         let boot_request = ScopeRequest {
             unit: boot_unit.clone(),
@@ -1067,14 +1199,26 @@ fn install_worker(
             log_path: Some(boot_log.to_string_lossy().into_owned()),
             timeout_secs: options.timeout_secs,
         };
-        let boot_result = runner
-            .run(&boot_request, &cancel)
-            .map_err(|error| (JobState::Failed, "Could not start the sandbox".to_string(), error))?;
+        let boot_result = runner.run(&boot_request, &cancel).map_err(|error| {
+            (
+                JobState::Failed,
+                "Could not start the sandbox".to_string(),
+                error,
+            )
+        })?;
         if boot_result.cancelled {
-            return Err((JobState::Cancelled, "Installation cancelled".to_string(), boot_result.detail));
+            return Err((
+                JobState::Cancelled,
+                "Installation cancelled".to_string(),
+                boot_result.detail,
+            ));
         }
         if boot_result.timed_out {
-            return Err((JobState::Failed, "Preparation timed out".to_string(), boot_result.detail));
+            return Err((
+                JobState::Failed,
+                "Preparation timed out".to_string(),
+                boot_result.detail,
+            ));
         }
         if boot_result.exit_code != Some(0) {
             return Err((
@@ -1085,9 +1229,25 @@ fn install_worker(
         }
 
         // Phase 2: run the actual installer inside a fresh scope.
-        update_external_job(&jobs, &signals, &job_id, "running installer", 40, None, Some(&boot_log));
+        update_external_job(
+            &jobs,
+            &signals,
+            &job_id,
+            "running installer",
+            40,
+            None,
+            Some(&boot_log),
+        );
         let install_unit = format!("mzansi-app-{job_id}.scope");
-        update_external_job(&jobs, &signals, &job_id, "running installer", 42, Some(&install_unit), None);
+        update_external_job(
+            &jobs,
+            &signals,
+            &job_id,
+            "running installer",
+            42,
+            Some(&install_unit),
+            None,
+        );
         let install_invocation = make_invocation(
             "install",
             install_command(&report.kind, &options),
@@ -1096,32 +1256,61 @@ fn install_worker(
                 extension: report.kind.clone(),
             }),
         )
-        .map_err(|error| (JobState::Failed, "Sandbox construction failed".to_string(), error))?;
+        .map_err(|error| {
+            (
+                JobState::Failed,
+                "Sandbox construction failed".to_string(),
+                error,
+            )
+        })?;
         let install_request = ScopeRequest {
             unit: install_unit.clone(),
             argv: install_invocation.argv(),
             log_path: Some(install_log.to_string_lossy().into_owned()),
             timeout_secs: options.timeout_secs,
         };
-        let install_result = runner
-            .run(&install_request, &cancel)
-            .map_err(|error| (JobState::Failed, "Could not start the installer sandbox".to_string(), error))?;
+        let install_result = runner.run(&install_request, &cancel).map_err(|error| {
+            (
+                JobState::Failed,
+                "Could not start the installer sandbox".to_string(),
+                error,
+            )
+        })?;
         if install_result.cancelled {
-            return Err((JobState::Cancelled, "Installation cancelled".to_string(), install_result.detail));
+            return Err((
+                JobState::Cancelled,
+                "Installation cancelled".to_string(),
+                install_result.detail,
+            ));
         }
         if install_result.timed_out {
-            return Err((JobState::Failed, "Installer timed out".to_string(), install_result.detail));
+            return Err((
+                JobState::Failed,
+                "Installer timed out".to_string(),
+                install_result.detail,
+            ));
         }
         if install_result.exit_code != Some(0) {
             return Err((
                 JobState::Failed,
                 "Installer failed".to_string(),
-                format!("The installer exited with an error ({})", install_result.detail),
+                format!(
+                    "The installer exited with an error ({})",
+                    install_result.detail
+                ),
             ));
         }
 
         // Phase 3: discover what the installer created inside its own prefix.
-        update_external_job(&jobs, &signals, &job_id, "discovering installed application", 75, None, Some(&install_log));
+        update_external_job(
+            &jobs,
+            &signals,
+            &job_id,
+            "discovering installed application",
+            75,
+            None,
+            Some(&install_log),
+        );
         let discovery = discover_prefix(&home);
         let Some(primary) = discovery.primary_executable.clone() else {
             return Err((
@@ -1133,7 +1322,8 @@ fn install_worker(
         };
         let (publisher, version) = extract_metadata_fields(&report);
         let display_name = if let Some(override_name) = &options.display_name {
-            validate_display_name(override_name).map_err(|error| (JobState::Failed, "Invalid display name".to_string(), error))?
+            validate_display_name(override_name)
+                .map_err(|error| (JobState::Failed, "Invalid display name".to_string(), error))?
         } else if let Some(product) = msi_product_name(&report) {
             product
         } else if let Some(shortcut) = discovery.shortcuts.first() {
@@ -1157,7 +1347,9 @@ fn install_worker(
             installer_type: report.kind.clone(),
             signature_state: match report.signature.state {
                 SignatureState::Unsigned => "unsigned".to_string(),
-                SignatureState::CertificatePresentUnverified => "certificate-present-unverified".to_string(),
+                SignatureState::CertificatePresentUnverified => {
+                    "certificate-present-unverified".to_string()
+                }
             },
             installed_at: now.clone(),
             updated_at: now,
@@ -1166,19 +1358,31 @@ fn install_worker(
             arguments: String::new(),
             network: options.network,
             prefix_size_bytes: dir_size(&home.join(PREFIX_DIR)),
-            shortcuts: discovery.shortcuts.iter().map(|shortcut| shortcut.name.clone()).collect(),
+            shortcuts: discovery
+                .shortcuts
+                .iter()
+                .map(|shortcut| shortcut.name.clone())
+                .collect(),
             desktop_shortcut: options.desktop_shortcut,
         };
         {
             let registry = registry.lock().expect("registry poisoned");
-            registry
-                .insert_app(&app)
-                .map_err(|error| (JobState::Failed, "Could not register application".to_string(), error.to_string()))?;
+            registry.insert_app(&app).map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Could not register application".to_string(),
+                    error.to_string(),
+                )
+            })?;
         }
         if let Err(error) = write_desktop_integration(&paths, &app) {
             let registry = registry.lock().expect("registry poisoned");
             let _ = registry.remove_app(&app_id);
-            return Err((JobState::Failed, "Desktop integration failed".to_string(), error));
+            return Err((
+                JobState::Failed,
+                "Desktop integration failed".to_string(),
+                error,
+            ));
         }
         // Keep the installer log with the application for diagnostics.
         let _ = fs::copy(&install_log, home.join("logs/install.log"));
@@ -1201,8 +1405,29 @@ fn install_worker(
                 });
             }
             let _ = fs::remove_dir_all(&staging_dir);
-            update_external_job(&jobs, &signals, &job_id, "registered", 100, None, Some(&app_home.map(|home| home.join("logs/install.log")).unwrap_or(install_log)));
-            finish_external_job(&jobs, &signals, &paths, &job_id, JobState::Succeeded, summary, String::new(), None);
+            update_external_job(
+                &jobs,
+                &signals,
+                &job_id,
+                "registered",
+                100,
+                None,
+                Some(
+                    &app_home
+                        .map(|home| home.join("logs/install.log"))
+                        .unwrap_or(install_log),
+                ),
+            );
+            finish_external_job(
+                &jobs,
+                &signals,
+                &paths,
+                &job_id,
+                JobState::Succeeded,
+                summary,
+                String::new(),
+                None,
+            );
         }
         Err((state, summary, detail)) => {
             // A failed/cancelled install must never leave a registered app or a
@@ -1237,16 +1462,30 @@ fn install_worker(
                     app_id: None,
                 });
             }
-            let log_for_tail = if install_log.exists() { &install_log } else { &boot_log };
-            finish_external_job(&jobs, &signals, &paths, &job_id, state, summary, detail, Some(log_for_tail));
+            let log_for_tail = if install_log.exists() {
+                &install_log
+            } else {
+                &boot_log
+            };
+            finish_external_job(
+                &jobs,
+                &signals,
+                &paths,
+                &job_id,
+                state,
+                summary,
+                detail,
+                Some(log_for_tail),
+            );
         }
     }
 }
 
 fn file_stem_name(file_name: &str) -> String {
-    let stem = Path::new(file_name)
-        .file_stem()
-        .map_or_else(|| file_name.to_string(), |stem| stem.to_string_lossy().into_owned());
+    let stem = Path::new(file_name).file_stem().map_or_else(
+        || file_name.to_string(),
+        |stem| stem.to_string_lossy().into_owned(),
+    );
     let lower = stem.to_ascii_lowercase();
     let trimmed = lower
         .strip_suffix("-setup")
@@ -1280,11 +1519,27 @@ fn uninstall_worker(
             let registry = registry.lock().expect("registry poisoned");
             let app = registry
                 .get_app(&app_id)
-                .map_err(|error| (JobState::Failed, "Registry error".to_string(), error.to_string()))?
-                .ok_or_else(|| (JobState::Failed, "Application not found".to_string(), format!("'{app_id}' is not registered")))?;
-            let grants = registry
-                .grants(&app_id)
-                .map_err(|error| (JobState::Failed, "Registry error".to_string(), error.to_string()))?;
+                .map_err(|error| {
+                    (
+                        JobState::Failed,
+                        "Registry error".to_string(),
+                        error.to_string(),
+                    )
+                })?
+                .ok_or_else(|| {
+                    (
+                        JobState::Failed,
+                        "Application not found".to_string(),
+                        format!("'{app_id}' is not registered"),
+                    )
+                })?;
+            let grants = registry.grants(&app_id).map_err(|error| {
+                (
+                    JobState::Failed,
+                    "Registry error".to_string(),
+                    error.to_string(),
+                )
+            })?;
             (app, grants)
         };
         if !options.delete_only {
@@ -1296,7 +1551,13 @@ fn uninstall_worker(
                         format!("Runtime '{}' is not installed; use delete_only or reinstall the runtime.", app.runtime_id),
                     )
                 })?;
-                let _ = sanitize_relative_executable(uninstaller).map_err(|error| (JobState::Failed, "Invalid uninstaller path".to_string(), error))?;
+                let _ = sanitize_relative_executable(uninstaller).map_err(|error| {
+                    (
+                        JobState::Failed,
+                        "Invalid uninstaller path".to_string(),
+                        error,
+                    )
+                })?;
                 let home = paths.app_home(&app_id);
                 if !home.join(uninstaller).is_file() {
                     return Err((
@@ -1329,35 +1590,72 @@ fn uninstall_worker(
                     user_id: paths.user_id,
                     command: wine_command(&args),
                 };
-                let invocation = build_invocation(&spec, &paths.apps_root, &paths.home)
-                    .map_err(|error| (JobState::Failed, "Sandbox construction failed".to_string(), error))?;
+                let invocation =
+                    build_invocation(&spec, &paths.apps_root, &paths.home).map_err(|error| {
+                        (
+                            JobState::Failed,
+                            "Sandbox construction failed".to_string(),
+                            error,
+                        )
+                    })?;
                 let unit = format!("mzansi-uninstall-{job_id}.scope");
-                update_external_job(&jobs, &signals, &job_id, "running vendor uninstaller", 30, Some(&unit), None);
+                update_external_job(
+                    &jobs,
+                    &signals,
+                    &job_id,
+                    "running vendor uninstaller",
+                    30,
+                    Some(&unit),
+                    None,
+                );
                 let request = ScopeRequest {
                     unit,
                     argv: invocation.argv(),
                     log_path: Some(log_path.to_string_lossy().into_owned()),
                     timeout_secs: options.timeout_secs,
                 };
-                let result = runner
-                    .run(&request, &cancel)
-                    .map_err(|error| (JobState::Failed, "Could not start the uninstaller sandbox".to_string(), error))?;
+                let result = runner.run(&request, &cancel).map_err(|error| {
+                    (
+                        JobState::Failed,
+                        "Could not start the uninstaller sandbox".to_string(),
+                        error,
+                    )
+                })?;
                 if result.cancelled {
-                    return Err((JobState::Cancelled, "Uninstall cancelled".to_string(), result.detail));
+                    return Err((
+                        JobState::Cancelled,
+                        "Uninstall cancelled".to_string(),
+                        result.detail,
+                    ));
                 }
                 if result.timed_out {
-                    return Err((JobState::Failed, "Uninstaller timed out".to_string(), result.detail));
+                    return Err((
+                        JobState::Failed,
+                        "Uninstaller timed out".to_string(),
+                        result.detail,
+                    ));
                 }
                 if result.exit_code != Some(0) {
                     return Err((
                         JobState::Failed,
                         "Vendor uninstaller failed".to_string(),
-                        format!("The prefix was kept so no data is lost ({}).", result.detail),
+                        format!(
+                            "The prefix was kept so no data is lost ({}).",
+                            result.detail
+                        ),
                     ));
                 }
             }
         }
-        update_external_job(&jobs, &signals, &job_id, "removing application registration", 70, None, Some(&log_path));
+        update_external_job(
+            &jobs,
+            &signals,
+            &job_id,
+            "removing application registration",
+            70,
+            None,
+            Some(&log_path),
+        );
         {
             let registry = registry.lock().expect("registry poisoned");
             let _ = registry.remove_app(&app_id);
@@ -1370,10 +1668,28 @@ fn uninstall_worker(
 
     match outcome {
         Ok(summary) => {
-            finish_external_job(&jobs, &signals, &paths, &job_id, JobState::Succeeded, summary, String::new(), Some(&log_path));
+            finish_external_job(
+                &jobs,
+                &signals,
+                &paths,
+                &job_id,
+                JobState::Succeeded,
+                summary,
+                String::new(),
+                Some(&log_path),
+            );
         }
         Err((state, summary, detail)) => {
-            finish_external_job(&jobs, &signals, &paths, &job_id, state, summary, detail, Some(&log_path));
+            finish_external_job(
+                &jobs,
+                &signals,
+                &paths,
+                &job_id,
+                state,
+                summary,
+                detail,
+                Some(&log_path),
+            );
         }
     }
     let _ = started_at;
@@ -1388,7 +1704,9 @@ impl AppsService {
             .lock()
             .map(|registry| registry.list_apps().map(|list| list.len()).unwrap_or(0))
             .unwrap_or(0);
-        let runtime_id = self.default_runtime_for().map(|runtime| runtime.manifest.id);
+        let runtime_id = self
+            .default_runtime_for()
+            .map(|runtime| runtime.manifest.id);
         let mut map = health_map(
             "mzansi-appd",
             env!("CARGO_PKG_VERSION"),
@@ -1431,20 +1749,27 @@ impl AppsService {
         let parsed: InstallOptions = if options.trim().is_empty() {
             InstallOptions::default()
         } else {
-            serde_json::from_str(options).map_err(|error| zbus::fdo::Error::InvalidArgs(format!("invalid options JSON: {error}")))?
+            serde_json::from_str(options).map_err(|error| {
+                zbus::fdo::Error::InvalidArgs(format!("invalid options JSON: {error}"))
+            })?
         };
-        validate_args(&parsed.installer_args, "installer arguments").map_err(zbus::fdo::Error::InvalidArgs)?;
+        validate_args(&parsed.installer_args, "installer arguments")
+            .map_err(zbus::fdo::Error::InvalidArgs)?;
         if let Some(name) = &parsed.display_name {
             validate_display_name(name).map_err(zbus::fdo::Error::InvalidArgs)?;
         }
         let path = PathBuf::from(path);
         if !path.is_absolute() {
-            return Err(zbus::fdo::Error::InvalidArgs("installer path must be absolute".to_string()));
+            return Err(zbus::fdo::Error::InvalidArgs(
+                "installer path must be absolute".to_string(),
+            ));
         }
         // Validate synchronously so caller mistakes fail immediately; the
         // worker re-reads and stages the bytes once.
         if !path.is_file() {
-            return Err(zbus::fdo::Error::InvalidArgs("installer path is not a regular file".to_string()));
+            return Err(zbus::fdo::Error::InvalidArgs(
+                "installer path is not a regular file".to_string(),
+            ));
         }
         let job_id = self.next_job_id("install");
         let cancel = self.new_job(&job_id, "install", None);
@@ -1457,7 +1782,9 @@ impl AppsService {
         let host_arch = self.host_arch.clone();
         let job_thread = job_id.clone();
         std::thread::spawn(move || {
-            install_worker(registry, paths, runner, jobs, signals, host_arch, job_thread, path, parsed, cancel);
+            install_worker(
+                registry, paths, runner, jobs, signals, host_arch, job_thread, path, parsed, cancel,
+            );
         });
         tracing::info!(job = %job_id, path = %self.paths.apps_root.display(), "install job queued");
         Ok(job_id)
@@ -1473,7 +1800,11 @@ impl AppsService {
                     entry.unit.clone(),
                     entry.view.state == JobState::Running,
                 ),
-                None => return Err(zbus::fdo::Error::InvalidArgs(format!("unknown job '{job_id}'"))),
+                None => {
+                    return Err(zbus::fdo::Error::InvalidArgs(format!(
+                        "unknown job '{job_id}'"
+                    )));
+                }
             }
         };
         if !running {
@@ -1551,7 +1882,9 @@ impl AppsService {
             registry
                 .get_app(app_id)
                 .map_err(|error| zbus::fdo::Error::InvalidArgs(error.to_string()))?
-                .ok_or_else(|| zbus::fdo::Error::InvalidArgs("application not registered".to_string()))?
+                .ok_or_else(|| {
+                    zbus::fdo::Error::InvalidArgs("application not registered".to_string())
+                })?
         };
         if enabled {
             write_desktop_integration(&self.paths, &app).map_err(zbus::fdo::Error::Failed)?;
@@ -1562,7 +1895,12 @@ impl AppsService {
     }
 
     /// Grant a user folder to an application (mapped to a Windows user folder).
-    async fn grant_folder(&self, app_id: &str, host_path: &str, windows_dir: &str) -> zbus::fdo::Result<()> {
+    async fn grant_folder(
+        &self,
+        app_id: &str,
+        host_path: &str,
+        windows_dir: &str,
+    ) -> zbus::fdo::Result<()> {
         let canonical = self
             .validate_grant(host_path, windows_dir)
             .map_err(zbus::fdo::Error::InvalidArgs)?;
@@ -1573,8 +1911,16 @@ impl AppsService {
     }
 
     /// Revoke a previously granted folder.
-    async fn revoke_folder(&self, app_id: &str, host_path: &str, windows_dir: &str) -> zbus::fdo::Result<()> {
-        let canonical = fs::canonicalize(host_path).map_or_else(|_| host_path.to_string(), |path| path.to_string_lossy().into_owned());
+    async fn revoke_folder(
+        &self,
+        app_id: &str,
+        host_path: &str,
+        windows_dir: &str,
+    ) -> zbus::fdo::Result<()> {
+        let canonical = fs::canonicalize(host_path).map_or_else(
+            |_| host_path.to_string(),
+            |path| path.to_string_lossy().into_owned(),
+        );
         let registry = self.registry.lock().expect("registry poisoned");
         registry
             .remove_grant(app_id, &canonical, windows_dir)
@@ -1586,11 +1932,23 @@ impl AppsService {
         let parsed: UninstallOptions = if options.trim().is_empty() {
             UninstallOptions::default()
         } else {
-            serde_json::from_str(options).map_err(|error| zbus::fdo::Error::InvalidArgs(format!("invalid options JSON: {error}")))?
+            serde_json::from_str(options).map_err(|error| {
+                zbus::fdo::Error::InvalidArgs(format!("invalid options JSON: {error}"))
+            })?
         };
-        validate_args(&parsed.uninstaller_args, "uninstaller arguments").map_err(zbus::fdo::Error::InvalidArgs)?;
-        if self.registry.lock().expect("registry poisoned").get_app(app_id).map_err(|error| zbus::fdo::Error::InvalidArgs(error.to_string()))?.is_none() {
-            return Err(zbus::fdo::Error::InvalidArgs(format!("application '{app_id}' is not registered")));
+        validate_args(&parsed.uninstaller_args, "uninstaller arguments")
+            .map_err(zbus::fdo::Error::InvalidArgs)?;
+        if self
+            .registry
+            .lock()
+            .expect("registry poisoned")
+            .get_app(app_id)
+            .map_err(|error| zbus::fdo::Error::InvalidArgs(error.to_string()))?
+            .is_none()
+        {
+            return Err(zbus::fdo::Error::InvalidArgs(format!(
+                "application '{app_id}' is not registered"
+            )));
         }
         let job_id = self.next_job_id("uninstall");
         let cancel = self.new_job(&job_id, "uninstall", Some(app_id.to_string()));
@@ -1604,7 +1962,18 @@ impl AppsService {
         let app_id_owned = app_id.to_string();
         let job_id_thread = job_id.clone();
         std::thread::spawn(move || {
-            uninstall_worker(registry, paths, runner, jobs, signals, host_arch, job_id_thread, app_id_owned, parsed, cancel);
+            uninstall_worker(
+                registry,
+                paths,
+                runner,
+                jobs,
+                signals,
+                host_arch,
+                job_id_thread,
+                app_id_owned,
+                parsed,
+                cancel,
+            );
         });
         Ok(job_id)
     }

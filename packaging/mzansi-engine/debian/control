@@ -37,3 +37,14 @@ Depends: ${shlibs:Depends}, ${misc:Depends}, dbus
 Description: Mzansi OS command line client
  Command line client for the Mzansi OS system services (health, hardware,
  security and package commands).
+
+Package: mzansi-appd
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, dbus-user-session, bubblewrap, systemd
+Recommends: mzansi-wine-runtime
+Description: Mzansi OS per-user Windows application service
+ Per-user session service (os.mzansi.Apps1) for installing and launching
+ Windows EXE/MSI applications: SQLite registry, bounded installer inspection,
+ per-application Wine prefixes in a Bubblewrap sandbox supervised by transient
+ systemd user scopes, prefix discovery, XDG desktop shortcuts and the
+ mzansi-launch and mzansi-apps tools. No operation requires root.

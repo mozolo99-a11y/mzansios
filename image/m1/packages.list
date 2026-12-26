@@ -78,3 +78,9 @@ mzansi-hwd
 mzansi-secd
 mzansi-pkgd
 mzansi-cli
+# Mzansi OS Windows application support (M4): signed Wine runtime package,
+# per-user application service and Bubblewrap sandbox.
+mzansi-wine-runtime
+mzansi-appd
+mzansi-app-installer
+bubblewrap

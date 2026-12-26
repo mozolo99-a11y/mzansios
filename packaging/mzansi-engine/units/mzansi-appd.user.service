@@ -1,0 +1,20 @@
+[Unit]
+Description=Mzansi OS Windows Application Service (per-user)
+Documentation=https://mzansi.invalid/docs/m4
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=os.mzansi.Apps
+ExecStart=/usr/libexec/mzansi/mzansi-appd
+Restart=on-failure
+RestartSec=2
+# The service runs as the desktop user; it never needs root. Sandbox
+# construction and scope supervision are delegated to bubblewrap and the
+# user's systemd manager.
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

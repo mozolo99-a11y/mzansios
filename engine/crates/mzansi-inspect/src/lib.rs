@@ -18,7 +18,9 @@
 
 use std::path::Path;
 
-use mzansi_compat::{CompatDatabase, CompatEntry, Lookup, Rating, installer_type_from_name, lookup};
+use mzansi_compat::{
+    CompatDatabase, CompatEntry, Lookup, Rating, installer_type_from_name, lookup,
+};
 use mzansi_msi::parse_msi;
 use mzansi_winpe::{InstallerHint, classify_file, parse_certificate_table};
 use serde::Serialize;
@@ -114,80 +116,107 @@ pub fn inspect_bytes(
     runtime_id: &str,
     database: Option<&CompatDatabase>,
 ) -> InspectionReport {
-    let base_name = Path::new(file_name)
-        .file_name()
-        .map_or_else(|| file_name.to_string(), |name| name.to_string_lossy().into_owned());
+    let base_name = Path::new(file_name).file_name().map_or_else(
+        || file_name.to_string(),
+        |name| name.to_string_lossy().into_owned(),
+    );
     let sha256 = sha256_hex(data);
     let mut notes = Vec::new();
 
     let classification = classify_file(data);
-    let msi = if classification.is_ole_compound { parse_msi(data).ok() } else { None };
+    let msi = if classification.is_ole_compound {
+        parse_msi(data).ok()
+    } else {
+        None
+    };
 
-    let (kind, installer_hint, architecture, is_pe32_plus, requires_dotnet, signature, metadata) = if let Some(pe) = &classification.pe {
-        let certificates = parse_certificate_table(data, pe).unwrap_or_default();
-        let pkcs7_entries = certificates.iter().filter(|entry| entry.is_pkcs7_signed_data).count();
-        let state = if pe.has_certificate_table && !certificates.is_empty() {
-            SignatureState::CertificatePresentUnverified
-        } else {
-            SignatureState::Unsigned
-        };
-        if state == SignatureState::CertificatePresentUnverified {
-            notes.push("An Authenticode certificate table is present but cryptographic verification is not implemented; the publisher is not shown as verified.".to_string());
-        } else {
-            notes.push("The installer is not digitally signed. Unsigned installers are allowed only after explicit user consent.".to_string());
-        }
-        if pe.has_clr_header {
-            notes.push("The image declares a .NET/CLR runtime header; it may need a Wine Mono component.".to_string());
-        }
-        let signature = SignatureSummary {
-            state,
-            certificate_entries: certificates.len(),
-            pkcs7_entries,
-            cryptographically_verified: false,
-        };
-        let metadata = serde_json::json!({
-            "machine": format!("{:?}", pe.machine),
-            "subsystem": format!("{:?}", pe.subsystem),
-            "sections": pe.sections.len(),
-            "entry_point_rva": pe.entry_point_rva,
-            "size_of_image": pe.size_of_image,
-            "has_clr_header": pe.has_clr_header,
-            "has_certificate_table": pe.has_certificate_table,
-            "certificates": certificates,
-        });
-        (
-            "exe".to_string(),
-            classification.installer_hint,
-            pe.machine.as_str().to_string(),
-            pe.is_pe32_plus,
-            pe.has_clr_header,
-            signature,
-            metadata,
-        )
-    } else if let Some(msi_info) = msi {
-        if msi_info.is_msi {
-            notes.push("Windows Installer database detected; installation runs through Wine msiexec inside the sandbox.".to_string());
+    let (kind, installer_hint, architecture, is_pe32_plus, requires_dotnet, signature, metadata) =
+        if let Some(pe) = &classification.pe {
+            let certificates = parse_certificate_table(data, pe).unwrap_or_default();
+            let pkcs7_entries = certificates
+                .iter()
+                .filter(|entry| entry.is_pkcs7_signed_data)
+                .count();
+            let state = if pe.has_certificate_table && !certificates.is_empty() {
+                SignatureState::CertificatePresentUnverified
+            } else {
+                SignatureState::Unsigned
+            };
+            if state == SignatureState::CertificatePresentUnverified {
+                notes.push("An Authenticode certificate table is present but cryptographic verification is not implemented; the publisher is not shown as verified.".to_string());
+            } else {
+                notes.push("The installer is not digitally signed. Unsigned installers are allowed only after explicit user consent.".to_string());
+            }
+            if pe.has_clr_header {
+                notes.push("The image declares a .NET/CLR runtime header; it may need a Wine Mono component.".to_string());
+            }
+            let signature = SignatureSummary {
+                state,
+                certificate_entries: certificates.len(),
+                pkcs7_entries,
+                cryptographically_verified: false,
+            };
             let metadata = serde_json::json!({
-                "product_name": msi_info.product_name,
-                "summary": msi_info.summary,
-                "streams": msi_info.streams,
+                "machine": format!("{:?}", pe.machine),
+                "subsystem": format!("{:?}", pe.subsystem),
+                "sections": pe.sections.len(),
+                "entry_point_rva": pe.entry_point_rva,
+                "size_of_image": pe.size_of_image,
+                "has_clr_header": pe.has_clr_header,
+                "has_certificate_table": pe.has_certificate_table,
+                "certificates": certificates,
             });
             (
-                "msi".to_string(),
-                InstallerHint::Msi,
-                msi_info.architecture.clone(),
-                false,
-                false,
-                SignatureSummary {
-                    state: SignatureState::Unsigned,
-                    certificate_entries: 0,
-                    pkcs7_entries: 0,
-                    cryptographically_verified: false,
-                },
+                "exe".to_string(),
+                classification.installer_hint,
+                pe.machine.as_str().to_string(),
+                pe.is_pe32_plus,
+                pe.has_clr_header,
+                signature,
                 metadata,
             )
+        } else if let Some(msi_info) = msi {
+            if msi_info.is_msi {
+                notes.push("Windows Installer database detected; installation runs through Wine msiexec inside the sandbox.".to_string());
+                let metadata = serde_json::json!({
+                    "product_name": msi_info.product_name,
+                    "summary": msi_info.summary,
+                    "streams": msi_info.streams,
+                });
+                (
+                    "msi".to_string(),
+                    InstallerHint::Msi,
+                    msi_info.architecture.clone(),
+                    false,
+                    false,
+                    SignatureSummary {
+                        state: SignatureState::Unsigned,
+                        certificate_entries: 0,
+                        pkcs7_entries: 0,
+                        cryptographically_verified: false,
+                    },
+                    metadata,
+                )
+            } else {
+                notes.push("OLE compound file is not a Windows Installer database.".to_string());
+                (
+                    "unknown".to_string(),
+                    InstallerHint::Unknown,
+                    "unknown".to_string(),
+                    false,
+                    false,
+                    SignatureSummary {
+                        state: SignatureState::Unsigned,
+                        certificate_entries: 0,
+                        pkcs7_entries: 0,
+                        cryptographically_verified: false,
+                    },
+                    serde_json::json!({ "streams": msi_info.streams }),
+                )
+            }
         } else {
-            notes.push("OLE compound file is not a Windows Installer database.".to_string());
+            notes
+                .push("The file is not a PE executable or Windows Installer database.".to_string());
             (
                 "unknown".to_string(),
                 InstallerHint::Unknown,
@@ -200,26 +229,9 @@ pub fn inspect_bytes(
                     pkcs7_entries: 0,
                     cryptographically_verified: false,
                 },
-                serde_json::json!({ "streams": msi_info.streams }),
+                serde_json::Value::Null,
             )
-        }
-    } else {
-        notes.push("The file is not a PE executable or Windows Installer database.".to_string());
-        (
-            "unknown".to_string(),
-            InstallerHint::Unknown,
-            "unknown".to_string(),
-            false,
-            false,
-            SignatureSummary {
-                state: SignatureState::Unsigned,
-                certificate_entries: 0,
-                pkcs7_entries: 0,
-                cryptographically_verified: false,
-            },
-            serde_json::Value::Null,
-        )
-    };
+        };
 
     let compatibility = if kind == "exe" || kind == "msi" {
         match database {
@@ -240,7 +252,9 @@ pub fn inspect_bytes(
         notes.push("No recorded compatibility test matches this exact installer file, host architecture and runtime; it is shown as untested.".to_string());
     }
     // The file name extension is only a hint; content detection decides the kind.
-    if kind != "unknown" && installer_type_from_name(&base_name).is_some_and(|extension| extension != kind) {
+    if kind != "unknown"
+        && installer_type_from_name(&base_name).is_some_and(|extension| extension != kind)
+    {
         notes.push("The file name extension does not match the detected content type.".to_string());
     }
 
@@ -268,8 +282,16 @@ pub fn inspect_path(
     database: Option<&CompatDatabase>,
 ) -> std::io::Result<InspectionReport> {
     let data = std::fs::read(path)?;
-    let name = path.file_name().map_or_else(String::new, |name| name.to_string_lossy().into_owned());
-    Ok(inspect_bytes(&data, &name, host_architecture, runtime_id, database))
+    let name = path
+        .file_name()
+        .map_or_else(String::new, |name| name.to_string_lossy().into_owned());
+    Ok(inspect_bytes(
+        &data,
+        &name,
+        host_architecture,
+        runtime_id,
+        database,
+    ))
 }
 
 #[cfg(test)]
@@ -278,13 +300,25 @@ mod tests {
 
     #[test]
     fn sha256_matches_known_vectors() {
-        assert_eq!(sha256_hex(b""), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
-        assert_eq!(sha256_hex(b"abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        assert_eq!(
+            sha256_hex(b""),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            sha256_hex(b"abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
     }
 
     #[test]
     fn unknown_files_are_reported_as_unknown_without_compatibility() {
-        let report = inspect_bytes(b"plain text, not an installer", "notes.txt", "amd64", "wine-10.0-amd64", None);
+        let report = inspect_bytes(
+            b"plain text, not an installer",
+            "notes.txt",
+            "amd64",
+            "wine-10.0-amd64",
+            None,
+        );
         assert_eq!(report.kind, "unknown");
         assert_eq!(report.installer_hint, InstallerHint::Unknown);
         assert_eq!(report.architecture, "unknown");

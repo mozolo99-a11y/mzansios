@@ -53,7 +53,9 @@ impl std::fmt::Display for PeError {
             Self::BadPeSignature => write!(f, "missing PE signature"),
             Self::Truncated(what) => write!(f, "truncated PE structure: {what}"),
             Self::TooManySections(count) => write!(f, "too many sections: {count}"),
-            Self::UnsupportedOptionalMagic(magic) => write!(f, "unsupported optional header magic {magic:#x}"),
+            Self::UnsupportedOptionalMagic(magic) => {
+                write!(f, "unsupported optional header magic {magic:#x}")
+            }
             Self::TruncatedOptionalHeader => write!(f, "truncated optional header"),
             Self::BadSectionTable => write!(f, "malformed section table"),
         }
@@ -253,11 +255,14 @@ pub fn parse_pe(data: &[u8]) -> Result<PeInfo, PeError> {
         return Err(PeError::BadDosMagic);
     }
     let pe_offset = read_u32(data, 0x3c).ok_or(PeError::TooSmall)?;
-    let pe_offset_usize = usize::try_from(pe_offset).map_err(|_| PeError::BadPeOffset(pe_offset))?;
+    let pe_offset_usize =
+        usize::try_from(pe_offset).map_err(|_| PeError::BadPeOffset(pe_offset))?;
     if !(0x40..=MAX_HEADER_SPAN).contains(&pe_offset_usize) {
         return Err(PeError::BadPeOffset(pe_offset));
     }
-    let pe_end = pe_offset_usize.checked_add(24).ok_or(PeError::BadPeOffset(pe_offset))?;
+    let pe_end = pe_offset_usize
+        .checked_add(24)
+        .ok_or(PeError::BadPeOffset(pe_offset))?;
     if pe_end > data.len() {
         return Err(PeError::BadPeOffset(pe_offset));
     }
@@ -295,18 +300,24 @@ pub fn parse_pe(data: &[u8]) -> Result<PeInfo, PeError> {
         return Err(PeError::TruncatedOptionalHeader);
     }
 
-    let entry_point_rva = read_u32(data, optional_offset + 16).ok_or(PeError::TruncatedOptionalHeader)?;
+    let entry_point_rva =
+        read_u32(data, optional_offset + 16).ok_or(PeError::TruncatedOptionalHeader)?;
     let image_base = if is_pe32_plus {
         read_u64(data, optional_offset + 24).ok_or(PeError::TruncatedOptionalHeader)?
     } else {
         u64::from(read_u32(data, optional_offset + 28).ok_or(PeError::TruncatedOptionalHeader)?)
     };
-    let subsystem_raw = read_u16(data, optional_offset + 68).ok_or(PeError::TruncatedOptionalHeader)?;
-    let size_of_image = read_u32(data, optional_offset + 56).ok_or(PeError::TruncatedOptionalHeader)?;
+    let subsystem_raw =
+        read_u16(data, optional_offset + 68).ok_or(PeError::TruncatedOptionalHeader)?;
+    let size_of_image =
+        read_u32(data, optional_offset + 56).ok_or(PeError::TruncatedOptionalHeader)?;
     let checksum = read_u32(data, optional_offset + 64).ok_or(PeError::TruncatedOptionalHeader)?;
-    let number_of_rva_and_sizes = read_u32(data, optional_offset + if is_pe32_plus { 108 } else { 92 })
-        .ok_or(PeError::TruncatedOptionalHeader)?;
-    let directory_count = usize::try_from(number_of_rva_and_sizes).unwrap_or(0).min(16);
+    let number_of_rva_and_sizes =
+        read_u32(data, optional_offset + if is_pe32_plus { 108 } else { 92 })
+            .ok_or(PeError::TruncatedOptionalHeader)?;
+    let directory_count = usize::try_from(number_of_rva_and_sizes)
+        .unwrap_or(0)
+        .min(16);
     let directory_offset = optional_offset + if is_pe32_plus { 112 } else { 96 };
 
     let mut has_clr_header = false;
@@ -316,8 +327,12 @@ pub fn parse_pe(data: &[u8]) -> Result<PeInfo, PeError> {
         if entry + 8 > optional_end {
             break;
         }
-        let Some(virtual_address) = read_u32(data, entry) else { break };
-        let Some(size) = read_u32(data, entry + 4) else { break };
+        let Some(virtual_address) = read_u32(data, entry) else {
+            break;
+        };
+        let Some(size) = read_u32(data, entry + 4) else {
+            break;
+        };
         if virtual_address == 0 || size == 0 {
             continue;
         }
@@ -334,7 +349,11 @@ pub fn parse_pe(data: &[u8]) -> Result<PeInfo, PeError> {
 
     let section_table = optional_end;
     let section_table_end = section_table
-        .checked_add(section_count_usize.checked_mul(40).ok_or(PeError::BadSectionTable)?)
+        .checked_add(
+            section_count_usize
+                .checked_mul(40)
+                .ok_or(PeError::BadSectionTable)?,
+        )
         .ok_or(PeError::BadSectionTable)?;
     if section_table_end > data.len() {
         return Err(PeError::Truncated("section table"));
@@ -385,8 +404,12 @@ pub fn parse_certificate_table(data: &[u8], pe: &PeInfo) -> Result<Vec<WinCertif
     if size == 0 {
         return Ok(Vec::new());
     }
-    let end = start.checked_add(size).ok_or(PeError::Truncated("certificate table"))?;
-    let table = data.get(start..end).ok_or(PeError::Truncated("certificate table"))?;
+    let end = start
+        .checked_add(size)
+        .ok_or(PeError::Truncated("certificate table"))?;
+    let table = data
+        .get(start..end)
+        .ok_or(PeError::Truncated("certificate table"))?;
     let mut entries = Vec::new();
     let mut cursor = 0_usize;
     while cursor + 8 <= table.len() && entries.len() < 32 {
@@ -394,12 +417,19 @@ pub fn parse_certificate_table(data: &[u8], pe: &PeInfo) -> Result<Vec<WinCertif
         if length == 0 {
             break; // zero padding after the last entry
         }
-        let length_usize = usize::try_from(length).map_err(|_| PeError::Truncated("certificate entry"))?;
-        if length_usize < 8 || cursor.checked_add(length_usize).is_none_or(|entry_end| entry_end > table.len()) {
+        let length_usize =
+            usize::try_from(length).map_err(|_| PeError::Truncated("certificate entry"))?;
+        if length_usize < 8
+            || cursor
+                .checked_add(length_usize)
+                .is_none_or(|entry_end| entry_end > table.len())
+        {
             return Err(PeError::Truncated("certificate entry"));
         }
-        let revision = read_u16(table, cursor + 4).ok_or(PeError::Truncated("certificate entry"))?;
-        let certificate_type = read_u16(table, cursor + 6).ok_or(PeError::Truncated("certificate entry"))?;
+        let revision =
+            read_u16(table, cursor + 4).ok_or(PeError::Truncated("certificate entry"))?;
+        let certificate_type =
+            read_u16(table, cursor + 6).ok_or(PeError::Truncated("certificate entry"))?;
         entries.push(WinCertificate {
             length,
             revision,
@@ -407,8 +437,13 @@ pub fn parse_certificate_table(data: &[u8], pe: &PeInfo) -> Result<Vec<WinCertif
             is_pkcs7_signed_data: certificate_type == 0x0002,
         });
         // WIN_CERTIFICATE entries are padded to 8-byte boundaries.
-        let advance = length_usize.checked_add(7).map(|value| value & !7).ok_or(PeError::Truncated("certificate entry"))?;
-        cursor = cursor.checked_add(advance.max(8)).ok_or(PeError::Truncated("certificate entry"))?;
+        let advance = length_usize
+            .checked_add(7)
+            .map(|value| value & !7)
+            .ok_or(PeError::Truncated("certificate entry"))?;
+        cursor = cursor
+            .checked_add(advance.max(8))
+            .ok_or(PeError::Truncated("certificate entry"))?;
     }
     Ok(entries)
 }
@@ -417,7 +452,9 @@ fn contains_ascii(haystack: &[u8], needle: &[u8]) -> bool {
     if needle.is_empty() || haystack.len() < needle.len() {
         return false;
     }
-    haystack.windows(needle.len()).any(|window| window == needle)
+    haystack
+        .windows(needle.len())
+        .any(|window| window == needle)
 }
 
 fn contains_ascii_ignore_case(haystack: &[u8], needle: &[u8]) -> bool {
@@ -448,9 +485,13 @@ pub fn classify_file(data: &[u8]) -> FileClassification {
     }
     match parse_pe(data) {
         Ok(pe) => {
-            let hint = if contains_ascii(data, b"Nullsoft.NSIS") || contains_ascii(data, b"NullsoftInst") {
+            let hint = if contains_ascii(data, b"Nullsoft.NSIS")
+                || contains_ascii(data, b"NullsoftInst")
+            {
                 InstallerHint::Nsis
-            } else if contains_ascii(data, b"Inno Setup") || contains_ascii_ignore_case(data, b"InnoSetup") {
+            } else if contains_ascii(data, b"Inno Setup")
+                || contains_ascii_ignore_case(data, b"InnoSetup")
+            {
                 InstallerHint::InnoSetup
             } else if contains_ascii(data, b"InstallShield") {
                 InstallerHint::InstallShield
@@ -522,7 +563,14 @@ pub fn summarize(data: &[u8]) -> InstallerSummary {
 mod tests {
     use super::*;
 
-    fn build_pe(machine: u16, pe32_plus: bool, subsystem: u16, with_clr: bool, with_cert: bool, markers: &[u8]) -> Vec<u8> {
+    fn build_pe(
+        machine: u16,
+        pe32_plus: bool,
+        subsystem: u16,
+        with_clr: bool,
+        with_cert: bool,
+        markers: &[u8],
+    ) -> Vec<u8> {
         let pe_offset = 0x80_usize;
         let optional_size: usize = if pe32_plus { 240 } else { 224 };
         let section_count = 2_u16;
@@ -537,7 +585,8 @@ mod tests {
         data[coff + 16..coff + 18].copy_from_slice(&(optional_size as u16).to_le_bytes());
         data[coff + 18..coff + 20].copy_from_slice(&0x0022_u16.to_le_bytes()); // EXECUTABLE_IMAGE | LARGE_ADDRESS_AWARE
         let opt = coff + 20;
-        data[opt..opt + 2].copy_from_slice(&(if pe32_plus { 0x20b_u16 } else { 0x10b_u16 }).to_le_bytes());
+        data[opt..opt + 2]
+            .copy_from_slice(&(if pe32_plus { 0x20b_u16 } else { 0x10b_u16 }).to_le_bytes());
         data[opt + 16..opt + 20].copy_from_slice(&0x1000_u32.to_le_bytes());
         if pe32_plus {
             data[opt + 24..opt + 32].copy_from_slice(&0x1_4000_0000_u64.to_le_bytes());
@@ -565,7 +614,8 @@ mod tests {
         data[section_table + 8..section_table + 12].copy_from_slice(&0x2000_u32.to_le_bytes());
         data[section_table + 16..section_table + 20].copy_from_slice(&0x400_u32.to_le_bytes());
         data[section_table + 20..section_table + 24].copy_from_slice(&0x400_u32.to_le_bytes());
-        data[section_table + 36..section_table + 40].copy_from_slice(&0x6000_0020_u32.to_le_bytes());
+        data[section_table + 36..section_table + 40]
+            .copy_from_slice(&0x6000_0020_u32.to_le_bytes());
         let second = section_table + 40;
         data[second..second + 5].copy_from_slice(b".rsrc");
         data[second + 36..second + 40].copy_from_slice(&0x4000_0040_u32.to_le_bytes());
@@ -621,14 +671,43 @@ mod tests {
         let summary = summarize(&data);
         assert!(summary.requires_dotnet);
         assert_eq!(summary.architecture, "x86");
-        assert_eq!(classify_file(&data).installer_hint, InstallerHint::GenericPe);
+        assert_eq!(
+            classify_file(&data).installer_hint,
+            InstallerHint::GenericPe
+        );
     }
 
     #[test]
     fn detects_installer_markers_and_msi() {
-        assert_eq!(classify_file(&build_pe(0x8664, true, 2, false, false, b"Inno Setup Setup Data")).installer_hint, InstallerHint::InnoSetup);
-        assert_eq!(classify_file(&build_pe(0x8664, true, 2, false, false, b"InstallShield Setup Launcher")).installer_hint, InstallerHint::InstallShield);
-        assert_eq!(classify_file(&build_pe(0x8664, true, 2, false, false, b".wixburn bundle")).installer_hint, InstallerHint::WixBurn);
+        assert_eq!(
+            classify_file(&build_pe(
+                0x8664,
+                true,
+                2,
+                false,
+                false,
+                b"Inno Setup Setup Data"
+            ))
+            .installer_hint,
+            InstallerHint::InnoSetup
+        );
+        assert_eq!(
+            classify_file(&build_pe(
+                0x8664,
+                true,
+                2,
+                false,
+                false,
+                b"InstallShield Setup Launcher"
+            ))
+            .installer_hint,
+            InstallerHint::InstallShield
+        );
+        assert_eq!(
+            classify_file(&build_pe(0x8664, true, 2, false, false, b".wixburn bundle"))
+                .installer_hint,
+            InstallerHint::WixBurn
+        );
 
         let mut msi = vec![0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
         msi.extend_from_slice(b"\0\0\0\0msi payload");
@@ -674,22 +753,35 @@ mod tests {
 
         // A truncated certificate table or malformed entry length fails cleanly.
         let short = &data[..data.len() - 16];
-        assert!(matches!(parse_certificate_table(short, &pe), Err(PeError::Truncated(_))));
+        assert!(matches!(
+            parse_certificate_table(short, &pe),
+            Err(PeError::Truncated(_))
+        ));
         let mut bad = data.clone();
         let table_start = offset as usize;
         bad[table_start..table_start + 4].copy_from_slice(&4_u32.to_le_bytes());
-        assert!(matches!(parse_certificate_table(&bad, &pe), Err(PeError::Truncated(_))));
+        assert!(matches!(
+            parse_certificate_table(&bad, &pe),
+            Err(PeError::Truncated(_))
+        ));
 
         // Signed-less images return an empty list.
         let unsigned = build_pe(0x8664, true, 2, false, false, b"");
         let unsigned_pe = parse_pe(&unsigned).unwrap();
-        assert!(parse_certificate_table(&unsigned, &unsigned_pe).unwrap().is_empty());
+        assert!(
+            parse_certificate_table(&unsigned, &unsigned_pe)
+                .unwrap()
+                .is_empty()
+        );
     }
 
     #[test]
     fn rejects_malformed_headers_without_panicking() {
         assert_eq!(parse_pe(&[]), Err(PeError::TooSmall));
-        assert_eq!(parse_pe(b"not a pe file at all, definitely too small"), Err(PeError::TooSmall));
+        assert_eq!(
+            parse_pe(b"not a pe file at all, definitely too small"),
+            Err(PeError::TooSmall)
+        );
         let mut data = build_pe(0x8664, true, 2, false, false, b"");
         data[0] = b'X';
         assert_eq!(parse_pe(&data), Err(PeError::BadDosMagic));
@@ -709,7 +801,10 @@ mod tests {
         let mut data = build_pe(0x8664, true, 2, false, false, b"");
         let opt = coff + 20;
         data[opt..opt + 2].copy_from_slice(&0x999_u16.to_le_bytes());
-        assert_eq!(parse_pe(&data), Err(PeError::UnsupportedOptionalMagic(0x999)));
+        assert_eq!(
+            parse_pe(&data),
+            Err(PeError::UnsupportedOptionalMagic(0x999))
+        );
         let mut data = build_pe(0x8664, true, 2, false, false, b"");
         data[coff + 16..coff + 18].copy_from_slice(&0_u16.to_le_bytes());
         assert_eq!(parse_pe(&data), Err(PeError::TruncatedOptionalHeader));
@@ -722,9 +817,15 @@ mod tests {
         let header_end = 0x80 + 24 + 240 + 2 * 40;
         for length in 0..full.len() {
             let result = std::panic::catch_unwind(|| parse_pe(&full[..length]));
-            assert!(result.is_ok(), "parser panicked at truncation length {length}");
+            assert!(
+                result.is_ok(),
+                "parser panicked at truncation length {length}"
+            );
             if length < header_end {
-                assert!(result.unwrap().is_err(), "truncated image at {length} unexpectedly parsed");
+                assert!(
+                    result.unwrap().is_err(),
+                    "truncated image at {length} unexpectedly parsed"
+                );
             }
         }
         // Headers alone (without section data or overlay) are still a valid header parse.

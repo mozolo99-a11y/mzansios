@@ -55,9 +55,11 @@ pub fn validate_unit_name(unit: &str) -> bool {
             .extension()
             .and_then(|extension| extension.to_str())
             .is_some_and(|extension| extension.eq_ignore_ascii_case("scope"))
-        && unit
-            .chars()
-            .all(|character| character.is_ascii_lowercase() || character.is_ascii_digit() || matches!(character, '-' | '.'))
+        && unit.chars().all(|character| {
+            character.is_ascii_lowercase()
+                || character.is_ascii_digit()
+                || matches!(character, '-' | '.')
+        })
         && !unit.contains("..")
 }
 
@@ -122,7 +124,13 @@ impl SystemdScopeRunner {
             .stderr(Stdio::null())
             .status();
         let _ = Command::new("systemctl")
-            .args(["--user", "kill", "--kill-whom=all", "--signal=SIGKILL", unit])
+            .args([
+                "--user",
+                "kill",
+                "--kill-whom=all",
+                "--signal=SIGKILL",
+                unit,
+            ])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -160,7 +168,9 @@ impl ScopeRunner for SystemdScopeRunner {
             let error_file = file
                 .try_clone()
                 .map_err(|error| format!("could not duplicate sandbox log handle: {error}"))?;
-            command.stdout(Stdio::from(file)).stderr(Stdio::from(error_file));
+            command
+                .stdout(Stdio::from(file))
+                .stderr(Stdio::from(error_file));
         } else {
             command.stdout(Stdio::null()).stderr(Stdio::null());
         }
@@ -202,7 +212,10 @@ impl ScopeRunner for SystemdScopeRunner {
                     } else if exit_status.success() {
                         "completed; sandbox cgroup is empty".to_string()
                     } else {
-                        format!("installer or application exited with code {}", code.unwrap_or(-1))
+                        format!(
+                            "installer or application exited with code {}",
+                            code.unwrap_or(-1)
+                        )
                     };
                     // Reap the systemd-run process if we have not done so yet.
                     if child.try_wait().ok().flatten().is_none() && !cancelled && !timed_out {
@@ -218,7 +231,11 @@ impl ScopeRunner for SystemdScopeRunner {
             }
             // If systemd-run failed before creating a unit, do not spin forever.
             if let Some(exit_status) = status {
-                if !exit_status.success() && !cancelled && !timed_out && started.elapsed() > Duration::from_secs(2) {
+                if !exit_status.success()
+                    && !cancelled
+                    && !timed_out
+                    && started.elapsed() > Duration::from_secs(2)
+                {
                     if let Some((load, active)) = scope_state(&request.unit) {
                         if load == "not-found" || load.is_empty() {
                             return Err(format!(

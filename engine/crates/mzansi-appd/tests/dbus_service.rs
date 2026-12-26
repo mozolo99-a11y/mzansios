@@ -110,7 +110,7 @@ impl ScopeRunner for FakeRunner {
         };
         if joined.contains("uninstall.exe") {
             let prefix = home.join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo");
-            let _ = fs::remove_file(prefix.join("mzansi-demo.exe"));
+            let _ = fs::remove_file(prefix.join("mzansi-demo-app.exe"));
             return Ok(ScopeResult {
                 cancelled: false,
                 timed_out: false,
@@ -120,7 +120,9 @@ impl ScopeRunner for FakeRunner {
         }
         if joined.contains("msiexec") {
             touch(
-                &home.join(".wine/drive_c/users/alice/AppData/Local/MzansiDemoMsi/mzansi-msi-demo.exe"),
+                &home.join(
+                    ".wine/drive_c/users/alice/AppData/Local/MzansiDemoMsi/mzansi-msi-app.exe",
+                ),
                 b"MZ fake msi app",
             );
             return Ok(ScopeResult {
@@ -132,10 +134,11 @@ impl ScopeRunner for FakeRunner {
         }
         if joined.contains("/input/installer.exe") {
             let install = home.join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo");
-            touch(&install.join("mzansi-demo.exe"), b"MZ fake app");
+            touch(&install.join("mzansi-demo-app.exe"), b"MZ fake app");
             touch(&install.join("uninstall.exe"), b"MZ fake uninstaller");
             touch(&install.join("data/payload.txt"), b"payload");
-            let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/m4/dist/mzansi-demo.lnk");
+            let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../../fixtures/m4/dist/mzansi-demo.lnk");
             if let Ok(link) = fs::read(&fixture) {
                 touch(
                     &home.join(".wine/drive_c/users/alice/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Mzansi Demo/Mzansi Demo.lnk"),
@@ -174,7 +177,8 @@ struct TestEnv {
 
 impl TestEnv {
     fn new(name: &str) -> Self {
-        let base = std::env::temp_dir().join(format!("mzansi-appd-test-{name}-{}", std::process::id()));
+        let base =
+            std::env::temp_dir().join(format!("mzansi-appd-test-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         let home = base.join("home");
         fs::create_dir_all(home.join("Downloads")).unwrap();
@@ -189,7 +193,11 @@ impl TestEnv {
         )
         .unwrap();
         let compat = base.join("compat-db.json");
-        fs::write(&compat, br#"{"schema":1,"generated_at":"2026-12-26","entries":[]}"#).unwrap();
+        fs::write(
+            &compat,
+            br#"{"schema":1,"generated_at":"2026-12-26","entries":[]}"#,
+        )
+        .unwrap();
         let paths = AppPaths::for_home(&home, &runtime_root, &compat).unwrap();
         let fixture_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/m4/dist");
         let exe = home.join("Downloads/mzansi-demo-setup.exe");
@@ -213,7 +221,11 @@ impl Drop for TestEnv {
     }
 }
 
-fn call_string(proxy: &Proxy<'_>, method: &str, args: &(impl serde::Serialize + zbus::zvariant::DynamicType)) -> String {
+fn call_string(
+    proxy: &Proxy<'_>,
+    method: &str,
+    args: &(impl serde::Serialize + zbus::zvariant::DynamicType),
+) -> String {
     let reply = proxy.call_method(method, args).expect(method);
     reply.body().deserialize::<String>().expect("string reply")
 }
@@ -223,7 +235,10 @@ fn wait_job(proxy: &Proxy<'_>, id: &str) -> serde_json::Value {
     loop {
         let text = call_string(proxy, "JobStatus", &(id,));
         let job: serde_json::Value = serde_json::from_str(&text).unwrap();
-        if matches!(job["state"].as_str(), Some("succeeded" | "failed" | "cancelled")) {
+        if matches!(
+            job["state"].as_str(),
+            Some("succeeded" | "failed" | "cancelled")
+        ) {
             return job;
         }
         assert!(Instant::now() < deadline, "job {id} did not finish: {job}");
@@ -236,7 +251,12 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     let env = TestEnv::new("e2e");
     let bus = start_bus();
     let (tx, rx) = std::sync::mpsc::channel::<SignalEvent>();
-    let service = AppsService::with_runner(env.paths.clone(), Arc::clone(&env.runner) as Arc<dyn ScopeRunner>, tx).expect("service");
+    let service = AppsService::with_runner(
+        env.paths.clone(),
+        Arc::clone(&env.runner) as Arc<dyn ScopeRunner>,
+        tx,
+    )
+    .expect("service");
     let address = bus.address.clone();
     std::thread::spawn(move || {
         let _connection = zbus::blocking::connection::Builder::address(address.as_str())
@@ -248,10 +268,20 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
             std::thread::sleep(Duration::from_secs(60));
         }
     });
-    let connection = zbus::blocking::connection::Builder::address(bus.address.as_str()).unwrap().build().unwrap();
+    let connection = zbus::blocking::connection::Builder::address(bus.address.as_str())
+        .unwrap()
+        .build()
+        .unwrap();
     let mut ready = false;
     for _ in 0..50 {
-        if Proxy::new(&connection, "os.mzansi.Apps", "/os/mzansi/Apps", "os.mzansi.Apps1").is_ok() {
+        if Proxy::new(
+            &connection,
+            "os.mzansi.Apps",
+            "/os/mzansi/Apps",
+            "os.mzansi.Apps1",
+        )
+        .is_ok()
+        {
             if let Ok(reply) = connection.call_method(
                 Some("org.freedesktop.DBus"),
                 "/org/freedesktop/DBus",
@@ -268,7 +298,13 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
         std::thread::sleep(Duration::from_millis(50));
     }
     assert!(ready, "service did not claim os.mzansi.Apps");
-    let proxy = Proxy::new(&connection, "os.mzansi.Apps", "/os/mzansi/Apps", "os.mzansi.Apps1").unwrap();
+    let proxy = Proxy::new(
+        &connection,
+        "os.mzansi.Apps",
+        "/os/mzansi/Apps",
+        "os.mzansi.Apps1",
+    )
+    .unwrap();
 
     // Health and runtime catalogue.
     let reply = proxy.call_method("Health", &()).unwrap();
@@ -277,14 +313,23 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
         String::try_from(health.get("service").unwrap().try_clone().unwrap()).unwrap(),
         "mzansi-appd"
     );
-    assert_eq!(u32::try_from(health.get("applications").unwrap().try_clone().unwrap()).unwrap(), 0);
-    let runtimes: serde_json::Value = serde_json::from_str(&call_string(&proxy, "Runtimes", &())).unwrap();
+    assert_eq!(
+        u32::try_from(health.get("applications").unwrap().try_clone().unwrap()).unwrap(),
+        0
+    );
+    let runtimes: serde_json::Value =
+        serde_json::from_str(&call_string(&proxy, "Runtimes", &())).unwrap();
     assert_eq!(runtimes["default_runtime_id"], "wine-10.0-amd64");
     assert_eq!(runtimes["runtimes"][0]["compatible_with_host"], true);
     assert_eq!(runtimes["compatibility_database"]["entries"], 0);
 
     // Inspection is side-effect free and honest about signatures/compatibility.
-    let inspect: serde_json::Value = serde_json::from_str(&call_string(&proxy, "Inspect", &(env.exe.to_string_lossy().as_ref(),))).unwrap();
+    let inspect: serde_json::Value = serde_json::from_str(&call_string(
+        &proxy,
+        "Inspect",
+        &(env.exe.to_string_lossy().as_ref(),),
+    ))
+    .unwrap();
     assert_eq!(inspect["kind"], "exe");
     assert_eq!(inspect["architecture"], "x86");
     assert_eq!(inspect["signature"]["state"], "unsigned");
@@ -299,25 +344,50 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
 
     // Rejected without explicit consent for an unsigned installer; nothing is registered.
     let options = serde_json::json!({"allow_unsigned": false}).to_string();
-    let job_id = call_string(&proxy, "Install", &(env.exe.to_string_lossy().as_ref(), options.as_str()));
+    let job_id = call_string(
+        &proxy,
+        "Install",
+        &(env.exe.to_string_lossy().as_ref(), options.as_str()),
+    );
     let job = wait_job(&proxy, &job_id);
     assert_eq!(job["state"], "failed");
-    assert!(job["summary"].as_str().unwrap().to_ascii_lowercase().contains("consent"), "{job}");
-    assert!(job["detail"].as_str().unwrap().contains("allow_unsigned=true"), "{job}");
+    assert!(
+        job["summary"]
+            .as_str()
+            .unwrap()
+            .to_ascii_lowercase()
+            .contains("consent"),
+        "{job}"
+    );
+    assert!(
+        job["detail"]
+            .as_str()
+            .unwrap()
+            .contains("allow_unsigned=true"),
+        "{job}"
+    );
     assert!(call_string(&proxy, "ListApps", &()).contains("[]"));
-    assert!(!env.paths.apps_root.join("mzansi-639bc5b4935e").exists());
-    assert!(env.runner.calls.lock().unwrap().is_empty(), "no sandbox may start without consent");
+    assert!(!env.paths.apps_root.join("mzansi-e57544676cc4").exists());
+    assert!(
+        env.runner.calls.lock().unwrap().is_empty(),
+        "no sandbox may start without consent"
+    );
 
     // Explicit consent: install the EXE; discovery, registration and desktop files happen.
     let options = serde_json::json!({"allow_unsigned": true, "desktop_shortcut": true}).to_string();
-    let job_id = call_string(&proxy, "Install", &(env.exe.to_string_lossy().as_ref(), options.as_str()));
+    let job_id = call_string(
+        &proxy,
+        "Install",
+        &(env.exe.to_string_lossy().as_ref(), options.as_str()),
+    );
     let job = wait_job(&proxy, &job_id);
     assert_eq!(job["state"], "succeeded", "{job}");
     assert_eq!(job["progress"], 100);
-    let apps: Vec<serde_json::Value> = serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
+    let apps: Vec<serde_json::Value> =
+        serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
     assert_eq!(apps.len(), 1);
     let app = &apps[0];
-    assert_eq!(app["app_id"], "mzansi-639bc5b4935e");
+    assert_eq!(app["app_id"], "mzansi-e57544676cc4");
     assert_eq!(app["display_name"], "Mzansi Demo");
     assert_eq!(app["installer_type"], "exe");
     assert_eq!(app["architecture"], "x86");
@@ -325,7 +395,7 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     assert_eq!(app["network"], false);
     assert_eq!(
         app["executable"],
-        ".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo.exe"
+        ".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe"
     );
     assert_eq!(
         app["uninstaller"],
@@ -335,128 +405,261 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     let app_id = app["app_id"].as_str().unwrap().to_string();
     let desktop = env.paths.desktop_file(&app_id);
     let desktop_text = fs::read_to_string(&desktop).expect("desktop entry");
-    assert!(desktop_text.contains("Exec=mzansi-launch mzansi-639bc5b4935e %f"));
+    assert!(desktop_text.contains("Exec=mzansi-launch mzansi-e57544676cc4 %f"));
     assert!(desktop_text.contains("Name=Mzansi Demo"));
     let shortcut = env.paths.desktop_shortcut_file("Mzansi Demo");
     assert!(shortcut.is_file());
-    assert!(fs::read_to_string(&shortcut).unwrap().contains("Exec=mzansi-launch"));
-    assert!(env.paths.app_home(&app_id).join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo.exe").is_file());
+    assert!(
+        fs::read_to_string(&shortcut)
+            .unwrap()
+            .contains("Exec=mzansi-launch")
+    );
+    assert!(
+        env.paths
+            .app_home(&app_id)
+            .join(".wine/drive_c/users/alice/AppData/Local/MzansiDemo/mzansi-demo-app.exe")
+            .is_file()
+    );
 
     // Install the MSI fixture too; its product metadata names it.
-    let inspect_msi: serde_json::Value = serde_json::from_str(&call_string(&proxy, "Inspect", &(env.msi.to_string_lossy().as_ref(),))).unwrap();
+    let inspect_msi: serde_json::Value = serde_json::from_str(&call_string(
+        &proxy,
+        "Inspect",
+        &(env.msi.to_string_lossy().as_ref(),),
+    ))
+    .unwrap();
     assert_eq!(inspect_msi["kind"], "msi");
     assert_eq!(inspect_msi["metadata"]["product_name"], "Mzansi Demo MSI");
     let options = serde_json::json!({"allow_unsigned": true}).to_string();
-    let msi_job = call_string(&proxy, "Install", &(env.msi.to_string_lossy().as_ref(), options.as_str()));
+    let msi_job = call_string(
+        &proxy,
+        "Install",
+        &(env.msi.to_string_lossy().as_ref(), options.as_str()),
+    );
     let msi_result = wait_job(&proxy, &msi_job);
     assert_eq!(msi_result["state"], "succeeded", "{msi_result}");
-    let apps: Vec<serde_json::Value> = serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
+    let apps: Vec<serde_json::Value> =
+        serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
     assert_eq!(apps.len(), 2);
-    assert!(apps.iter().any(|app| app["display_name"] == "Mzansi Demo MSI" && app["installer_type"] == "msi"));
+    assert!(
+        apps.iter()
+            .any(|app| app["display_name"] == "Mzansi Demo MSI" && app["installer_type"] == "msi")
+    );
     // Sandbox argv for the EXE install: bwrap with unshared namespaces, network denied, no host home.
     let calls = env.runner.calls.lock().unwrap().clone();
     let installer_call = calls
         .iter()
-        .find(|call| call.argv.iter().any(|argument| argument == "/input/installer.exe"))
+        .find(|call| {
+            call.argv
+                .iter()
+                .any(|argument| argument == "/input/installer.exe")
+        })
         .expect("installer scope");
     assert_eq!(installer_call.argv[0], "/usr/bin/bwrap");
     assert!(installer_call.argv.contains(&"--unshare-all".to_string()));
     assert!(!installer_call.argv.contains(&"--share-net".to_string()));
-    assert!(!installer_call.argv.iter().any(|argument| argument == env.home.to_string_lossy().as_ref()));
-    assert!(!installer_call.argv.iter().any(|argument| argument.contains("dbus")));
-    assert!(installer_call.argv.windows(3).any(|window| window[0] == "--ro-bind" && window[2] == "/input/installer.exe"));
-    assert!(Path::new(&installer_call.unit).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("scope")));
+    assert!(
+        !installer_call
+            .argv
+            .iter()
+            .any(|argument| argument == env.home.to_string_lossy().as_ref())
+    );
+    assert!(
+        !installer_call
+            .argv
+            .iter()
+            .any(|argument| argument.contains("dbus"))
+    );
+    assert!(
+        installer_call
+            .argv
+            .windows(3)
+            .any(|window| window[0] == "--ro-bind" && window[2] == "/input/installer.exe")
+    );
+    assert!(
+        Path::new(&installer_call.unit)
+            .extension()
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("scope"))
+    );
 
     // Launch from the desktop entry path: mzansi-appd builds the sandbox and runs it.
     let launch_text = call_string(&proxy, "Launch", &(app_id.as_str(), ""));
     let launch: serde_json::Value = serde_json::from_str(&launch_text).unwrap();
-    assert_eq!(launch["unit"].as_str().unwrap(), format!("mzansi-run-{app_id}-4.scope"));
+    assert_eq!(
+        launch["unit"].as_str().unwrap(),
+        format!("mzansi-run-{app_id}-4.scope")
+    );
     let launch_job = wait_job(&proxy, launch["job_id"].as_str().unwrap());
     assert_eq!(launch_job["state"], "succeeded", "{launch_job}");
     let calls = env.runner.calls.lock().unwrap().clone();
     let launch_call = calls.last().unwrap();
     assert!(launch_call.argv.contains(&"--unshare-all".to_string()));
     assert!(!launch_call.argv.contains(&"--share-net".to_string()));
-    let separator = launch_call.argv.iter().position(|argument| argument == "--").unwrap();
+    let separator = launch_call
+        .argv
+        .iter()
+        .position(|argument| argument == "--")
+        .unwrap();
     assert_eq!(launch_call.argv[separator + 1], "/usr/bin/wine64");
-    assert!(launch_call.argv[separator + 2].starts_with("Z:\\home\\user\\.wine\\drive_c\\users\\alice\\AppData\\Local\\MzansiDemo\\"));
+    assert!(
+        launch_call.argv[separator + 2].starts_with(
+            "Z:\\home\\user\\.wine\\drive_c\\users\\alice\\AppData\\Local\\MzansiDemo\\"
+        )
+    );
 
     // Folder grant + file association argument; files outside grants are refused.
     let documents = env.home.join("Documents");
     let report = documents.join("report.txt");
     fs::write(&report, b"hello").unwrap();
-    proxy.call_method("GrantFolder", &(app_id.as_str(), documents.to_string_lossy().as_ref(), "Documents")).unwrap();
+    proxy
+        .call_method(
+            "GrantFolder",
+            &(
+                app_id.as_str(),
+                documents.to_string_lossy().as_ref(),
+                "Documents",
+            ),
+        )
+        .unwrap();
     let app_text = call_string(&proxy, "App", &(app_id.as_str(),));
     let app_json: serde_json::Value = serde_json::from_str(&app_text).unwrap();
     assert_eq!(app_json["grants"][0]["windows_dir"], "Documents");
-    let launch_text = call_string(&proxy, "Launch", &(app_id.as_str(), report.to_string_lossy().as_ref()));
+    let launch_text = call_string(
+        &proxy,
+        "Launch",
+        &(app_id.as_str(), report.to_string_lossy().as_ref()),
+    );
     let launch: serde_json::Value = serde_json::from_str(&launch_text).unwrap();
     let launch_job = wait_job(&proxy, launch["job_id"].as_str().unwrap());
     assert_eq!(launch_job["state"], "succeeded");
     let calls = env.runner.calls.lock().unwrap().clone();
     let launch_call = calls.last().unwrap();
-    let separator = launch_call.argv.iter().position(|argument| argument == "--").unwrap();
-    assert_eq!(launch_call.argv[separator + 3], "Z:\\home\\user\\Documents\\report.txt");
-    assert!(launch_call
+    let separator = launch_call
         .argv
-        .windows(3)
-        .any(|window| window[0] == "--bind" && window[1] == documents.to_string_lossy() && window[2] == "/home/user/Documents"));
+        .iter()
+        .position(|argument| argument == "--")
+        .unwrap();
+    assert_eq!(
+        launch_call.argv[separator + 3],
+        "Z:\\home\\user\\Documents\\report.txt"
+    );
+    assert!(
+        launch_call
+            .argv
+            .windows(3)
+            .any(|window| window[0] == "--bind"
+                && window[1] == documents.to_string_lossy()
+                && window[2] == "/home/user/Documents")
+    );
     // A file outside the granted folder is refused before any job is created.
     let secret = env.home.join("secret.txt");
     fs::write(&secret, b"secret").unwrap();
-    let refused = proxy.call_method("Launch", &(app_id.as_str(), secret.to_string_lossy().as_ref()));
+    let refused = proxy.call_method(
+        "Launch",
+        &(app_id.as_str(), secret.to_string_lossy().as_ref()),
+    );
     assert!(refused.is_err(), "launching an ungranted file must fail");
     // Granting the home directory itself is refused.
-    let refused = proxy.call_method("GrantFolder", &(app_id.as_str(), env.home.to_string_lossy().as_ref(), "Documents"));
+    let refused = proxy.call_method(
+        "GrantFolder",
+        &(
+            app_id.as_str(),
+            env.home.to_string_lossy().as_ref(),
+            "Documents",
+        ),
+    );
     assert!(refused.is_err(), "granting the home directory must fail");
     // Network is opt-in.
-    proxy.call_method("SetNetwork", &(app_id.as_str(), true)).unwrap();
+    proxy
+        .call_method("SetNetwork", &(app_id.as_str(), true))
+        .unwrap();
     let launch_text = call_string(&proxy, "Launch", &(app_id.as_str(), ""));
     let launch: serde_json::Value = serde_json::from_str(&launch_text).unwrap();
     let launch_job = wait_job(&proxy, launch["job_id"].as_str().unwrap());
     assert_eq!(launch_job["state"], "succeeded");
     let calls = env.runner.calls.lock().unwrap().clone();
-    assert!(calls.last().unwrap().argv.contains(&"--share-net".to_string()));
-    proxy.call_method("SetNetwork", &(app_id.as_str(), false)).unwrap();
+    assert!(
+        calls
+            .last()
+            .unwrap()
+            .argv
+            .contains(&"--share-net".to_string())
+    );
+    proxy
+        .call_method("SetNetwork", &(app_id.as_str(), false))
+        .unwrap();
 
     // Cancel a running installer: it is stopped and leaves no app, prefix or desktop file.
     let cancel_app_id = "mzansi-4e335d5e2f0b";
     let msi_bytes = fs::read(&env.msi).unwrap();
     let _ = (cancel_app_id, msi_bytes);
-    let options = serde_json::json!({"allow_unsigned": true, "installer_args": ["--slow-installer"]}).to_string();
+    let options =
+        serde_json::json!({"allow_unsigned": true, "installer_args": ["--slow-installer"]})
+            .to_string();
     // Use a copied EXE with a modified tail so its hash yields a distinct app id,
     // exercising cancellation on an install that has not registered anything yet.
     let cancel_installer = env.home.join("Downloads/cancel-me.exe");
     let mut data = fs::read(&env.exe).unwrap();
     data.extend_from_slice(b"mzansi-cancel-test");
     fs::write(&cancel_installer, &data).unwrap();
-    let cancel_job = call_string(&proxy, "Install", &(cancel_installer.to_string_lossy().as_ref(), options.as_str()));
+    let cancel_job = call_string(
+        &proxy,
+        "Install",
+        &(
+            cancel_installer.to_string_lossy().as_ref(),
+            options.as_str(),
+        ),
+    );
     // Wait until the installer scope is running (past wineboot).
     let deadline = Instant::now() + Duration::from_secs(10);
     loop {
-        let job: serde_json::Value = serde_json::from_str(&call_string(&proxy, "JobStatus", &(cancel_job.as_str(),))).unwrap();
+        let job: serde_json::Value =
+            serde_json::from_str(&call_string(&proxy, "JobStatus", &(cancel_job.as_str(),)))
+                .unwrap();
         if job["phase"] == "running installer" && job["unit"].is_string() {
             break;
         }
-        assert!(Instant::now() < deadline, "installer never reached running phase: {job}");
+        assert!(
+            Instant::now() < deadline,
+            "installer never reached running phase: {job}"
+        );
         std::thread::sleep(Duration::from_millis(25));
     }
-    let reply = proxy.call_method("Cancel", &(cancel_job.as_str(),)).unwrap();
+    let reply = proxy
+        .call_method("Cancel", &(cancel_job.as_str(),))
+        .unwrap();
     assert!(reply.body().deserialize::<bool>().unwrap());
     let cancelled = wait_job(&proxy, &cancel_job);
     assert_eq!(cancelled["state"], "cancelled", "{cancelled}");
     assert_eq!(cancelled["progress"], 42);
-    assert_eq!(call_string(&proxy, "ListApps", &()).matches("mzansi-4e335d5e2f0b").count(), 0);
-    let apps: Vec<serde_json::Value> = serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
+    assert_eq!(
+        call_string(&proxy, "ListApps", &())
+            .matches("mzansi-4e335d5e2f0b")
+            .count(),
+        0
+    );
+    let apps: Vec<serde_json::Value> =
+        serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
     assert_eq!(apps.len(), 2, "cancelled install must not register an app");
     // No staging directory remains.
     let staging = env.paths.apps_root.join(".staging");
-    let remaining = fs::read_dir(&staging).map(|entries| entries.count()).unwrap_or(0);
-    assert_eq!(remaining, 0, "staging directory must be cleaned after cancel");
+    let remaining = fs::read_dir(&staging)
+        .map(|entries| entries.count())
+        .unwrap_or(0);
+    assert_eq!(
+        remaining, 0,
+        "staging directory must be cleaned after cancel"
+    );
     // No prefix/home for the cancelled hash.
     for entry in fs::read_dir(&env.paths.apps_root).unwrap().flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
-        assert!(name == "registry.db" || name == ".jobs" || name == ".staging" || apps.iter().any(|app| app["app_id"] == name.as_str()), "unexpected leftover directory {name}");
+        assert!(
+            name == "registry.db"
+                || name == ".jobs"
+                || name == ".staging"
+                || apps.iter().any(|app| app["app_id"] == name.as_str()),
+            "unexpected leftover directory {name}"
+        );
     }
 
     // Uninstall via the vendor uninstaller, then the MSI app via explicit deletion.
@@ -467,14 +670,20 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     assert!(!env.paths.app_home(&app_id).exists());
     assert!(!env.paths.desktop_file(&app_id).exists());
     assert!(!env.paths.desktop_shortcut_file("Mzansi Demo").exists());
-    let apps: Vec<serde_json::Value> = serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
+    let apps: Vec<serde_json::Value> =
+        serde_json::from_str(&call_string(&proxy, "ListApps", &())).unwrap();
     assert_eq!(apps.len(), 1);
     let msi_app_id = apps[0]["app_id"].as_str().unwrap().to_string();
-    let uninstall_job = call_string(&proxy, "Uninstall", &(msi_app_id.as_str(), "{\"delete_only\":true}"));
+    let uninstall_job = call_string(
+        &proxy,
+        "Uninstall",
+        &(msi_app_id.as_str(), "{\"delete_only\":true}"),
+    );
     let uninstall_result = wait_job(&proxy, &uninstall_job);
     assert_eq!(uninstall_result["state"], "succeeded", "{uninstall_result}");
     assert!(call_string(&proxy, "ListApps", &()).contains("[]"));
-    let history: Vec<serde_json::Value> = serde_json::from_str(&call_string(&proxy, "InstallHistory", &())).unwrap();
+    let history: Vec<serde_json::Value> =
+        serde_json::from_str(&call_string(&proxy, "InstallHistory", &())).unwrap();
     assert!(history.iter().any(|record| record["state"] == "succeeded"));
     assert!(history.iter().any(|record| record["state"] == "failed"));
     assert!(history.iter().any(|record| record["state"] == "cancelled"));
@@ -484,6 +693,14 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
     while let Ok(event) = rx.try_recv() {
         events.push(event);
     }
-    assert!(events.iter().any(|event| matches!(event, SignalEvent::JobFinished { success: true, .. })));
-    assert!(events.iter().any(|event| matches!(event, SignalEvent::JobFinished { success: false, .. })));
+    assert!(
+        events
+            .iter()
+            .any(|event| matches!(event, SignalEvent::JobFinished { success: true, .. }))
+    );
+    assert!(
+        events
+            .iter()
+            .any(|event| matches!(event, SignalEvent::JobFinished { success: false, .. }))
+    );
 }

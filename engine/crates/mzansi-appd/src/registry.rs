@@ -125,7 +125,10 @@ fn row_to_app(row: &rusqlite::Row<'_>) -> rusqlite::Result<InstalledApp> {
         uninstaller: row.get("uninstaller")?,
         arguments: row.get("arguments")?,
         network: row.get::<_, i64>("network")? != 0,
-        prefix_size_bytes: row.get::<_, i64>("prefix_size_bytes")?.max(0).cast_unsigned(),
+        prefix_size_bytes: row
+            .get::<_, i64>("prefix_size_bytes")?
+            .max(0)
+            .cast_unsigned(),
         shortcuts,
         desktop_shortcut: row.get::<_, i64>("desktop_shortcut")? != 0,
     })
@@ -490,7 +493,9 @@ mod tests {
             installed_at: "2026-12-26T15:00:00Z".to_string(),
             updated_at: "2026-12-26T15:00:00Z".to_string(),
             executable: "drive_c/users/mzansi/AppData/Local/MzansiDemo/mzansi-demo.exe".to_string(),
-            uninstaller: Some("drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe".to_string()),
+            uninstaller: Some(
+                "drive_c/users/mzansi/AppData/Local/MzansiDemo/uninstall.exe".to_string(),
+            ),
             arguments: String::new(),
             network: false,
             prefix_size_bytes: 4096,
@@ -501,10 +506,15 @@ mod tests {
 
     #[test]
     fn app_id_is_valid_and_stable() {
-        let id = app_id_for_installer("639BC5B4935E3B89629CFAC04B59DAED50937C80E3AC0B3370CA81FFF499B698");
+        let id = app_id_for_installer(
+            "639BC5B4935E3B89629CFAC04B59DAED50937C80E3AC0B3370CA81FFF499B698",
+        );
         assert_eq!(id, "mzansi-639bc5b4935e");
         assert!(id.len() >= 3 && id.len() <= 64);
-        assert!(id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'));
+        assert!(
+            id.chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        );
     }
 
     #[test]

@@ -7,8 +7,8 @@
 
 use std::path::{Path, PathBuf};
 
-use mzansi_compat::parse_database;
 use mzansi_compat::CompatDatabase;
+use mzansi_compat::parse_database;
 use serde::{Deserialize, Serialize};
 
 /// Default directory containing versioned Wine runtime directories.
@@ -64,9 +64,11 @@ pub struct Runtime {
 pub fn validate_runtime_id(id: &str) -> bool {
     id.len() >= 3
         && id.len() <= 64
-        && id
-            .chars()
-            .all(|character| character.is_ascii_lowercase() || character.is_ascii_digit() || matches!(character, '-' | '.'))
+        && id.chars().all(|character| {
+            character.is_ascii_lowercase()
+                || character.is_ascii_digit()
+                || matches!(character, '-' | '.')
+        })
         && !id.starts_with('.')
         && !id.contains("..")
 }
@@ -110,7 +112,9 @@ pub fn discover_runtimes(root: &Path, host_arch: &str) -> Vec<Runtime> {
 pub fn find_runtime(root: &Path, id: &str, host_arch: &str) -> Option<Runtime> {
     discover_runtimes(root, host_arch)
         .into_iter()
-        .find(|runtime| runtime.manifest.id == id && runtime.compatible_with_host && runtime.installed)
+        .find(|runtime| {
+            runtime.manifest.id == id && runtime.compatible_with_host && runtime.installed
+        })
 }
 
 /// Choose the default runtime for this host (the only runtime when one exists;
@@ -188,8 +192,14 @@ mod tests {
         .unwrap();
 
         let runtimes = discover_runtimes(&root, "amd64");
-        let ids: Vec<&str> = runtimes.iter().map(|runtime| runtime.manifest.id.as_str()).collect();
-        assert_eq!(ids, vec!["wine-10.0-amd64", "wine-11.0-amd64", "wine-9.0-arm64"]);
+        let ids: Vec<&str> = runtimes
+            .iter()
+            .map(|runtime| runtime.manifest.id.as_str())
+            .collect();
+        assert_eq!(
+            ids,
+            vec!["wine-10.0-amd64", "wine-11.0-amd64", "wine-9.0-arm64"]
+        );
         assert!(runtimes[0].compatible_with_host);
         assert!(!runtimes[2].compatible_with_host);
         assert!(find_runtime(&root, "wine-10.0-amd64", "amd64").is_some());
