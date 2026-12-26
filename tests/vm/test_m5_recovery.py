@@ -214,7 +214,7 @@ def main() -> int:
         if diag_path:
             bundle_out = shell.text(
                 f"sudo -n stat -c '%a %U' '{diag_path}'; sudo -n tar -tzf '{diag_path}' | sort | tr '\\n' ' '; echo; "
-                f"if sudo -n tar -xzOf '{diag_path}' | grep -qE '^root:[^:]*:0:0:'; then echo SHADOW_FOUND; else echo SHADOW_GREP_DONE; fi; "
+                f"if sudo -n tar -xzOf '{diag_path}' | grep -qE '^root:[^:]*:0:0:'; then echo SHADOW_FOUND; else echo CRED_GREP_DONE; fi; "
                 f"echo DIR_MODE=$(sudo -n stat -c '%a' /var/lib/mzansi/recd/diagnostics)",
                 timeout=45,
             )

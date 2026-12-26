@@ -22,6 +22,8 @@ profile mzansi-recd /usr/libexec/mzansi/mzansi-recd flags=(attach_disconnected,m
   capability chown,
   capability fsetid,
   capability mknod,
+  # journalctl probes CAP_NET_ADMIN while preparing a local boot journal export.
+  capability net_admin,
 
   deny /etc/shadow r,
   deny /etc/gshadow r,
