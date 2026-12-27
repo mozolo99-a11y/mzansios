@@ -763,6 +763,19 @@ impl AppsService {
                 "grant folder must not overlap the Mzansi application data directory".to_string(),
             );
         }
+        // Never bind hidden configuration/credential directories (for example
+        // ~/.ssh, ~/.gnupg, ~/.config, ~/.local or ~/.password-store) into a
+        // Windows application sandbox.
+        let relative = canonical
+            .strip_prefix(&home_canonical)
+            .map_err(|_| "grant folder must be inside the user's home directory".to_string())?;
+        let hidden = relative.components().any(|component| match component {
+            Component::Normal(part) => part.to_str().is_none_or(|name| name.starts_with('.')),
+            _ => true,
+        });
+        if hidden {
+            return Err("grant folder must not be a hidden directory or inside one".to_string());
+        }
         Ok(canonical.to_string_lossy().into_owned())
     }
 

@@ -73,3 +73,12 @@ verified against the exact installed versions and copyright files during the G7 
 4. Review Qt, KDE, Ubuntu, "Mzansi OS" and any other names for trademark issues; ensure no endorsement is implied.
 5. Review every Flatpak remote, Wine runtime/component source, test application and font before inclusion.
 6. Obtain legal/compliance sign-off recorded in the G7 gate evidence.
+
+## 5. M7.1 audit status (2026-12-27)
+
+- Image audited: ISO `2c2105e2…` rootfs, **1,189 installed packages** (includes Mzansi runtime packages for engine, desktop apps, Wine runtime and Calamares).
+- `/usr/share/doc/<package>/copyright` exists for **1,174** installed packages (all Ubuntu packages).
+- The **15 packages without a copyright file are the Mzansi-built packages**: `mzansi-app-installer`, `mzansi-appd`, `mzansi-calamares`, `mzansi-cli`, `mzansi-explorer`, `mzansi-hwd`, `mzansi-pkgd`, `mzansi-recd`, `mzansi-recovery`, `mzansi-release`, `mzansi-secd`, `mzansi-settings`, `mzansi-start`, `mzansi-theme`, `mzansi-wine-runtime`.
+- The repository contains **no top-level `LICENSE` file**; project source/asset license D10 remains open. `engine/Cargo.toml` carries no license field.
+- SBOM license fields remain `NOASSERTION`; no package-by-package SPDX mapping or legal sign-off has been performed. Machine-readable baseline counts: `docs/testing/evidence/m7/security-checks.txt`.
+- Status: **G7 compliance criterion NOT met** (M7.4 work in progress).

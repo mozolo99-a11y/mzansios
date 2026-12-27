@@ -578,6 +578,23 @@ fn install_launch_isolate_and_uninstall_round_trip_over_dbus() {
         ),
     );
     assert!(refused.is_err(), "granting the home directory must fail");
+    // Hidden configuration/credential directories (and children) are refused.
+    for hidden in [".ssh", ".config", ".local/share/secret"] {
+        let hidden_dir = env.home.join(hidden);
+        fs::create_dir_all(&hidden_dir).unwrap();
+        let refused = proxy.call_method(
+            "GrantFolder",
+            &(
+                app_id.as_str(),
+                hidden_dir.to_string_lossy().as_ref(),
+                "Documents",
+            ),
+        );
+        assert!(
+            refused.is_err(),
+            "granting hidden directory {hidden} must fail"
+        );
+    }
     // Network is opt-in.
     proxy
         .call_method("SetNetwork", &(app_id.as_str(), true))

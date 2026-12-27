@@ -1,0 +1,54 @@
+{
+  "project": "Mzansi OS",
+  "slogan": "Our OS. Our Way.",
+  "version": "0.1.0",
+  "version_id": "0.1",
+  "edition": "Development",
+  "build_date_utc": "2026-12-26T23:53:35Z",
+  "architecture": "amd64",
+  "iso_filename": "Mzansi-OS-0.1.0-dev.20261226-amd64.iso",
+  "iso_size_bytes": 2357542912,
+  "iso_sha256": "d3b9f6eb60a37a2715f9d0346d9faf890fd6b34152f7d63c2598b2fe9f4c4e86",
+  "squashfs_sha256": "578bd11bef905afe69d159b2132d376b66f857630ede9807ee616ac666310d6b",
+  "source_commit": "7bbd5ba8e2b152b2d07a463e6e9e0c8c1516b122",
+  "ubuntu": {
+    "series": "resolute",
+    "snapshot": "20261224T000000Z",
+    "mirror": "https://snapshot.ubuntu.com/ubuntu/20261224T000000Z/",
+    "components": "main universe restricted multiverse"
+  },
+  "mzansi_repository": {
+    "suite": "mzansi-stable",
+    "component": "main",
+    "development_key_fingerprint": "5496BACCF592110D99E679BF2225A0688ABA8EA9",
+    "key_status": "NON-PRODUCTION development key; release artifacts are not signed with this key"
+  },
+  "packages": {
+    "count": 1188,
+    "manifest": "package-manifest.txt",
+    "sbom": "sbom.spdx.json",
+    "sbom_format": "SPDX-2.3 JSON (seed; license audit pending)"
+  },
+  "boot": {
+    "firmware": [
+      "UEFI Secure Boot via Canonical-signed shim and GRUB",
+      "BIOS El Torito GRUB"
+    ],
+    "live_layer": "casper",
+    "kernel": "vmlinuz-7.0.0-56-generic",
+    "initrd": "initrd.img-7.0.0-56-generic"
+  },
+  "tools": {
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)",
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)",
+    "cmake": "cmake version 4.2.3",
+    "mksquashfs": "mksquashfs version 4.7.5 (2026/03/01)",
+    "xorriso": "xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.",
+    "debootstrap": "debootstrap 1.0.142ubuntu2",
+    "qemu-system-x86_64": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)"
+  },
+  "notes": [
+    "Development image. Not a production release and not signed with a production key.",
+    "M1 scope: bootable foundation only; no installer, Mzansi applications, Rust services or EXE/MSI engine are included."
+  ]
+}

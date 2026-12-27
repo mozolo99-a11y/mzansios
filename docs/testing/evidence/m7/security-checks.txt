@@ -1,0 +1,64 @@
+Mzansi OS M7.1 security baseline checks - 2026-12-27T02:20:07Z
+Image rootfs: /home/mzansi/mzansi-build/m1/rootfs
+
+== AppArmor profile compile (apparmor_parser -Q, chroot)
+mzansi-hwd: OK
+mzansi-secd: OK
+mzansi-pkgd: OK
+mzansi-recd: OK
+
+== SUID/SGID files in image rootfs
+2755 root:shadow /usr/bin/chage
+2755 root:shadow /usr/bin/expiry
+2755 root:shadow /usr/sbin/pam_extrausers_chkpwd
+2755 root:shadow /usr/sbin/unix_chkpwd
+4754 root:messagebus /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+4755 root:root /usr/bin/chfn
+4755 root:root /usr/bin/chsh
+4755 root:root /usr/bin/fusermount3
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/pkexec
+4755 root:root /usr/bin/su
+4755 root:root /usr/bin/sudo.ws
+4755 root:root /usr/bin/umount
+4755 root:root /usr/sbin/mount.cifs
+count: 17
+None of the 17 SUID/SGID files is under Mzansi package paths (/usr/libexec/mzansi, /usr/bin/mzansi-*); all are standard Ubuntu base-OS paths (shadow/passwd, sudo, mount, pkexec, dbus helper, fusermount3, cifs).
+
+== World-writable non-sticky regular files/dirs outside tmp/dev/proc/sys/run
+(end of list)
+
+== Private key markers in Git-tracked files
+(end of list)
+
+== Development signing key home
+700 mzansi:mzansi /home/mzansi/.config/mzansi/dev-gnupg
+sec:u:4096:1:2225A0688ABA8EA9:1798236099:1829772099::u:::scSC:::+:::23::0:
+fpr:::::::::5496BACCF592110D99E679BF2225A0688ABA8EA9:
+uid:u::::1798236099::DA7E903C09E7A832FD9DE4B199129D75B2863078::Mzansi OS Development Archive (NON-PRODUCTION) <dev-archive@mzansi.invalid>::::::::::0:
+
+== Firewall defaults in image rootfs
+6:ENABLED=yes
+lrwxrwxrwx 1 root root 35 Dec 26 00:46 /home/mzansi/mzansi-build/m1/rootfs/etc/systemd/system/multi-user.target.wants/ufw.service -> /usr/lib/systemd/system/ufw.service
+
+== SBOM / license coverage
+installed packages: 1189
+with /usr/share/doc/<pkg>/copyright: 1174
+missing copyright: 15 ['mzansi-app-installer', 'mzansi-appd', 'mzansi-calamares', 'mzansi-cli', 'mzansi-explorer', 'mzansi-hwd', 'mzansi-pkgd', 'mzansi-recd', 'mzansi-recovery', 'mzansi-release', 'mzansi-secd', 'mzansi-settings', 'mzansi-start', 'mzansi-theme', 'mzansi-wine-runtime']
+ISO: 2c2105e256955ffbfeb0adeec0dfd6132ad8a1ef9ee12831f2a81727dcb08ada packages: 1189 source_commit: 87dfaa71cfdc
+
+== Vulnerability scanners available on builder
+debsecan: not installed
+trivy: not installed
+grype: not installed
+osv-scanner: not installed
+ubuntu-security-status: available
+pro: available
+cve-bin-tool: not installed
+
+== Installed target disk firewall state (last verified install)
+6:ENABLED=yes
+lrwxrwxrwx 1 root root 35 Dec 26 00:46 /mnt/tgtcheck/etc/systemd/system/multi-user.target.wants/ufw.service -> /usr/lib/systemd/system/ufw.service
