@@ -133,8 +133,11 @@ build_package() {
             ;;
         mzansi-engine)
             # The Rust workspace is copied next to the Debian packaging tree;
-            # debian/rules builds all crates and installs the four binary packages.
-            cp -a "${repo_root}/engine/." "${stage}/"
+            # debian/rules builds all crates and installs the binary packages.
+            # Never copy host build artefacts (engine/target can be many GiB
+            # and is unused because debian/rules sets CARGO_TARGET_DIR=build).
+            tar -C "${repo_root}/engine" --exclude=./target --exclude=./.cargo -cf - . \
+                | tar -C "${stage}" -xf -
             ;;
         mzansi-wine-runtime|mzansi-testpkg|mzansi-calamares)
             # Static packaging trees (debian/ + rootfs/ + optional data/) are copied as-is.
