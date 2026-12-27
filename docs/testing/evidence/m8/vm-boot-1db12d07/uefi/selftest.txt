@@ -1,0 +1,25 @@
+MZANSI_SELFTEST_BEGIN
+MZANSI_SELFTEST_INFO timestamp=2026-12-27T08:10:06Z kernel=7.0.0-56-generic
+MZANSI_SELFTEST_INFO os_release=PRETTY_NAME="Mzansi OS 0.1.0 (Development)"
+MZANSI_SELFTEST_INFO firmware=efi secure_boot=not-applicable
+[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=d8908882b1fc40759161fe690ddf19ff;user=root;hostname=mzansi-live;machineid=072a95eef2f54a8287bf83abb05b459f;bootid=222b80eb054c4a7891422d1d7e0a8057;pid=904;pidfdid=4575;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=179c66769a354bcd99a13485eff99b5a;type=service\P+q6E616D65\
+
+Mzansi OS 0.1.0 (Development) mzansi-live ttyS0
+mzansi-live login: MZANSI_SELFTEST_CHECK sddm=PASS active
+MZANSI_SELFTEST_CHECK plasmashell=PASS pid=1124
+MZANSI_SELFTEST_CHECK kwin_wayland=PASS pid=1027
+MZANSI_SELFTEST_INFO session_id=1 type=wayland state=active
+MZANSI_SELFTEST_CHECK session_type=PASS wayland
+MZANSI_SELFTEST_CHECK live_user=PASS uid=1000
+MZANSI_SELFTEST_CHECK network_manager=PASS active
+MZANSI_SELFTEST_INFO nm_state=connected
+MZANSI_SELFTEST_CHECK network_address=PASS enp0s1=10.0.2.15/24 
+MZANSI_SELFTEST_CHECK pipewire=PASS 
+MZANSI_SELFTEST_CHECK wireplumber=PASS 
+MZANSI_SELFTEST_CHECK sound_card=PASS /sys/class/sound/card0 
+MZANSI_SELFTEST_CHECK branding_os_release=PASS 
+MZANSI_SELFTEST_INFO boot_analyze=unavailable
+MZANSI_SELFTEST_INFO memory=total_mib=2896 used_mib=817 available_mib=2078
+MZANSI_SELFTEST_INFO failed_units=none
+MZANSI_SELFTEST_CHECK failed_units=PASS 
+MZANSI_SELFTEST_DONE status=PASS checks_failed=0

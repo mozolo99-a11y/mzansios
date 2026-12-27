@@ -1,7 +1,7 @@
 # M8 ARM64 Test Report (initial mechanics only)
 
 **Date:** 2026-12-27  
-**Status:** M8 has started at the project owner's direction with **emulation/cross-build mechanics, 13 ARM64 `.deb` packages (engine, theme and all six Qt/KF6 desktop apps) compiled inside an ARM64 chroot**. **G8 is NOT met.** G7 (and G4/G5/G6) remain unmet; a minimal ARM64 Ubuntu 26.04 rootfs exists on the x86_64 builder under qemu-user, but there is no ARM64 ISO, no ARM64 package repository, no booted ARM64 Mzansi system, no ARM64 desktop/installer/recovery runtime validation, and no physical ARM64 hardware. Nothing here is an ARM64 release or compatibility claim.
+**Status:** M8 has started at the project owner's direction with **emulation/cross-build mechanics, 13 ARM64 `.deb` packages (engine, theme and all six Qt/KF6 desktop apps) compiled inside an ARM64 chroot**, plus a PASS QEMU live-boot matrix on the rebuilt amd64 ISO `1db12d07…`. **G8 is NOT met.** G7 (and G4/G5/G6) remain unmet; a minimal ARM64 Ubuntu 26.04 rootfs exists on the x86_64 builder under qemu-user, but there is no ARM64 ISO, no ARM64 package repository, no booted ARM64 Mzansi system, no ARM64 desktop/installer/recovery runtime validation, and no physical ARM64 hardware. Nothing here is an ARM64 release or compatibility claim.
 
 ## 1. Environment prepared on the x86_64 WSL builder
 
@@ -88,8 +88,22 @@ After `mzansi-start` (section 2.5), the remaining desktop apps were compiled fro
 - `scripts/build/dev-repo.sh` previously copied the whole `engine/` directory including host build artefacts (`engine/target`, 3.4 GiB after local cargo tests); fixed to exclude `./target` and `./.cargo` when staging `mzansi-engine` (`3a4ebd3`).
 - Full native amd64 pipeline `run-m1-pipeline.sh --reuse-rootfs --install-packages` completed **exit 0** (759.3 s) with the modified `packaging/mzansi-engine/debian/rules` (normal cargo build path, `MZANSI_PREBUILT_RELEASE_DIR` unset) and rebuilt all Mzansi packages.
 - New ISO: `Mzansi-OS-0.1.0-dev.20261227-amd64.iso`, SHA-256 `1db12d078cb44abf11ae50da6a03c44838689bcad6643aa6a1319559b5026be2`, source commit `3a4ebd340e27918d975e1ea5cef89ac90e7aeec2`, 1,189 packages, 2,357,800,960 bytes; `verify_artifacts.py` exit 0.
-- **Caveat:** VM install/boot regression tests were verified on ISO `f90bbee6…`; they have **not** been re-run on `1db12d07…` yet. The new ISO is build-verified only.
+- **VM status:** QEMU live-boot matrix now passes on `1db12d07…` (section 2.8); full M6 install/boot and M5.1/M4/M3 VM regressions have **not** been re-run on `1db12d07…` yet (last full VM-verified ISO remains `f90bbee6…`).
 - Evidence: `docs/testing/evidence/m8/native-amd64-rebuild.txt`, `native-amd64-rebuild-verify.json`.
+
+### 2.8 QEMU VM boot matrix on the rebuilt ISO `1db12d07…` — PASS
+
+`tests/vm/run-m1-boot-tests.sh` booted the new ISO under QEMU/KVM (3 GiB RAM, 2 vCPU) in all three firmware modes; each run reached the live Plasma desktop and passed the in-VM self-test marker with zero failed checks:
+
+| Mode | Result | Boot/self-test time |
+| --- | --- | --- |
+| UEFI Secure Boot (`uefi-sb`) | **PASS** | 69.31 s |
+| UEFI without Secure Boot (`uefi`) | **PASS** | 65.69 s |
+| BIOS (`bios`) | **PASS** | 78.73 s |
+
+- UEFI Secure Boot screenshot shows the live Plasma Wayland desktop with the Proudly South African wallpaper, transparent official logo icons (Dolphin, Konsole, Mzansi Explorer, Mzansi Settings, Mzansi Start, System Settings) and the default taskbar.
+- Evidence: `docs/testing/evidence/m8/vm-boot-1db12d07/` (`boot-matrix.log`, per-mode `result.json`, `selftest.txt`, `screenshot.png`).
+- Still pending on `1db12d07…`: M6.2 Calamares install + installed-system boot replay and M5.1/M4/M3 live regression suites (previous full pass on `f90bbee6…`).
 
 ## 3. What is NOT done (G8 gaps)
 

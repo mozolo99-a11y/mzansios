@@ -1,0 +1,28 @@
+{
+  "mode": "bios",
+  "accel": "kvm",
+  "iso": "/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261227-amd64.iso",
+  "iso_name": "Mzansi-OS-0.1.0-dev.20261227-amd64.iso",
+  "started_utc": "2026-12-27T08:11:58.803702+00:00",
+  "duration_seconds": 78.73,
+  "status": "PASS",
+  "reason": "selftest status=PASS checks_failed=0",
+  "checks": {
+    "sddm": "PASS",
+    "plasmashell": "PASS",
+    "kwin_wayland": "PASS",
+    "session_type": "PASS",
+    "live_user": "PASS",
+    "network_manager": "PASS",
+    "network_address": "PASS",
+    "pipewire": "PASS",
+    "wireplumber": "PASS",
+    "sound_card": "PASS",
+    "branding_os_release": "PASS",
+    "failed_units": "PASS"
+  },
+  "qemu_returncode": 0,
+  "screenshot": "/home/mzansi/mzansi-build/m8-vm-boot/bios/screenshot.png",
+  "serial_log": "/home/mzansi/mzansi-build/m8-vm-boot/bios/serial.log",
+  "qemu_log": "/home/mzansi/mzansi-build/m8-vm-boot/bios/qemu.log"
+}
