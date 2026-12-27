@@ -1,0 +1,52 @@
+Mzansi OS ARM64 rootfs & first arm64 package builds - 2026-12-27T06:27:09Z
+host: x86_64
+--- arm64 rootfs created by debootstrap --arch=arm64 --foreign --variant=minbase --components=main,universe resolute http://ports.ubuntu.com/ubuntu-ports
+chroot uname -m: aarch64
+chroot dpkg --print-architecture: arm64
+os-release: PRETTY_NAME="Ubuntu 26.04 LTS"
+os-release: NAME="Ubuntu"
+os-release: VERSION_ID="26.04"
+os-release: VERSION="26.04 (Resolute Raccoon)"
+rootfs size: 927M
+chroot build tools: debhelper 13.31ubuntu1 dpkg-dev 1.23.7ubuntu1
+
+--- arm64 packages built inside the ARM64 chroot
+2877512 bytes  sha256=e3b1f69d70465ed0c7fd70a8019a7a03b781c912f88b328216f8b2c779ad2959  mzansi-appd_0.1.0_arm64.deb
+    Package: mzansi-appd
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus-user-session, bubblewrap, systemd
+985778 bytes  sha256=cabf4fb70ce37474097c0ef1e1f9b4af4070585ff8f681d81fbc88e738874978  mzansi-cli_0.1.0_arm64.deb
+    Package: mzansi-cli
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus
+1118730 bytes  sha256=fcce08265aa9e969f012a44484a799c46af7a8921d49a4caa2fb1465eaf52948  mzansi-hwd_0.1.0_arm64.deb
+    Package: mzansi-hwd
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus
+1206112 bytes  sha256=46347540f3abf243d11d4c6bb255ec10fed44583c9c68411b01b96bd5ebb72d6  mzansi-pkgd_0.1.0_arm64.deb
+    Package: mzansi-pkgd
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus, polkitd, apt
+1563962 bytes  sha256=05ac8d483f5e8bd5df97fad10ccaa5c865c87f9677a657a1a51e44951f4cf57a  mzansi-recd_0.1.0_arm64.deb
+    Package: mzansi-recd
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus, polkitd, btrfs-progs, restic, tar
+1127844 bytes  sha256=9a410cd2908c3dadca078d2326e387d58a5d59dc500bd752ef40827ce7b5981d  mzansi-secd_0.1.0_arm64.deb
+    Package: mzansi-secd
+    Version: 0.1.0
+    Architecture: arm64
+    Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), dbus, polkitd, ufw
+7224262 bytes  sha256=99645ade966650fafb0da6ebde33228f79348836968208826e89cbdf988b30ea  mzansi-theme_0.1.0_all.deb
+    Package: mzansi-theme
+    Version: 0.1.0
+    Architecture: all
+    Depends: fonts-dejavu-core
+
+--- mzansi CLI from arm64 deb executed inside ARM64 chroot
+mzansi --version: mzansi 0.1.0
+uname inside same chroot: aarch64

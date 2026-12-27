@@ -1,0 +1,179 @@
+dpkg-buildpackage: info: source package mzansi-engine
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture arm64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-engine'
+rm -rf build .cargo/config.toml
+dh_auto_clean
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-engine'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-engine'
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-engine'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-engine'
+# MZANSI_PREBUILT_RELEASE_DIR allows a cross-architecture build where the
+# Rust workspace was compiled for the target architecture on the host
+# (for example aarch64-unknown-linux-gnu) and only packaging runs in the
+# target chroot. Normal builds leave it unset and compile from source.
+if [ -n "/tmp/prebuilt-engine" ]; then \
+	rm -rf build/release; \
+	mkdir -p build/release; \
+	cp -a "/tmp/prebuilt-engine"/. build/release/; \
+else \
+	if [ -d vendor ]; then \
+		mkdir -p .cargo; \
+		printf '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "vendor"\n' > .cargo/config.toml; \
+	fi; \
+	cargo build --release --locked --workspace; \
+fi
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-engine'
+   debian/rules override_dh_auto_test
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-engine'
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-engine'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-engine'
+# mzansi-hwd
+install -d debian/mzansi-hwd/usr/libexec/mzansi debian/mzansi-hwd/usr/lib/systemd/system \
+	debian/mzansi-hwd/usr/share/dbus-1/system.d debian/mzansi-hwd/usr/share/dbus-1/system-services \
+	debian/mzansi-hwd/etc/apparmor.d
+install -m 0755 build/release/mzansi-hwd debian/mzansi-hwd/usr/libexec/mzansi/mzansi-hwd
+install -m 0644 units/mzansi-hwd.service debian/mzansi-hwd/usr/lib/systemd/system/
+install -m 0644 units/mzansi-apparmor.service debian/mzansi-hwd/usr/lib/systemd/system/
+install -m 0644 dbus/os.mzansi.Hardware.conf debian/mzansi-hwd/usr/share/dbus-1/system.d/
+install -m 0644 dbus-services/os.mzansi.Hardware.service debian/mzansi-hwd/usr/share/dbus-1/system-services/
+install -m 0644 apparmor/mzansi-hwd debian/mzansi-hwd/etc/apparmor.d/mzansi-hwd
+# mzansi-secd
+install -d debian/mzansi-secd/usr/libexec/mzansi debian/mzansi-secd/usr/lib/systemd/system \
+	debian/mzansi-secd/usr/share/dbus-1/system.d debian/mzansi-secd/usr/share/dbus-1/system-services \
+	debian/mzansi-secd/usr/share/polkit-1/actions debian/mzansi-secd/etc/apparmor.d
+install -m 0755 build/release/mzansi-secd debian/mzansi-secd/usr/libexec/mzansi/mzansi-secd
+install -m 0644 units/mzansi-secd.service debian/mzansi-secd/usr/lib/systemd/system/
+install -m 0644 dbus/os.mzansi.Security.conf debian/mzansi-secd/usr/share/dbus-1/system.d/
+install -m 0644 dbus-services/os.mzansi.Security.service debian/mzansi-secd/usr/share/dbus-1/system-services/
+install -m 0644 polkit/os.mzansi.secd.policy debian/mzansi-secd/usr/share/polkit-1/actions/
+install -m 0644 apparmor/mzansi-secd debian/mzansi-secd/etc/apparmor.d/mzansi-secd
+# mzansi-pkgd
+install -d debian/mzansi-pkgd/usr/libexec/mzansi debian/mzansi-pkgd/usr/lib/systemd/system \
+	debian/mzansi-pkgd/usr/share/dbus-1/system.d debian/mzansi-pkgd/usr/share/dbus-1/system-services \
+	debian/mzansi-pkgd/usr/share/polkit-1/actions debian/mzansi-pkgd/etc/apparmor.d
+install -m 0755 build/release/mzansi-pkgd debian/mzansi-pkgd/usr/libexec/mzansi/mzansi-pkgd
+install -m 0644 units/mzansi-pkgd.service debian/mzansi-pkgd/usr/lib/systemd/system/
+install -m 0644 units/mzansi-repo-lists.service debian/mzansi-pkgd/usr/lib/systemd/system/
+install -d debian/mzansi-pkgd/usr/lib/mzansi
+install -m 0644 mzansi-repo.list debian/mzansi-pkgd/usr/lib/mzansi/repo.list
+install -m 0644 dbus/os.mzansi.Packages.conf debian/mzansi-pkgd/usr/share/dbus-1/system.d/
+install -m 0644 dbus-services/os.mzansi.Packages.service debian/mzansi-pkgd/usr/share/dbus-1/system-services/
+install -m 0644 polkit/os.mzansi.pkgd.policy debian/mzansi-pkgd/usr/share/polkit-1/actions/
+install -m 0644 apparmor/mzansi-pkgd debian/mzansi-pkgd/etc/apparmor.d/mzansi-pkgd
+# mzansi-cli
+install -d debian/mzansi-cli/usr/bin debian/mzansi-cli/usr/share/doc/mzansi-cli
+install -m 0755 build/release/mzansi debian/mzansi-cli/usr/bin/mzansi
+printf '%s\n' 'mzansi is the command line client for the Mzansi OS system services.' 'See docs/developer/M3_SERVICES.md in the source tree for the API and commands.' > debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+chmod 0644 debian/mzansi-cli/usr/share/doc/mzansi-cli/README.Debian
+# mzansi-recd (system recovery service and CLI)
+install -d debian/mzansi-recd/usr/libexec/mzansi debian/mzansi-recd/usr/bin \
+	debian/mzansi-recd/usr/lib/systemd/system debian/mzansi-recd/usr/share/dbus-1/system.d \
+	debian/mzansi-recd/usr/share/dbus-1/system-services debian/mzansi-recd/usr/share/polkit-1/actions \
+	debian/mzansi-recd/etc/apparmor.d
+install -m 0755 build/release/mzansi-recd debian/mzansi-recd/usr/libexec/mzansi/mzansi-recd
+install -m 0755 build/release/mzansi-recovery debian/mzansi-recd/usr/bin/mzansi-recovery
+install -m 0644 units/mzansi-recd.service debian/mzansi-recd/usr/lib/systemd/system/
+install -m 0644 dbus/os.mzansi.Recovery.conf debian/mzansi-recd/usr/share/dbus-1/system.d/
+install -m 0644 dbus-services/os.mzansi.Recovery.service debian/mzansi-recd/usr/share/dbus-1/system-services/
+install -m 0644 polkit/os.mzansi.recd.policy debian/mzansi-recd/usr/share/polkit-1/actions/
+install -m 0644 apparmor/mzansi-recd debian/mzansi-recd/etc/apparmor.d/mzansi-recd
+# mzansi-appd (per-user session service, launcher and CLI)
+install -d debian/mzansi-appd/usr/libexec/mzansi debian/mzansi-appd/usr/bin \
+	debian/mzansi-appd/usr/lib/systemd/user debian/mzansi-appd/usr/share/dbus-1/services \
+	debian/mzansi-appd/usr/share/doc/mzansi-appd
+install -m 0755 build/release/mzansi-appd debian/mzansi-appd/usr/libexec/mzansi/mzansi-appd
+install -m 0755 build/release/mzansi-launch debian/mzansi-appd/usr/bin/mzansi-launch
+install -m 0755 build/release/mzansi-apps debian/mzansi-appd/usr/bin/mzansi-apps
+install -m 0644 units/mzansi-appd.user.service debian/mzansi-appd/usr/lib/systemd/user/mzansi-appd.service
+install -m 0644 dbus-services/os.mzansi.Apps.service debian/mzansi-appd/usr/share/dbus-1/services/os.mzansi.Apps.service
+printf '%s\n' 'mzansi-appd is the per-user Windows application service (session bus os.mzansi.Apps).' 'mzansi-apps is its command line client and mzansi-launch is used by generated desktop shortcuts.' 'See docs/developer/M4_APPS.md in the source tree for details.' > debian/mzansi-appd/usr/share/doc/mzansi-appd/README.Debian
+chmod 0644 debian/mzansi-appd/usr/share/doc/mzansi-appd/README.Debian
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-engine'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installsystemd
+   dh_installsystemduser
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+dwz: debian/mzansi-hwd/usr/libexec/mzansi/mzansi-hwd: .debug_info section not present
+dwz: debian/mzansi-pkgd/usr/libexec/mzansi/mzansi-pkgd: .debug_info section not present
+dwz: debian/mzansi-cli/usr/bin/mzansi: .debug_info section not present
+dwz: debian/mzansi-recd/usr/bin/mzansi-recovery: .debug_info section not present
+dwz: debian/mzansi-recd/usr/libexec/mzansi/mzansi-recd: .debug_info section not present
+dwz: dwz: Too few files for multifile optimization
+debian/mzansi-secd/usr/libexec/mzansi/mzansi-secd: .debug_info section not present
+dh_dwz: warning: No dwz multifile created, but not explicitly requested either so ignoring it.
+dh_dwz: warning: Common issues include no debug information at all (missing -g) and
+dh_dwz: warning: compressed debug information (#931891).
+dwz: debian/mzansi-appd/usr/bin/mzansi-apps: .debug_info section not present
+dwz: debian/mzansi-appd/usr/bin/mzansi-launch: .debug_info section not present
+dwz: debian/mzansi-appd/usr/libexec/mzansi/mzansi-appd: .debug_info section not present
+dwz: Too few files for multifile optimization
+dh_dwz: warning: No dwz multifile created, but not explicitly requested either so ignoring it.
+dh_dwz: warning: Common issues include no debug information at all (missing -g) and
+dh_dwz: warning: compressed debug information (#931891).
+   dh_strip -a
+6ac71a623e12af24f356c23daf10fb2a0c586af5
+eea3bd5caae13f0dd9eae06c1ac5c57efcaf2b56
+78ba9f33d4cf61a16db359d6a62c29d2228a9a53
+7757446d0b656a271fa9197b0a46db4ee66bfd64
+8edac76da11a772838ddac7a38fc989e84d1a966
+99a1778acb8a9bb18f465c5d5dd5950db17042f1
+41d973ea226ac9889e13a0362020628793752e97
+4c3a9c57463016211aaefb66f4a579fe2bb8036c
+bd135001dd763b229fd1fd7b8f0025d9f9392af5
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 from: /lib/ld-linux-aarch64.so.1
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 to: /lib/ld-linux-aarch64.so.1.usr-is-merged
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-hwd' in '../mzansi-hwd_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-cli' in '../mzansi-cli_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-secd-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-secd/mzansi-secd-dbgsym_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-recd-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-recd/mzansi-recd-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-secd-dbgsym_0.1.0_arm64.deb to mzansi-secd-dbgsym_0.1.0_arm64.ddeb
+dpkg-deb: building package 'mzansi-pkgd' in '../mzansi-pkgd_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-cli-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-cli/mzansi-cli-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-recd-dbgsym_0.1.0_arm64.deb to mzansi-recd-dbgsym_0.1.0_arm64.ddeb
+dpkg-deb: building package 'mzansi-appd' in '../mzansi-appd_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-hwd-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-hwd/mzansi-hwd-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-cli-dbgsym_0.1.0_arm64.deb to mzansi-cli-dbgsym_0.1.0_arm64.ddeb
+dpkg-deb: building package 'mzansi-recd' in '../mzansi-recd_0.1.0_arm64.deb'.
+	Renaming mzansi-hwd-dbgsym_0.1.0_arm64.deb to mzansi-hwd-dbgsym_0.1.0_arm64.ddeb
+dpkg-deb: building package 'mzansi-secd' in '../mzansi-secd_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-pkgd-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-pkgd/mzansi-pkgd-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-pkgd-dbgsym_0.1.0_arm64.deb to mzansi-pkgd-dbgsym_0.1.0_arm64.ddeb
+dpkg-deb: building package 'mzansi-appd-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-appd/mzansi-appd-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-appd-dbgsym_0.1.0_arm64.deb to mzansi-appd-dbgsym_0.1.0_arm64.ddeb
+ dpkg-genbuildinfo --build=binary -O../mzansi-engine_0.1.0_arm64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-engine_0.1.0_arm64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)

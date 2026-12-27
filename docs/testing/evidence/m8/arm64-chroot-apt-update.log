@@ -1,0 +1,5 @@
+Hit:1 http://ports.ubuntu.com/ubuntu-ports resolute InRelease
+Get:2 http://ports.ubuntu.com/ubuntu-ports resolute/main Translation-en [524 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports resolute/universe Translation-en [6329 kB]
+Fetched 6853 kB in 16s (418 kB/s)
+Reading package lists...

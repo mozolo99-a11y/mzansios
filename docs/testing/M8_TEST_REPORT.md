@@ -1,7 +1,7 @@
 # M8 ARM64 Test Report (initial mechanics only)
 
 **Date:** 2026-12-27  
-**Status:** M8 has started at the project owner's direction with **emulation/cross-build mechanics only**. **G8 is NOT met.** G7 (and G4/G5/G6) remain unmet, no ARM64 rootfs/ISO/package set exists, no ARM64 desktop or installer has been booted, and no physical ARM64 hardware has been validated. Nothing here is an ARM64 release or compatibility claim.
+**Status:** M8 has started at the project owner's direction with **emulation/cross-build mechanics and first ARM64 .deb packages only**. **G8 is NOT met.** G7 (and G4/G5/G6) remain unmet; a minimal ARM64 Ubuntu 26.04 rootfs exists on the x86_64 builder under qemu-user and first arm64 engine + theme packages were built, but there is no ARM64 ISO, no booted ARM64 Mzansi system, no ARM64 desktop/installer/recovery validation, and no physical ARM64 hardware. Nothing here is an ARM64 release or compatibility claim.
 
 ## 1. Environment prepared on the x86_64 WSL builder
 
@@ -42,11 +42,25 @@ Command (host x86_64, target `aarch64-unknown-linux-gnu`, linker `aarch64-linux-
 - This only proves the AAVMF/EDK2 firmware runs under TCG emulation. There is **no Mzansi OS ARM64 ISO or rootfs to boot**.
 - Evidence: `docs/testing/evidence/m8/aavmf-qemu-virt-serial.txt`.
 
+### 2.4 ARM64 rootfs bootstrap and first ARM64 packages (qemu-user chroot) — PASS (mechanics)
+
+- `debootstrap --arch=arm64 --foreign --variant=minbase --components=main,universe resolute /home/mzansi/mzansi-build/m8/rootfs http://ports.ubuntu.com/ubuntu-ports` → exit 0; second stage run inside the rootfs with the static `qemu-aarch64` binary copied to `/usr/bin/qemu-aarch64` (binfmt interpreter resolves inside the chroot) → `Base system installed successfully.`
+- Verified inside chroot: `uname -m` → `aarch64`; `dpkg --print-architecture` → `arm64`; `/etc/os-release` → Ubuntu 26.04 LTS; rootfs ≈ 235 MiB before tooling.
+- Installed `debhelper` 13.31 + `dpkg-dev` in the ARM64 chroot via `apt-get` from `ports.ubuntu.com` under qemu-user (exit 0) to run packaging there.
+- **`mzansi-engine` for arm64:** the cross-built aarch64 release binaries were packaged inside the ARM64 chroot (`dpkg-buildpackage -us -uc -b -d`, using the opt-in `MZANSI_PREBUILT_RELEASE_DIR` path added to `packaging/mzansi-engine/debian/rules`; `-d` used because cargo/rustc/gcc are not installed in the ARM64 rootfs) → **exit 0**, six packages built:
+  - `mzansi-hwd_0.1.0_arm64.deb`, `mzansi-secd_0.1.0_arm64.deb`, `mzansi-pkgd_0.1.0_arm64.deb`, `mzansi-cli_0.1.0_arm64.deb`, `mzansi-appd_0.1.0_arm64.deb`, `mzansi-recd_0.1.0_arm64.deb`.
+  - Control metadata reports `Architecture: arm64` and arm64-computed shared-library dependencies (e.g. `libc6 (>= 2.39), libgcc-s1 (>= 4.2)`).
+  - Extracted payload ELFs are `ELF 64-bit LSB pie executable, ARM aarch64`.
+  - `/usr/bin/mzansi` extracted from `mzansi-cli_0.1.0_arm64.deb` executed inside the ARM64 chroot prints `mzansi 0.1.0` (`uname -m` → `aarch64` in the same chroot).
+- **`mzansi-theme` for arm64 build environment:** staged with host-rendered branding and built inside the ARM64 chroot → `mzansi-theme_0.1.0_all.deb` (Architecture: all, Depends: fonts-dejavu-core).
+- **Caveats:** this is cross-compiled binaries packaged by ARM64 dpkg/debhelper under qemu-user emulation, **not** a native ARM64 Rust compile and not an installed/booted ARM64 system. `mzansi-appd` has no ARM64 Wine runtime; the other desktop Qt/KF6 apps are not built for ARM64 yet; no ARM64 repository/ISO/signatures exist. Normal `debian/rules` builds without `MZANSI_PREBUILT_RELEASE_DIR` still call `cargo build` as before (non-prebuilt branch confirmed by the expected `cargo: not found` inside the toolchain-less ARM64 chroot; native amd64 rebuild still required to re-verify packaging in the next ISO).
+- Evidence: `docs/testing/evidence/m8/arm64-debootstrap.log`, `arm64-debootstrap-stage2.log`, `arm64-chroot-apt-*.log`, `arm64-engine-build.log`, `arm64-theme-build.log`, `arm64-first-packages.txt`, `mzansi-engine_0.1.0_arm64.{changes,buildinfo}`, `mzansi-theme_0.1.0_arm64.{changes,buildinfo}`. Built `.deb` files remain under `/home/mzansi/mzansi-build/m8/rootfs/tmp/mzansi-build/` on the builder (SHA-256 recorded in `arm64-first-packages.txt`).
+
 ## 3. What is NOT done (G8 gaps)
 
 | WP | State | Missing |
 | --- | --- | --- |
-| M8.1 ARM64 build environment | Partially prepared | Host is x86_64 with cross-tools/qemu-user; needs an ARM64 sysroot/rootfs (debootstrap `arm64` from ports.ubuntu.com or ARM64 builder), ARM64 package builds for Qt/KF6 C++ apps and packaging, signed ARM64 local repo, clean build records |
+| M8.1 ARM64 build environment | Partially prepared | Host is x86_64 with cross-tools/qemu-user; ARM64 Ubuntu 26.04 rootfs bootstrapped via debootstrap + qemu-user chroot; first six `mzansi-engine` arm64 debs and `mzansi-theme` built inside the ARM64 chroot from cross-built binaries. Still missing: native ARM64 Rust toolchain/build (or accepted cross-build documentation), ARM64 builds for the Qt/KF6 C++ apps, signed ARM64 local repo, clean build records |
 | M8.2 Generic UEFI ARM64 image | Not started | No ARM64 rootfs/ISO, boot chain (`EFI/BOOT/BOOTAA64.EFI`/GRUB aa64/AAVMF Secure Boot), installer/recovery for arm64, QEMU `virt` boot |
 | M8.3 Hardware enablement | Blocked | No ARM64 hardware; no device profiles, firmware policy, physical boot/storage/GPU/Wi-Fi/BT/audio/USB/suspend validation |
 | M8.4 Full feature validation on ARM64 | Not started | No ARM64 desktop/Start/Settings/Explorer/App Installer, engine services live, installer/recovery/update tests |

@@ -10,11 +10,21 @@ override_dh_auto_configure:
 	@true
 
 override_dh_auto_build:
-	if [ -d vendor ]; then \
-		mkdir -p .cargo; \
-		printf '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "vendor"\n' > .cargo/config.toml; \
+	# MZANSI_PREBUILT_RELEASE_DIR allows a cross-architecture build where the
+	# Rust workspace was compiled for the target architecture on the host
+	# (for example aarch64-unknown-linux-gnu) and only packaging runs in the
+	# target chroot. Normal builds leave it unset and compile from source.
+	if [ -n "$(MZANSI_PREBUILT_RELEASE_DIR)" ]; then \
+		rm -rf build/release; \
+		mkdir -p build/release; \
+		cp -a "$(MZANSI_PREBUILT_RELEASE_DIR)"/. build/release/; \
+	else \
+		if [ -d vendor ]; then \
+			mkdir -p .cargo; \
+			printf '[source.crates-io]\nreplace-with = "vendored-sources"\n\n[source.vendored-sources]\ndirectory = "vendor"\n' > .cargo/config.toml; \
+		fi; \
+		cargo build --release --locked --workspace; \
 	fi
-	cargo build --release --locked --workspace
 
 override_dh_auto_test:
 	@true

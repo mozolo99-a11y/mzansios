@@ -1,0 +1,39 @@
+dpkg-buildpackage: info: source package mzansi-theme
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture arm64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-theme'
+install -d debian/mzansi-theme
+cp -a rootfs/. debian/mzansi-theme/
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-theme'
+   dh_installdocs
+   dh_installchangelogs
+   dh_icons
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-theme' in '../mzansi-theme_0.1.0_all.deb'.
+ dpkg-genbuildinfo --build=binary -O../mzansi-theme_0.1.0_arm64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-theme_0.1.0_arm64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
