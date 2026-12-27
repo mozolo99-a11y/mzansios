@@ -1,0 +1,26 @@
+info: syncing channel updates for 1.93.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-02-12 for version 1.93.1 (01f6ddf75 2026-02-11)
+info: downloading 2 components
+rustc: rustc 1.93.1 (01f6ddf75 2026-02-11) cargo: cargo 1.93.1 (083ac5135 2025-12-15)
+=== release build for aarch64-unknown-linux-gnu ===
+build_exit=0
+   Compiling mzansi-cli v0.1.0 (/mnt/c/MzOS/Mzansi OS/engine/crates/mzansi-cli)
+   Compiling rusqlite v0.37.0
+   Compiling mzansi-appd v0.1.0 (/mnt/c/MzOS/Mzansi OS/engine/crates/mzansi-appd)
+    Finished `release` profile [optimized] target(s) in 4m 15s
+=== built aarch64 ELF binaries ===
+mzansi
+mzansi-appd
+mzansi-apps
+mzansi-hwd
+mzansi-launch
+mzansi-pkgd
+mzansi-recd
+mzansi-recovery
+mzansi-secd
+=== test binaries build ===
+testbuild_exit=0
+  Executable unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_secd-e62ded296fb2eef1)
+  Executable tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-fdc826c6a6e0f2d5)
+  Executable unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_winpe-dc7614dcc6e75a5e)
+  Executable tests/real_fixtures.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_fixtures-58cdc50aca4121f8)

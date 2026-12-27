@@ -1,0 +1,386 @@
+   Compiling mzansi-appd v0.1.0 (/mnt/c/MzOS/Mzansi OS/engine/crates/mzansi-appd)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 37.89s
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_appd-07f53ddfdf696f94)
+
+running 9 tests
+test registry::tests::app_id_is_valid_and_stable ... ok
+test discovery::tests::empty_or_missing_prefix_is_reported_honestly ... ok
+test runtime::tests::missing_compat_database_is_empty_and_malformed_is_an_error ... ok
+test service::tests::architecture_gating_is_keyed_by_host_architecture ... ok
+test supervisor::tests::finished_scope_states_are_recognised ... ok
+test supervisor::tests::unit_names_are_validated ... ok
+test discovery::tests::discovers_shortcut_executable_and_uninstaller ... ok
+test runtime::tests::runtimes_are_discovered_filtered_by_arch_and_sorted ... ok
+test registry::tests::insert_get_list_update_remove_round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_appd-7a4f9a4bb7072ee8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/mzansi-apps.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_apps-2f3d84313b827158)
+
+running 1 test
+test tests::boolean_toggles_accept_explicit_values ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running unittests src/bin/mzansi-launch.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_launch-68631919c08c957d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-0f5e6a02c5ee0b31)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi-294421e463cd6c9e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_compat-9c744dd94662c58a)
+
+running 6 tests
+test tests::lookup_requires_exact_hash_host_and_type ... ok
+test tests::duplicate_entries_are_rejected ... ok
+test tests::valid_database_passes_validation ... ok
+test tests::untested_entries_are_never_returned_as_compatible ... ok
+test tests::ratings_require_evidence_date_and_hash ... ok
+test tests::parsing_rejects_unknown_fields_and_bad_json ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_core-becbcbac4d9eb18b)
+
+running 6 tests
+test tests::only_the_application_service_is_a_session_service ... ok
+test tests::packages_service_contract_is_stable ... ok
+test tests::error_display_contains_code_and_detail ... ok
+test tests::error_codes_have_unique_stable_identifiers ... ok
+test tests::project_identity_is_present ... ok
+test tests::service_names_are_unique_and_follow_the_contract ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_hwd-44b417de8835ab60)
+
+running 1 test
+test interface::tests::firmware_updates_reports_a_json_document ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_hwd-bae5b2dac6ffbe72)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-1906c38018990556)
+
+running 1 test
+test hardware_service_answers_over_dbus ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.68s
+
+     Running tests/inventory_fixture.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/inventory_fixture-97ee97ac38484c59)
+
+running 4 tests
+test collects_cpu_memory_and_dmi ... ok
+test collects_storage_network_usb_gpu_audio_displays ... ok
+test collects_firmware_state_and_profile ... ok
+test disabled_secure_boot_and_missing_sources_degrade_gracefully ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests/real_system.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_system-1e609031d1d4c949)
+
+running 1 test
+test collects_real_system_without_panicking ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_inspect-69932421b233d7ab)
+
+running 2 tests
+test tests::sha256_matches_known_vectors ... ok
+test tests::unknown_files_are_reported_as_unknown_without_compatibility ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/real_fixtures.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_fixtures-63b26d01fc736dc9)
+
+running 3 tests
+test wix_msi_fixture_is_inspected_with_metadata ... ok
+test nsis_exe_fixture_is_inspected_as_untested_unsigned_x86_nsis ... ok
+test compatibility_only_matches_exact_hash_host_and_runtime ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_ipc-d9599dfd6973521f)
+
+running 10 tests
+test notify::tests::sd_notify_is_a_no_op_without_socket ... ok
+test health::tests::civil_dates_match_known_values ... ok
+test health::tests::rfc3339_format_is_well_formed ... ok
+test polkit::tests::constants_match_the_polkit_contract ... ok
+test validate::tests::accepts_normal_package_names ... ok
+test health::tests::health_map_contains_contract_keys ... ok
+test polkit::tests::subject_uses_the_system_bus_name_kind_and_caller_name ... ok
+test validate::tests::log_sanitising_strips_escapes_and_control_chars ... ok
+test validate::tests::rejects_option_like_and_malformed_names ... ok
+test validate::tests::query_validation_trims_and_limits ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_lnk-47d0b9467d8281a0)
+
+running 3 tests
+test tests::parses_ansi_strings_and_skips_idlist_and_linkinfo ... ok
+test tests::rejects_malformed_inputs_without_panicking ... ok
+test tests::parses_unicode_strings_and_flags ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/real_fixtures.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_fixtures-6a5588c2ff9161f5)
+
+running 1 test
+test real_wine_nsis_start_menu_shortcut_parses ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_msi-b171fceb1dafefae)
+
+running 4 tests
+test tests::compound_file_without_msi_streams_is_not_an_msi ... ok
+test tests::rejects_non_ole_and_corrupt_inputs ... ok
+test tests::regular_stream_summary_and_architectures ... ok
+test tests::parses_msi_streams_and_summary_metadata ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/real_fixtures.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_fixtures-6df9116489f82ea6)
+
+running 1 test
+test real_wix_msi_fixture_is_classified_with_metadata ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_pkgd-60a3925c879940c5)
+
+running 9 tests
+test backend::tests::parses_candidate_version ... ok
+test backend::tests::parses_search_output_and_filters_odd_names ... ok
+test backend::tests::parses_dpkg_status_only_installed_stanzas ... ok
+test backend::tests::progress_tracker_is_monotonic_and_reaches_high_values ... ok
+test backend::tests::parses_upgrade_simulation_and_flags_security_pockets ... ok
+test service::tests::protected_packages_are_refused ... ok
+test service::tests::mock_backend_service_exposes_metadata ... ok
+test service::tests::history_round_trips_through_disk ... ok
+test backend::tests::mock_backend_runs_full_lifecycle ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_pkgd-84748a710cf5f7a1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-4d683bb22368dc28)
+
+running 4 tests
+test denied_authorization_blocks_every_mutation ... ok
+test reads_health_metadata_search_and_rejects_bad_input ... ok
+test failing_transaction_reports_failed_state_and_log ... ok
+test install_remove_refresh_lifecycle_emits_signals_and_persists_history ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_recd-b4e2edd24421fd8a)
+
+running 8 tests
+test backend::tests::snapshot_names_and_reasons_are_validated ... ok
+test backend::tests::mount_parsing_handles_escaped_paths_and_root ... ok
+test backend::tests::repository_targets_passphrases_and_paths_are_validated ... ok
+test backend::tests::state_round_trip_and_malformed_detection ... ok
+test service::tests::status_on_ext4_is_honest_and_snapshot_is_refused ... ok
+test service::tests::diagnostics_bundle_and_disabled_boot_repair_hooks ... ok
+test service::tests::backup_and_restore_round_trip_without_passphrase_leak ... ok
+test service::tests::snapshot_create_list_and_prune_round_trip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_recd-3fd9d2b958dbc3b7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/mzansi-recovery.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_recovery-564f03c367b017da)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/btrfs_restic_round_trip.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/btrfs_restic_round_trip-6259258cee8308d5)
+
+running 1 test
+test real_btrfs_snapshot_prune_and_restic_round_trip ... ignored, requires a loopback Btrfs mount; run tests/integration/m5_btrfs_restic.sh
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-421558854ebf701f)
+
+running 1 test
+test recovery_service_enforces_authorization_and_answers_over_dbus ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_sandbox-0a1e2301d965fd85)
+
+running 6 tests
+test tests::app_id_and_app_home_are_strictly_validated ... ok
+test tests::installer_is_bound_read_only_at_fixed_mount_point ... ok
+test tests::grants_are_validated_and_mapped_to_windows_folders ... ok
+test tests::default_invocation_is_network_denied_home_isolated_and_clean ... ok
+test tests::network_is_only_enabled_by_explicit_grant ... ok
+test tests::wayland_socket_is_exposed_without_the_bus ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_secd-bac641aaad015d6c)
+
+running 9 tests
+test interface::tests::action_ids_are_stable ... ok
+test interface::tests::with_roots_does_not_query_pkgd ... ok
+test status::tests::apparmor_counts_enforce_and_complain_profiles ... ok
+test status::tests::firewall_reports_active_rules_and_default_policy ... ok
+test status::tests::disk_encryption_detects_crypttab_and_dm_luks ... ok
+test status::tests::apply_firewall_uses_fixed_arguments_and_reports_failures ... ok
+test status::tests::secure_boot_reads_efivar_values ... ok
+test status::tests::status_is_honest_about_antivirus_and_recommendations ... ok
+test status::tests::real_system_collection_does_not_panic ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running unittests src/main.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_secd-e62ded296fb2eef1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dbus_service.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/dbus_service-fdc826c6a6e0f2d5)
+
+running 4 tests
+test missing_authorizer_in_unit_constructor_fails_closed ... ok
+test firewall_changes_require_authorization_and_use_fixed_arguments ... ok
+test denied_firewall_change_is_not_executed ... ok
+test status_and_health_reflect_fixture_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+
+     Running unittests src/lib.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/mzansi_winpe-dc7614dcc6e75a5e)
+
+running 6 tests
+test tests::parses_pe32_plus_amd64_gui_installer ... ok
+test tests::parses_attribute_certificate_table_entries ... ok
+test tests::detects_installer_markers_and_msi ... ok
+test tests::rejects_malformed_headers_without_panicking ... ok
+test tests::parses_pe32_x86_dotnet_console ... ok
+test tests::every_truncation_prefix_fails_cleanly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/real_fixtures.rs (/home/mzansi/mzansi-build/m8-rust-target/aarch64-unknown-linux-gnu/debug/deps/real_fixtures-58cdc50aca4121f8)
+
+running 1 test
+test real_nsis_exe_fixture_is_a_pe32_gui_installer ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+   Doc-tests mzansi_appd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_compat
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_hwd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_inspect
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_ipc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_lnk
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_msi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_pkgd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_recd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_sandbox
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_secd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mzansi_winpe
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,9 @@
+mzansi            4148760 bytes  sha256=e5486bb262527a1baea59a34be3adc5022373bc875be338e7490230b2781c3d5  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-appd       7436032 bytes  sha256=9cb9881e0bb1f3e7215742c4407eb516ccb9320f59f837b7bdafa976846b24ee  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-apps       4147136 bytes  sha256=c5d0ff7a283a929ba1008c640f2e084e8c5776598b6b0e0ed2bda1ca56d76672  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-hwd        4759080 bytes  sha256=27d647ee72c0bd49b598a3dcc438d708efaecb216613721b7dc91b4ebba2f680  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-launch     3295064 bytes  sha256=886712cb6c3b5f77976b65f611839d8e80438cb1279277edacde67546f9cfac6  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-pkgd       5363600 bytes  sha256=8673ec45f9df1cd716c8a4291268f85c2063a6211913baf652c1011aaff2932a  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-recd       5108680 bytes  sha256=c65e96d5d774d2688f6aebe874435ccb16e74aa114550a11255456fa4f7ece18  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-recovery   3975896 bytes  sha256=b8a6271ed5323539d66406a6c0bf7281e6fc0f41b3b702b56790a7feed159f9b  ELF 64-bit LSB pie executable, ARM aarch64
+mzansi-secd       4943856 bytes  sha256=c30764dcb0501ed9d6a3f6b427a8b81fef82019e4b43afe6bffeea17f13b24ba  ELF 64-bit LSB pie executable, ARM aarch64

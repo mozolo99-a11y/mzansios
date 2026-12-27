@@ -1,0 +1,3 @@
+cargo_test_target_exit=0
+aarch64 workspace totals: passed=101 failed=0 ignored=1
+suites: 47

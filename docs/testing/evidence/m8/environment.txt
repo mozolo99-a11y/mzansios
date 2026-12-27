@@ -1,0 +1,17 @@
+Mzansi OS M8 ARM64 mechanics environment - 2026-12-27T05:53:52Z
+host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+binfmt qemu-aarch64:
+  enabled
+  interpreter /usr/bin/qemu-aarch64
+  flags: POF
+  offset 0
+  magic 7f454c460201010000000000000000000200b700
+  mask ffffffffffffff00fffffffffffffffffeffffff
+aarch64 cross gcc: aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+qemu-aarch64: qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+qemu-system-aarch64: QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+qemu-efi-aarch64 firmware: /usr/share/qemu-efi-aarch64/QEMU_EFI.fd
+AAVMF firmware: /usr/share/AAVMF/AAVMF_CODE.secboot.fd /usr/share/AAVMF/AAVMF_VARS.fd 
+Rust (rustup, /opt): rustc 1.93.1 (01f6ddf75 2026-02-11)
+Rust target std: /opt/rustup/toolchains/1.93.1-x86_64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu
+Rust host toolchain: host: x86_64-unknown-linux-gnu

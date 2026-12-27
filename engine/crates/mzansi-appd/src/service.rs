@@ -2052,3 +2052,23 @@ impl AppsService {
         summary: &str,
     ) -> zbus::Result<()>;
 }
+
+#[cfg(test)]
+mod tests {
+    use super::architecture_supported;
+
+    #[test]
+    fn architecture_gating_is_keyed_by_host_architecture() {
+        assert!(architecture_supported("amd64", "x86"));
+        assert!(architecture_supported("amd64", "x64"));
+        assert!(architecture_supported("amd64", "any"));
+        assert!(!architecture_supported("amd64", "arm64"));
+        assert!(architecture_supported("arm64", "arm64"));
+        assert!(architecture_supported("arm64", "any"));
+        // x86/x64 Windows applications are never claimed on ARM64 without a
+        // tested translation layer.
+        assert!(!architecture_supported("arm64", "x86"));
+        assert!(!architecture_supported("arm64", "x64"));
+        assert!(!architecture_supported("riscv64", "any"));
+    }
+}

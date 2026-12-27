@@ -3,6 +3,13 @@
 //! creates inside the per-app prefix; all registry, discovery, desktop,
 //! permission, supervision and D-Bus logic under test is the real code.
 
+// The in-project M4 EXE/MSI fixtures are x86 Windows binaries and the only
+// packaged Wine runtime is amd64; on other host architectures the service
+// correctly refuses them, so this fixture-specific integration test runs on
+// x86_64 hosts only. Architecture gating itself is covered by unit tests in
+// src/service.rs.
+#![cfg(target_arch = "x86_64")]
+
 use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};

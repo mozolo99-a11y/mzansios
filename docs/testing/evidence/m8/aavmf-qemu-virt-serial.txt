@@ -1,0 +1,8 @@
+UEFI firmware (version 2025.11-3ubuntu7.4 built at 12:58:05 on Oct  8 2026)
+[001;001H
+[=3h
+[001;001H
+[001;001H
+[8;056;240t
+[001;001HBdsDxe: No bootable option or device was found.
+BdsDxe: Press any key to enter the Boot Manager Menu.
