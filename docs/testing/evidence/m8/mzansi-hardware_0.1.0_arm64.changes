@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-hardware
+Binary: mzansi-hardware
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-hardware - Mzansi OS Hardware Manager
+Changes:
+ mzansi-hardware (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi Hardware Manager GUI over the M3 hardware service.
+Checksums-Sha1:
+ aff9690fbfc1b34709dd6d98948421c554599b5b 603384 mzansi-hardware-dbgsym_0.1.0_arm64.ddeb
+ 20f9fc68936071baaae45adbc2603af8ac4d051e 13622 mzansi-hardware_0.1.0_arm64.buildinfo
+ 3979d0e9296d6fecf99d1518c46ac02f496ba175 19624 mzansi-hardware_0.1.0_arm64.deb
+Checksums-Sha256:
+ fadeccfbb35392a5ddde3199986e3fc13b56f2f79c0cdcb87e8a5774198c26b4 603384 mzansi-hardware-dbgsym_0.1.0_arm64.ddeb
+ ac1c09c6c6ad0dadc0b25387838d290e66b19206bd385f245fdd4c56dca2d125 13622 mzansi-hardware_0.1.0_arm64.buildinfo
+ 895c3ee1877847b70f44f146f7d3bdfb50115f7507c989f7feb3b5472b395912 19624 mzansi-hardware_0.1.0_arm64.deb
+Files:
+ 0665cafaad33f2ea4b4e167da89f1ebc 603384 debug optional mzansi-hardware-dbgsym_0.1.0_arm64.ddeb
+ 89ecb2a8d013b70b03924a9da39d4c9e 13622 utils optional mzansi-hardware_0.1.0_arm64.buildinfo
+ bbd62c44b89c365924c85e489481775d 19624 utils optional mzansi-hardware_0.1.0_arm64.deb

@@ -1,0 +1,31 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-explorer
+Binary: mzansi-explorer
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-explorer - Mzansi OS file manager built on KIO, Solid and Baloo
+Changes:
+ mzansi-explorer (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi Explorer: dedicated KIO/Solid/Baloo file manager with
+     places, navigation, search, properties, archive and default-app opening,
+     and local/remote file operations.
+Checksums-Sha1:
+ be2234970a511313077b52c955fadd3f3c2790ea 1243920 mzansi-explorer-dbgsym_0.1.0_arm64.ddeb
+ 9fb048e763281e0a46b501f97e613e18d6d9adfa 21624 mzansi-explorer_0.1.0_arm64.buildinfo
+ 1f448231609546c6d57be0d059711a45184ede01 85992 mzansi-explorer_0.1.0_arm64.deb
+Checksums-Sha256:
+ d537b3cff4bb9d368963a16a9ffbc36c2c2ee9c634bc7d79960812c5b551dbd5 1243920 mzansi-explorer-dbgsym_0.1.0_arm64.ddeb
+ a6843d29385eb1b33531196ee5d3444f86d3f0419711d2abbd63308101f8f979 21624 mzansi-explorer_0.1.0_arm64.buildinfo
+ 378f0fa13255c86538a2f2829ccf2274646d113fe40c89d37e68fd2149662d1e 85992 mzansi-explorer_0.1.0_arm64.deb
+Files:
+ ad287a80c6f519f57238f0bca3787169 1243920 debug optional mzansi-explorer-dbgsym_0.1.0_arm64.ddeb
+ fd263addd19b63594ce557d1a5ec269d 21624 kde optional mzansi-explorer_0.1.0_arm64.buildinfo
+ d417d882e8b55ad190bee6b3176743e1 85992 kde optional mzansi-explorer_0.1.0_arm64.deb

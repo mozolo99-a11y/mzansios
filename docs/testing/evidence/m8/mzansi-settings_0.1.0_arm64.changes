@@ -1,0 +1,30 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-settings
+Binary: mzansi-settings
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-settings - Mzansi OS settings hub over KDE control modules
+Changes:
+ mzansi-settings (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi Settings hub: branded Qt 6 / QML catalog over KDE KCMs,
+     live module availability detection and live About Mzansi OS page.
+Checksums-Sha1:
+ 76984451d18a35b7be53474972751c4eeb40dbdf 805038 mzansi-settings-dbgsym_0.1.0_arm64.ddeb
+ 625496b9413ecb10ca9a2ce0f9ebdbc42d3d3a42 13622 mzansi-settings_0.1.0_arm64.buildinfo
+ bfe756c622be4c74b1cde11d6467ad7514ddc1c2 97464 mzansi-settings_0.1.0_arm64.deb
+Checksums-Sha256:
+ 41d7790ae649e72fa2426dc3bd298bc1aceb3f14e25d7deefa2236ac31721078 805038 mzansi-settings-dbgsym_0.1.0_arm64.ddeb
+ 9e8fecad5311e78fa46afa10d2b93e0e70b9a9ffbd7cac26a5a1a707abc38076 13622 mzansi-settings_0.1.0_arm64.buildinfo
+ 71e30ca9b3e2301ce401b4eacead339ec192ba43a3162bb8c845a09a28648c5b 97464 mzansi-settings_0.1.0_arm64.deb
+Files:
+ 3ec5f97c9110d2d057ddd104f744aa42 805038 debug optional mzansi-settings-dbgsym_0.1.0_arm64.ddeb
+ e5bbd59536ebc0bba3bbd291ebfc5a51 13622 kde optional mzansi-settings_0.1.0_arm64.buildinfo
+ 92a05f4e197142c79135746163810580 97464 kde optional mzansi-settings_0.1.0_arm64.deb

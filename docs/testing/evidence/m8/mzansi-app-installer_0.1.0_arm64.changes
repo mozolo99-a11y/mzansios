@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-app-installer
+Binary: mzansi-app-installer
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-app-installer - Mzansi OS Windows application installer
+Changes:
+ mzansi-app-installer (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi App Installer GUI for the M4 EXE/MSI flow.
+Checksums-Sha1:
+ ba2d64555f6a909d098eba7dc7f0c3aa6e972050 695454 mzansi-app-installer-dbgsym_0.1.0_arm64.ddeb
+ 4ff532552c6fefced4bbd03972f769a106bdc4dd 13667 mzansi-app-installer_0.1.0_arm64.buildinfo
+ b337b55b0d0bf900ff86075ddd7eb320bfe3d1b6 29858 mzansi-app-installer_0.1.0_arm64.deb
+Checksums-Sha256:
+ 6bcb9f0f8921802f508f88ecae4cb4f189dcad039a19589dc3730079fdeb37fa 695454 mzansi-app-installer-dbgsym_0.1.0_arm64.ddeb
+ 34d414b8975c243e6b9d12feaf62ebe0f1df8175d63889615a510cb979e29562 13667 mzansi-app-installer_0.1.0_arm64.buildinfo
+ df99cb770f7087b615a5389cadf80a6fe2e785a51307b1e3c9753fda2600208e 29858 mzansi-app-installer_0.1.0_arm64.deb
+Files:
+ 0d036e61663adfcf07ccb38412bae7cc 695454 debug optional mzansi-app-installer-dbgsym_0.1.0_arm64.ddeb
+ 18cc2871dc42e10a91c99f7bdb804d0e 13667 utils optional mzansi-app-installer_0.1.0_arm64.buildinfo
+ a47742d0df063cd79600c3ce74785741 29858 utils optional mzansi-app-installer_0.1.0_arm64.deb

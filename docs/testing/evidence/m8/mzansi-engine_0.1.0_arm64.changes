@@ -1,0 +1,66 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-engine
+Binary: mzansi-appd mzansi-cli mzansi-hwd mzansi-pkgd mzansi-recd mzansi-secd
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-appd - Mzansi OS per-user Windows application service
+ mzansi-cli - Mzansi OS command line client
+ mzansi-hwd - Mzansi OS hardware inventory service
+ mzansi-pkgd - Mzansi OS package and update service
+ mzansi-recd - Mzansi OS recovery service
+ mzansi-secd - Mzansi OS security posture service
+Changes:
+ mzansi-engine (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi OS system engine packages: mzansi-hwd, mzansi-secd,
+     mzansi-pkgd and mzansi-cli with systemd units, D-Bus policies, polkit
+     actions and AppArmor profiles.
+Checksums-Sha1:
+ 02c9d4c5eba654966dc76c9f607cd0f8bfac1ec9 489426 mzansi-appd-dbgsym_0.1.0_arm64.ddeb
+ 7f436e3ee78baa39a1c6077134fdea05ff2d094e 2877512 mzansi-appd_0.1.0_arm64.deb
+ 1dc9c55b71ab89e9c09f95b1f25524ebf44d80c1 184610 mzansi-cli-dbgsym_0.1.0_arm64.ddeb
+ a79022e98a45da0747a97d58370a95bd3a72c77f 985778 mzansi-cli_0.1.0_arm64.deb
+ 8040157bd24763db1940dc74ce2b7e2e16a2f16c 8096 mzansi-engine_0.1.0_arm64.buildinfo
+ 0980d0a4dfef55475029e3a4d9c40c1dd5bb4590 220312 mzansi-hwd-dbgsym_0.1.0_arm64.ddeb
+ ea1f20739cda851484eaa09bc526ce715b6d695b 1118730 mzansi-hwd_0.1.0_arm64.deb
+ c813583eb424cdf42c4d6d96114c2c893fc54fd2 243378 mzansi-pkgd-dbgsym_0.1.0_arm64.ddeb
+ 3e0dd0a71d503cdd71169835a024e1da5c073cae 1206112 mzansi-pkgd_0.1.0_arm64.deb
+ 66f5145ce11f794fc3af3f251aae4bd4032b8d01 343740 mzansi-recd-dbgsym_0.1.0_arm64.ddeb
+ 386c1e0aa84f4657c7f711c000d25ee9c711e737 1563962 mzansi-recd_0.1.0_arm64.deb
+ 7ff84e6bb2b2356ef18927af8e967a88d65209c8 227906 mzansi-secd-dbgsym_0.1.0_arm64.ddeb
+ 0ab2c7d3ac83d3e4097281176ed5346178b5e658 1127844 mzansi-secd_0.1.0_arm64.deb
+Checksums-Sha256:
+ db309c58f64162f7f41267096e13b2d4c8d6d0c583f6e898df1aecea5fb429a7 489426 mzansi-appd-dbgsym_0.1.0_arm64.ddeb
+ e3b1f69d70465ed0c7fd70a8019a7a03b781c912f88b328216f8b2c779ad2959 2877512 mzansi-appd_0.1.0_arm64.deb
+ a57f39370a0685d16b378c7069ccfc61fc45fe92e9e29b3041b8cc07c3cab32e 184610 mzansi-cli-dbgsym_0.1.0_arm64.ddeb
+ cabf4fb70ce37474097c0ef1e1f9b4af4070585ff8f681d81fbc88e738874978 985778 mzansi-cli_0.1.0_arm64.deb
+ fbcea771d4fa573abdf6d0ccd5caa96964167ab8a2d738e7df25d4c3b049c7c0 8096 mzansi-engine_0.1.0_arm64.buildinfo
+ 881a56d8a64f344bacf45d97b10ac28e7c83ceb40a4dc0052743bc826d86f3d2 220312 mzansi-hwd-dbgsym_0.1.0_arm64.ddeb
+ fcce08265aa9e969f012a44484a799c46af7a8921d49a4caa2fb1465eaf52948 1118730 mzansi-hwd_0.1.0_arm64.deb
+ a192d203f0a53fd096c501a2b8b721b28442d0a2fe18e28cdf632bc066061ded 243378 mzansi-pkgd-dbgsym_0.1.0_arm64.ddeb
+ 46347540f3abf243d11d4c6bb255ec10fed44583c9c68411b01b96bd5ebb72d6 1206112 mzansi-pkgd_0.1.0_arm64.deb
+ 39f4b7a2a60edfdb71d0119c3421b80d5f8b55212d807ce3ce0d685e94d03da4 343740 mzansi-recd-dbgsym_0.1.0_arm64.ddeb
+ 05ac8d483f5e8bd5df97fad10ccaa5c865c87f9677a657a1a51e44951f4cf57a 1563962 mzansi-recd_0.1.0_arm64.deb
+ b6f56ba3c6bb940728b965fd68c945a0e6ef6ad153985edca91c2b8ed55b2d2c 227906 mzansi-secd-dbgsym_0.1.0_arm64.ddeb
+ 9a410cd2908c3dadca078d2326e387d58a5d59dc500bd752ef40827ce7b5981d 1127844 mzansi-secd_0.1.0_arm64.deb
+Files:
+ 39be21c31d4825563b443c4c7a2723a2 489426 debug optional mzansi-appd-dbgsym_0.1.0_arm64.ddeb
+ 119760ae9b5204bdd6edd02257cbb628 2877512 admin optional mzansi-appd_0.1.0_arm64.deb
+ 35090b1a7f777003f97ca5dcf49d0708 184610 debug optional mzansi-cli-dbgsym_0.1.0_arm64.ddeb
+ 4df5fb8ae6396e9b393ba07e2d9f36fb 985778 admin optional mzansi-cli_0.1.0_arm64.deb
+ 8df30017eb2f2f3373466ee5a64f0344 8096 admin optional mzansi-engine_0.1.0_arm64.buildinfo
+ 1b56297fa00f8b2215ea585afc890ada 220312 debug optional mzansi-hwd-dbgsym_0.1.0_arm64.ddeb
+ c096ef3d3e14f125bf770e114c52d9a9 1118730 admin optional mzansi-hwd_0.1.0_arm64.deb
+ 92ff90ef563129b9398b084323eba7bd 243378 debug optional mzansi-pkgd-dbgsym_0.1.0_arm64.ddeb
+ d2bd9d6f593bb808fa71dd0bc30658d3 1206112 admin optional mzansi-pkgd_0.1.0_arm64.deb
+ 45e381f64cdf97681ca0dc1ccab6fb4d 343740 debug optional mzansi-recd-dbgsym_0.1.0_arm64.ddeb
+ ac4bb0ac4f030b982495084e9375609e 1563962 admin optional mzansi-recd_0.1.0_arm64.deb
+ 070f768a1331dec7133539c08001ac37 227906 debug optional mzansi-secd-dbgsym_0.1.0_arm64.ddeb
+ 90b4f34914e2ed90443301a4d417467b 1127844 admin optional mzansi-secd_0.1.0_arm64.deb

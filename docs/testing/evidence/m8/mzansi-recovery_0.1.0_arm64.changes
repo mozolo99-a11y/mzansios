@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-recovery
+Binary: mzansi-recovery
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-recovery - Mzansi OS Recovery Manager
+Changes:
+ mzansi-recovery (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi Recovery Manager GUI for the M5.1 recovery service.
+Checksums-Sha1:
+ 953a97c19dbc3443084bf086ec9bc4164f924018 659262 mzansi-recovery-dbgsym_0.1.0_arm64.ddeb
+ 5ed20cc4d5a51293d2d927ecbd3625a584626c73 13622 mzansi-recovery_0.1.0_arm64.buildinfo
+ a218564f26fadf9fb0f5e351d84d5716001643f6 27024 mzansi-recovery_0.1.0_arm64.deb
+Checksums-Sha256:
+ f5ab797c5791fd3fb941863bd83e2199ce600cad3cdd55c17aee5d23752882a3 659262 mzansi-recovery-dbgsym_0.1.0_arm64.ddeb
+ 817c8a96893e1a240fd7c05d84f91a592daab37c18b178383734b19ce232684f 13622 mzansi-recovery_0.1.0_arm64.buildinfo
+ efe0452d11a0b7f17d98b4f376af27b243d95807ca37aecbfa4e9723bce43f70 27024 mzansi-recovery_0.1.0_arm64.deb
+Files:
+ e1229346e131c16712adad0149e9da43 659262 debug optional mzansi-recovery-dbgsym_0.1.0_arm64.ddeb
+ c147ef7ea673b1a7edf36e47f5ecd813 13622 utils optional mzansi-recovery_0.1.0_arm64.buildinfo
+ 60001ca8b088da2a46dd552955cf6d45 27024 utils optional mzansi-recovery_0.1.0_arm64.deb

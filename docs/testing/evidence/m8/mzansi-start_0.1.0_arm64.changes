@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:00:00 +0000
+Source: mzansi-start
+Binary: mzansi-start
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 0.1.0
+Distribution: unstable
+Urgency: medium
+Maintainer: Mzansi OS Release Engineering <release@mzansi.invalid>
+Changed-By: Mzansi OS Release Engineering <release@mzansi.invalid>
+Description:
+ mzansi-start - Mzansi OS application menu and Plasma Start button
+Changes:
+ mzansi-start (0.1.0) unstable; urgency=medium
+ .
+   * Initial Mzansi Start application menu, backend and Plasma panel applet.
+Checksums-Sha1:
+ 3cf5b2ba683ad2553329c1f70eb896900ca8b794 1102902 mzansi-start-dbgsym_0.1.0_arm64.ddeb
+ dbf21265037fd1c7af73abc908f7dc56bae413d7 13747 mzansi-start_0.1.0_arm64.buildinfo
+ ad5d5b0dbe8ff19fca2e957653a60ab443140458 58046 mzansi-start_0.1.0_arm64.deb
+Checksums-Sha256:
+ 9d75451943cf86f26fbb053d92589fa8c2ee8a0cccf30a57a1e15e5c60567122 1102902 mzansi-start-dbgsym_0.1.0_arm64.ddeb
+ c5ec371a2999b9d1a3ac5f8b3f908fbe379ec766fedbea978a15b7b99aa6d07a 13747 mzansi-start_0.1.0_arm64.buildinfo
+ cd019a6e6546507084c2d635eb31fb7d0d854be05edb9a4e83e4a4b3610972f9 58046 mzansi-start_0.1.0_arm64.deb
+Files:
+ 4151073d8f8157c29c05e7dcfa26a31f 1102902 debug optional mzansi-start-dbgsym_0.1.0_arm64.ddeb
+ d9f7c569f4fbfc3c75223ea6749fa84e 13747 kde optional mzansi-start_0.1.0_arm64.buildinfo
+ a2b7971b2d52aa9cf9657921183b9435 58046 kde optional mzansi-start_0.1.0_arm64.deb
