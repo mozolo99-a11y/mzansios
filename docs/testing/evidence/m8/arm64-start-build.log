@@ -1,0 +1,96 @@
+dpkg-buildpackage: info: source package mzansi-start
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture arm64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-start'
+rm -rf build debian/mzansi-start
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-start'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-start'
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+Problem opening /proc/meminfo
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /usr/lib/aarch64-linux-gnu/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /usr/include
+-- Configuring done (43.7s)
+-- Generating done (1.2s)
+-- Build files have been written to: /tmp/mzansi-build/mzansi-start/build
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-start'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-start'
+cmake --build build
+[1/9] Automatic MOC for target mzansi-start
+[2/9] Automatic RCC for resources.qrc
+[3/9] Building CXX object CMakeFiles/mzansi-start.dir/mzansi-start_autogen/EWIEGA46WW/qrc_resources.cpp.o
+[4/9] Building CXX object CMakeFiles/mzansi-start.dir/mzansi-start_autogen/mocs_compilation.cpp.o
+[5/9] Building CXX object CMakeFiles/mzansi-start.dir/src/themeimageprovider.cpp.o
+[6/9] Building CXX object CMakeFiles/mzansi-start.dir/src/desktopentry.cpp.o
+[7/9] Building CXX object CMakeFiles/mzansi-start.dir/src/main.cpp.o
+[8/9] Building CXX object CMakeFiles/mzansi-start.dir/src/startbackend.cpp.o
+[9/9] Linking CXX executable mzansi-start
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-start'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-start'
+DESTDIR=/tmp/mzansi-build/mzansi-start/debian/mzansi-start cmake --install build
+-- Install configuration: "Release"
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/bin/mzansi-start
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/applications/mzansi-start.desktop
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/metadata.json
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents/ui
+-- Installing: /tmp/mzansi-build/mzansi-start/debian/mzansi-start/usr/share/plasma/plasmoids/org.mzansi.start/contents/ui/main.qml
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-start'
+   dh_installdocs
+   dh_installchangelogs
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+fbb91ed0808c068960531115bf2e364ef7217002
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 from: /lib/ld-linux-aarch64.so.1
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 to: /lib/ld-linux-aarch64.so.1.usr-is-merged
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-start' in '../mzansi-start_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-start-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-start/mzansi-start-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-start-dbgsym_0.1.0_arm64.deb to mzansi-start-dbgsym_0.1.0_arm64.ddeb
+ dpkg-genbuildinfo --build=binary -O../mzansi-start_0.1.0_arm64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-start_0.1.0_arm64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)

@@ -1,0 +1,27 @@
+Mzansi OS first compiled Qt/C++ desktop package built inside ARM64 chroot - 2026-12-27T07:26:43Z
+Built inside: Ubuntu 26.04 ARM64 rootfs (uname -m: aarch64) via qemu-user (TCG emulation)
+source: packaging/mzansi-start + desktop/mzansi-start; command: dpkg-buildpackage -us -uc -b
+
+--- package
+file: mzansi-start_0.1.0_arm64.deb  size: 58046 bytes  sha256: cd019a6e6546507084c2d635eb31fb7d0d854be05edb9a4e83e4a4b3610972f9
+  Package: mzansi-start
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), liblayershellqtinterface6 (>= 6.1.0), libqt6core6t64 (>= 6.10.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.9.1), libqt6network6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-layouts, konsole, fonts-noto-core
+--- payload ELF
+/tmp/m8-start-extract/usr/bin/mzansi-start: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /l
+--- payload files
+/usr/bin/mzansi-start
+/usr/share/applications/mzansi-start.desktop
+/usr/share/doc/mzansi-start/changelog.gz
+/usr/share/plasma/plasmoids/org.mzansi.start/contents/ui/main.qml
+/usr/share/plasma/plasmoids/org.mzansi.start/metadata.json
+
+--- ARM64 dependency packages installed in chroot for the build (host: ports.ubuntu.com resolute)
+  build-essential 12.12ubuntu2 arm64
+  cmake 4.2.3-2ubuntu2 arm64
+  debhelper 13.31ubuntu1 all
+  liblayershellqtinterface-dev 6.6.4-0ubuntu1 arm64
+  ninja-build 1.13.2-1 arm64
+  qt6-base-dev 6.10.2+dfsg-7 arm64
+  qt6-declarative-dev 6.10.2+dfsg-3 arm64

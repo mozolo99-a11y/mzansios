@@ -1,0 +1,31 @@
+Native amd64 pipeline rebuild after M8 changes - 2026-12-27T07:27:00Z
+pipeline exit: see log (0); total build time: 759.3s
+ISO: Mzansi-OS-0.1.0-dev.20261227-amd64.iso
+SHA-256: 1db12d078cb44abf11ae50da6a03c44838689bcad6643aa6a1319559b5026be2
+source commit: 3a4ebd340e27918d975e1ea5cef89ac90e7aeec2
+packages: 1189 size: 2357800960 build_date_utc: 2026-12-27T07:13:16Z
+verify_artifacts exit: 0
+{
+  "ok": true,
+  "errors": [],
+  "details": {
+    "out_dir": "/home/mzansi/mzansi-build/m1/out",
+    "xorriso_el_torito": [
+      "Boot record  : El Torito , MBR grub2-mbr cyl-align-off",
+      "El Torito catalog  : 81  1",
+      "El Torito cat path : /boot/boot.cat",
+      "El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA",
+      "El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        8274",
+      "El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768          82",
+      "El Torito img path :   1  /boot/grub/i386-pc/eltorito.img",
+      "El Torito img opts :   1  boot-info-table grub2-boot-info",
+      "El Torito img path :   2  /boot/grub/efi.img"
+    ],
+    "iso": "Mzansi-OS-0.1.0-dev.20261227-amd64.iso",
+    "iso_size_bytes": 2357800960,
+    "iso_sha256": "1db12d078cb44abf11ae50da6a03c44838689bcad6643aa6a1319559b5026be2",
+    "package_count": 1189,
+    "sbom_package_count": 1190,
+    "bios_efi_checks": true
+  }
+}
