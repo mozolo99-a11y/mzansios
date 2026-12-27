@@ -51,15 +51,18 @@ scale_image() {
 import sys
 from PIL import Image, ImageOps
 mode, src, out, width, height = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
-image = Image.open(src).convert("RGB")
-if mode == "cover":
-    result = ImageOps.fit(image, (width, height), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
-elif mode == "contain":
+if mode == "contain":
+    # Preserve transparency so the logo icon has no opaque backing tile.
+    image = Image.open(src).convert("RGBA")
     image.thumbnail((width, height), Image.Resampling.LANCZOS)
     result = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    result.paste(image, ((width - image.width) // 2, (height - image.height) // 2))
+    result.alpha_composite(image, ((width - image.width) // 2, (height - image.height) // 2))
 else:
-    result = image.resize((width, height), Image.Resampling.LANCZOS)
+    image = Image.open(src).convert("RGB")
+    if mode == "cover":
+        result = ImageOps.fit(image, (width, height), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    else:
+        result = image.resize((width, height), Image.Resampling.LANCZOS)
 result.save(out, "PNG", optimize=True)
 PY
 }
@@ -67,8 +70,8 @@ PY
 # Source vectors and raster brand artwork
 install -m 0644 "${repo_root}/branding/logos/mzansi-mark.svg" \
     "${dest}/usr/share/mzansi/branding/mzansi-mark.svg"
-install -m 0644 "${repo_root}/branding/logos/mzansi-mark.svg" \
-    "${dest}/usr/share/icons/hicolor/scalable/apps/mzansi-logo.svg"
+# The legacy scalable mark is kept only as project artwork. The icon theme uses
+# the official transparent 256x256 logo rendered below instead of this older SVG.
 install -m 0644 "${repo_root}/branding/logos/mzansi-emblem.png" \
     "${dest}/usr/share/mzansi/branding/mzansi-emblem.png"
 install -m 0644 "${repo_root}/branding/logos/mzansi-lockup.png" \
