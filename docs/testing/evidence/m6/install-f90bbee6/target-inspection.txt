@@ -1,0 +1,57 @@
+---GROUPS
+sudo:x:27:mzansi
+/mnt/tgtcheck/etc/passwd:mzansi:x:1000:1002:Mzansi User:/home/mzansi:/bin/bash
+/mnt/tgtcheck/etc/group:mzansi:x:1002:
+---CASPER
+lrwxrwxrwx 1 root root 9 Dec 27 07:15 /mnt/tgtcheck/etc/systemd/system/casper-md5check.service -> /dev/null
+lrwxrwxrwx 1 root root 9 Dec 27 07:15 /mnt/tgtcheck/etc/systemd/system/casper.service -> /dev/null
+---SDDM
+ConfigFile=theme.conf
+Theme-Id=mzansi
+Theme-API=2.0
+QtVersion=6
+---ICON
+mzansi-logo.png (256, 256) RGBA (0, 0, 0, 0)
+mzansi-logo.png (256, 256) RGBA (0, 0, 0, 0)
+legacy scalable svg: False
+---SDDMQML
+71:                    source: "file:///usr/share/mzansi/branding/mzansi-logo.png"
+---ENABLED
+mzansi-hwd.service
+mzansi-pkgd.service
+mzansi-recd.service
+mzansi-secd.service
+lrwxrwxrwx 1 root root 32 Dec 27 06:42 /mnt/tgtcheck/etc/systemd/system/display-manager.service -> /lib/systemd/system/sddm.service
+---INSTALLER
+ls: cannot access '/mnt/tgtcheck/usr/bin/mzansi-installer': No such file or directory
+ls: cannot access '/mnt/tgtcheck/usr/share/applications/install-mzansi.desktop': No such file or directory
+---HOME
+total 28
+drwxr-x--- 4 mzansi 1002 4096 Dec 27 07:14 .
+drwxr-xr-x 3 root   root 4096 Dec 27 07:14 ..
+-rw-r--r-- 1 mzansi 1002  220 Feb 13  2026 .bash_logout
+-rw-r--r-- 1 mzansi 1002 3771 Feb 13  2026 .bashrc
+drwxr-xr-x 3 mzansi 1002 4096 Dec 27 06:42 .config
+-rw-r--r-- 1 mzansi 1002  807 Feb 13  2026 .profile
+drwxr-xr-x 2 mzansi 1002 4096 Dec 27 06:42 Desktop
+---FSTAB
+UUID=E193-92A8                            /boot/efi      vfat    defaults   0 2
+UUID=ee6146fa-e39c-46cb-83f5-14deee216cd0 /              ext4    defaults,noatime 0 1
+/swapfile                                 swap           swap    defaults   0 0
+---GRUB
+156:menuentry 'Mzansi OS GNU/Linux' --class mzansi --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-ee6146fa-e39c-46cb-83f5-14deee216cd0' {
+169:	menuentry 'Mzansi OS GNU/Linux, with Linux 7.0.0-56-generic' --class mzansi --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-7.0.0-56-generic-advanced-ee6146fa-e39c-46cb-83f5-14deee216cd0' {
+165:	linux	/boot/vmlinuz-7.0.0-56-generic root=UUID=ee6146fa-e39c-46cb-83f5-14deee216cd0 ro  quiet splash
+---KERNEL
+/mnt/tgtcheck/boot/initrd.img-7.0.0-56-generic
+/mnt/tgtcheck/boot/vmlinuz-7.0.0-56-generic
+---BOOTLOADERLOG
+---ESP
+EFI/BOOT/BOOTX64.EFI
+EFI/BOOT/fbx64.efi
+EFI/BOOT/mmx64.efi
+EFI/mzansi/BOOTX64.CSV
+EFI/mzansi/grub.cfg
+EFI/mzansi/grubx64.efi
+EFI/mzansi/mmx64.efi
+EFI/mzansi/shimx64.efi

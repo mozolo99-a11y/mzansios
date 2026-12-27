@@ -38,3 +38,9 @@
 ## 4. G5 exit criteria — not met
 
 All of G5.1–G5.5 remain open: no packaged Software Centre, Security Centre, Welcome, Update Manager or full Settings coverage; M5.1 is only the first application slice and requires its Btrfs VM validation in M6. Nothing in this report should be read as a G5 claim.
+
+## 5. Addendum — M7.1 re-verification on ISO `f90bbee6…` (2026-12-27)
+
+**Result: M5.1 PASS — 40/40 checks in 716.92 s** on `Mzansi-OS-0.1.0-dev.20261227-amd64.iso`, SHA-256 `f90bbee69aa73e5ac5789174c32128ca7912f77bba2263c8cf3db02c3dbe78d3` (source commit `638f142437eaf352fcf4c116699ac4b33b33599a`, 1,189 packages). This build carries the M7.1 `mzansi-appd` hidden-directory grant fix and the tightened `mzansi-recd` confinement (no network sockets, unit `RestrictAddressFamilies=AF_UNIX`, no `mknod`, explicit device nodes instead of `/dev/**`). The live run verified D-Bus activation/health/AppArmor confinement, non-root polkit denials with no history side effects, authorized diagnostics bundle (0600/0700 with all members — exercising `mzansi` CLI, `journalctl` and `tar` under the tightened profile), non-Btrfs snapshot refusal, real restic backup/restore round trip, wrong-passphrase rejection, history without secrets, and Recovery Manager GUI render. Caveat unchanged: the live root is an overlay, so Btrfs snapshot/delete under this profile is not exercised live (host Btrfs test is unconfined).
+
+Evidence: `docs/testing/evidence/m5/recheck-f90bbee6/` (`summary.log`, `result.json`, `serial.log`, `verify-artifacts.json`). The earlier 40/40 PASS on `e43b5cd5…` remains in `docs/testing/evidence/m5/recovery-result.json`.

@@ -1,0 +1,11 @@
+[06:52:38] booting Mzansi-OS-0.1.0-dev.20261227-amd64.iso under UEFI Secure Boot for the M5.1 recovery test
+[06:53:44] packages ok=True
+[06:53:50] status ok=True restic=True nonbtrfs=True active=True apparmor=True
+[06:53:55] denied all=True no_history=True
+[06:55:56] diagnostics created=True private=True members=True
+[06:55:57] non-btrfs snapshot refused=True
+[07:03:33] backup=True restore=True content=True wrongpass=True
+[07:03:33] history records=True no_secret=True
+[07:04:34] gui loaded=True clean=True
+[07:04:36] M5.1 recovery test PASS: all M5.1 recovery service and Recovery Manager checks passed (716.92s)
+{"status": "PASS", "reason": "all M5.1 recovery service and Recovery Manager checks passed", "failed_checks": []}

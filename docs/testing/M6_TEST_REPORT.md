@@ -1,7 +1,8 @@
 # M6 Installer and Recovery Test Report (M6.1 prototype + M6.2 first real install)
 
 **Date:** 2026-12-27  
-**ISO tested (M6.2 final verification):** `Mzansi-OS-0.1.0-dev.20261227-amd64.iso`, SHA-256 `2c2105e256955ffbfeb0adeec0dfd6132ad8a1ef9ee12831f2a81727dcb08ada`, source commit `87dfaa71cfdc82c72b0912ce05314d04d007097b`, 1,189 packages, 2,357,800,960 bytes.  
+**ISO tested (latest re-verification, M7.1 build):** `Mzansi-OS-0.1.0-dev.20261227-amd64.iso`, SHA-256 `f90bbee69aa73e5ac5789174c32128ca7912f77bba2263c8cf3db02c3dbe78d3`, source commit `638f142437eaf352fcf4c116699ac4b33b33599a`, 1,189 packages, 2,357,805,056 bytes. This build adds the M7.1 `mzansi-appd` folder-grant fix and tightened `mzansi-recd` confinement; M6.2 install + installed boot re-verified PASS (see section 3 addendum and `docs/testing/evidence/m6/install-f90bbee6/`).  
+**Installed-system fixes verified on:** `Mzansi-OS-0.1.0-dev.20261227-amd64.iso`, SHA-256 `2c2105e256955ffbfeb0adeec0dfd6132ad8a1ef9ee12831f2a81727dcb08ada`, source commit `87dfaa71cfdc82c72b0912ce05314d04d007097b`, 1,189 packages, 2,357,800,960 bytes (`docs/testing/evidence/m6/install-2c2105e2/`).  
 **First successful install ISO:** `Mzansi-OS-0.1.0-dev.20261226-amd64.iso`, SHA-256 `d3b9f6eb60a37a2715f9d0346d9faf890fd6b34152f7d63c2598b2fe9f4c4e86`, source commit `7bbd5ba8e2b1`, 1,188 packages.  
 **M6.1 prototype ISO:** same filename, SHA-256 `e43b5cd5d77c4d0a3485e6e075068c92fd4af3cec25db9a847bb07200701e8a8`, commit `0ad464b`, 1,169 packages.  
 **Overall result:** **M6.1 prototype PASS 9/9**; **M6.2 whole-disk EXT4 + UEFI Secure Boot install and installed-system boot PASS** with the fixes in `87dfaa7`. **G6 is NOT met:** only this single layout/firmware path is validated; Btrfs/LUKS2/BIOS/manual/alongside layouts, recovery ISO, boot repair, rollback and recovery USB are not delivered or validated. Nothing in this report is a G6 claim.
@@ -66,7 +67,7 @@ Booted the installed `target.img` directly under OVMF with Secure Boot enabled a
 | Konsole / installed shell | `2c2105e2…` | **PASS** | Konsole opens on the installed system (`mzansi@mzansi-pc:~$`) — used for the checks below. |
 | Failed systemd units | `2c2105e2…` | **PASS** | `systemctl --failed --no-pager` → `0 loaded units listed.` (casper live check units masked) (`run-h04-checks.png`). |
 | Administrator rights | `2c2105e2…` | **PASS** | `id` → `groups=1002(mzansi),7(lp),27(sudo),29(audio),44(video),1000(storage),1001(network)`; `sudo id` accepts the user's password and prints `uid=0(root) gid=0(root) groups=0(root)` (`run-h04-checks.png`). |
-| Mzansi services active | `d3b9f6eb…` | **PASS (prior build)** | `systemctl is-active mzansi-hwd mzansi-pkgd mzansi-recd mzansi-secd NetworkManager sddm apparmor` → seven `active` lines. The same units are enabled/masked on `2c2105e2…` and `systemctl --failed` is empty; a separate `is-active` capture on the final build was not taken. |
+| Mzansi services active | `f90bbee6…` (and `d3b9f6eb…`) | **PASS** | `systemctl is-active mzansi-hwd mzansi-pkgd mzansi-recd mzansi-secd NetworkManager sddm apparmor` → seven `active` lines (`install-f90bbee6/run-k-h04-checks.png`; also verified on `d3b9f6eb…`). `systemctl --failed` → `0 loaded units listed.` |
 | Network / DNS | `d3b9f6eb…` | **PASS (prior build)** | `nmcli -t -f STATE general` → `connected`; `getent hosts archive.ubuntu.com` resolves. Not repeated on `2c2105e2…`. |
 | Mzansi Start opens | `d3b9f6eb…` | **PASS (prior build)** | Mzansi Start opened from the desktop icon, showing user card (`Mzansi User`, `mzansi-pc`), search, pinned apps (Konsole, Mzansi Explorer, Mzansi Settings, System Settings), application list and Log Out / Restart / Shut Down. Not repeated on `2c2105e2…`. |
 
@@ -93,8 +94,12 @@ Evidence for `d3b9f6eb…`: `docs/testing/evidence/m6/install-7bbd5ba/` (`NOTES.
 - **Partitioning UX/safety:** manual partitioning safety review/confirmation UX, disk preview edge cases, install-alongside-Windows detection/refusal gates (BitLocker, hibernation, dirty NTFS, unsupported filesystems, shrink validation) are not implemented; no licensed dual-boot media available.
 - **Installed-system integration:** snapshot layout (`@snapshots` mounted at `/var/lib/mzansi/snapshots`), first-login Welcome flow, removal of remaining live-only casper packages/helpers, installed-system update/rollback path, Btrfs snapshot/rollback from a recovery environment.
 - **Recovery media and flows:** no recovery ISO, no boot repair, no recovery USB creation, no validated Btrfs rollback; `mzansi-recd` boot-repair/recovery-USB hooks remain fail-closed. Failed/interrupted install handling is untested.
-- **Final-build regression:** `systemctl is-active` capture, network/DNS and Mzansi Start click-through were verified on `d3b9f6eb…`; the final `2c2105e2…` boot verified SDDM theme, login, desktop, `systemctl --failed` = 0, `sudo` and icon transparency. Repeating the remaining checks on the next build is cheap and expected.
+- **Regression coverage across builds:** SDDM theme, login, desktop, transparent icons and `systemctl --failed` = 0 are verified on `2c2105e2…` and `f90bbee6…`; `sudo id` on `2c2105e2…`; seven active units and `systemctl --failed` = 0 on `f90bbee6…`; network/DNS and Mzansi Start click-through on `d3b9f6eb…` (not repeated on later builds).
 - **No G6 exit criterion is claimed complete.**
+
+### Addendum — re-verification on ISO `f90bbee6…` (commit `638f142`)
+
+After the M7.1 audit changes (`mzansi-appd` hidden-directory grant refusal; `mzansi-recd` AppArmor/unit tightening), the ISO was rebuilt (1,189 packages, 2,357,805,056 bytes) and the whole-disk install + installed-disk boot were repeated: 32 Calamares jobs completed with `completion: succeeded`, Finish page shown; installed target inspection confirmed `sudo` group, masked casper units, SDDM Qt6 metadata, transparent icons, ESP/GRUB, enabled services and UFW; installed boot reached the Mzansi SDDM theme, logged in to Plasma Wayland desktop and showed `systemctl --failed` = 0 loaded units with all seven units `active`. M5.1 live recovery regression on the same ISO: **PASS 40/40** in 716.92 s (`docs/testing/evidence/m5/recheck-f90bbee6/`). Evidence: `docs/testing/evidence/m6/install-f90bbee6/`.
 
 ## 6. Other status on the same build
 

@@ -1,0 +1,7 @@
+iso=/home/mzansi/mzansi-build/m1/out/Mzansi-OS-0.1.0-dev.20261227-amd64.iso
+iso_sha256=f90bbee69aa73e5ac5789174c32128ca7912f77bba2263c8cf3db02c3dbe78d3
+verify exit: 0
+=== M5.1 recovery ===
+m5 exit: 0
+M5.1: PASS 716.92 failed: [] reason: all M5.1 recovery service and Recovery Manager checks passed
+M5.1 checks: 40 / 40

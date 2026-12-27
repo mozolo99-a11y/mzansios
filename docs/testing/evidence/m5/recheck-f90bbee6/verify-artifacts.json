@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "errors": [],
+  "details": {
+    "out_dir": "/home/mzansi/mzansi-build/m1/out",
+    "xorriso_el_torito": [
+      "Boot record  : El Torito , MBR grub2-mbr cyl-align-off",
+      "El Torito catalog  : 81  1",
+      "El Torito cat path : /boot/boot.cat",
+      "El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA",
+      "El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        8274",
+      "El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768          82",
+      "El Torito img path :   1  /boot/grub/i386-pc/eltorito.img",
+      "El Torito img opts :   1  boot-info-table grub2-boot-info",
+      "El Torito img path :   2  /boot/grub/efi.img"
+    ],
+    "iso": "Mzansi-OS-0.1.0-dev.20261227-amd64.iso",
+    "iso_size_bytes": 2357805056,
+    "iso_sha256": "f90bbee69aa73e5ac5789174c32128ca7912f77bba2263c8cf3db02c3dbe78d3",
+    "package_count": 1189,
+    "sbom_package_count": 1190,
+    "bios_efi_checks": true
+  }
+}

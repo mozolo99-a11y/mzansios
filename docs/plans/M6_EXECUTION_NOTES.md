@@ -1,6 +1,6 @@
 # M6 (Installer and Recovery) — execution notes
 
-**Status (2026-12-27):** M6.1 Calamares prototype **PASS 9/9** (`e43b5cd5…`) and M6.2 first real whole-disk EXT4 + UEFI Secure Boot install + installed-system boot **PASS**, re-verified with installed-system fixes on ISO `2c2105e2…` (commit `87dfaa7`, 1,189 packages). **G6 is NOT met:** only one layout/firmware path is validated; recovery media/workflows and the remaining matrix are not delivered. G4/G5 remain unmet; M6 work continues as an early installer slice while those gaps stay visible.
+**Status (2026-12-27):** M6.1 Calamares prototype **PASS 9/9** (`e43b5cd5…`) and M6.2 first real whole-disk EXT4 + UEFI Secure Boot install + installed-system boot **PASS**, re-verified with installed-system fixes on ISO `2c2105e2…` (commit `87dfaa7`) and again on the M7.1 build ISO `f90bbee6…` (commit `638f142`, 1,189 packages, 7 active units / 0 failed units). **G6 is NOT met:** only one layout/firmware path is validated; recovery media/workflows and the remaining matrix are not delivered. G4/G5 remain unmet; M6 work continues as an early installer slice while those gaps stay visible.
 
 ## What exists today
 
