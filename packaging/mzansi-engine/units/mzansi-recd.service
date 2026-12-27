@@ -21,7 +21,8 @@ ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectControlGroups=yes
 ProtectClock=yes
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Local backup repositories only (validated absolute paths); no network needed.
+RestrictAddressFamilies=AF_UNIX
 RestrictRealtime=yes
 LockPersonality=yes
 SystemCallArchitectures=native

@@ -2,9 +2,10 @@
 # The service is intentionally privileged: it creates Btrfs snapshots, runs
 # restic backups/restores and writes diagnostics bundles for administrators
 # after polkit authorization. Account secrets and other Mzansi service state
-# remain denied; entries read for backups are written by restic/tar children
-# inherited into this profile. Tightening with child profiles is tracked for
-# the M7 security audit.
+# remain denied. M7.1 tightening: no network sockets (all repositories are
+# local paths), no mknod capability, and only the specific device nodes the
+# local restic/btrfs/journalctl/diagnostics flows need (instead of /dev/**).
+# Full per-operation child profiles remain future hardening.
 abi <abi/5.0>,
 
 #include <tunables/global>
@@ -15,13 +16,11 @@ profile mzansi-recd /usr/libexec/mzansi/mzansi-recd flags=(attach_disconnected,m
   unix (connect, send, receive) type=stream peer=(label=unconfined),
   unix (send, receive) type=dgram peer=(label=unconfined),
   dbus,
-  network,
   capability dac_override,
   capability dac_read_search,
   capability fowner,
   capability chown,
   capability fsetid,
-  capability mknod,
   # journalctl probes CAP_NET_ADMIN while preparing a local boot journal export.
   capability net_admin,
 
@@ -55,7 +54,15 @@ profile mzansi-recd /usr/libexec/mzansi/mzansi-recd flags=(attach_disconnected,m
   /run/** rwkl,
   /proc/** r,
   /sys/** r,
-  /dev/** rwklm,
+  # Minimal device nodes for local restic/tar/btrfs and diagnostics; raw block
+  # devices and /dev/mem-style nodes are intentionally not reachable.
+  /dev/null rw,
+  /dev/zero rw,
+  /dev/full rw,
+  /dev/random r,
+  /dev/urandom r,
+  /dev/btrfs-control rw,
+  /dev/tty rw,
   /tmp/** rwklm,
   /var/tmp/** rwklm,
 }
