@@ -38,7 +38,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(parent.width, 440)
             height: width * 0.58
-            source: "file:///usr/share/mzansi/branding/mzansi-lockup.png"
+            source: "file:///usr/share/mzansi/branding/mzansi-logo.png"
             fillMode: Image.PreserveAspectFit
             smooth: true
         }

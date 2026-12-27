@@ -31,6 +31,19 @@ build workspace. The old `wallpapers/mzansi-dev.svg` remains as a compatible fal
 
 The default wallpaper is the Mzansi OS "Proudly South African" artwork: Table Mountain
 and the Cape Town skyline at sunset, South African flag ribbons, the flag-coloured
-Mzansi OS emblem and wordmark, and the tagline "Our OS. Our Way.". The emblem and
-lockup extracted from it are used across the launcher, Start menu, Settings/Explorer
-headers, SDDM login card, Calamares installer branding and slideshow.
+Mzansi OS emblem and wordmark, and the tagline "Our OS. Our Way.".
+
+## Official logo
+
+The project owner supplied the current Mzansi OS logo as a transparent-background PNG
+(`logos/mzansi-logo-source.png`, 518x297). It is the canonical OS logo and is used for:
+
+- the 256x256 launcher icon and `/usr/share/pixmaps/mzansi-logo.png` (rendered from
+  `logos/mzansi-logo-square.png`, the emblem centred on a transparent 512x512 canvas);
+- `/usr/share/mzansi/branding/mzansi-logo.png` and `mzansi-logo-square.png`;
+- the SDDM login card and the Calamares installer slideshow;
+- the Start menu, Settings, Explorer and App Installer window icons.
+
+Earlier emblem and lockup crops extracted from the wallpaper (`mzansi-emblem.png`,
+`mzansi-lockup.png`) are retained as historical assets for older manifests and are not
+used by current themes.

@@ -68,7 +68,7 @@ Rectangle {
                 spacing: 12
 
                 Image {
-                    source: "file:///usr/share/mzansi/branding/mzansi-lockup.png"
+                    source: "file:///usr/share/mzansi/branding/mzansi-logo.png"
                     Layout.preferredWidth: 280
                     Layout.preferredHeight: 140
                     Layout.alignment: Qt.AlignHCenter
