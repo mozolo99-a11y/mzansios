@@ -1,0 +1,17 @@
+=== installing KF6 dev packages in ARM64 chroot ===
+kf6_apt_exit=0
+Setting up libkf6doctools-dev:arm64 (6.24.0-0ubuntu1) ...
+Setting up libkf6service-dev:arm64 (6.24.0-0ubuntu1) ...
+Setting up libkf6kio-dev (6.24.0-0ubuntu1) ...
+Setting up libkf6baloo-dev (6.24.0-0ubuntu1) ...
+=== building mzansi-explorer for arm64 in ARM64 chroot ===
+mzansi-explorer build_exit=0
+ dpkg-genchanges --build=binary -O../mzansi-explorer_0.1.0_arm64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+mzansi-explorer deb: 85992 bytes sha256=378f0fa13255c86538a2f2829ccf2274646d113fe40c89d37e68fd2149662d1e
+  Package: mzansi-explorer
+  Architecture: arm64
+  Depends: kio6, libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libkf6baloo6 (>= 6.0.0), libkf6coreaddons6 (>= 6.0.0), libkf6kiocore6 (>= 6.0.0), libkf6kiofilewidgets6 (>= 6.0.0), libkf6kiogui6 (>= 6.0.0), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.9.1), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), qml6-module-qtquick, qml6-module-qtquick-window, kio-extras, ark, fonts-noto-core
+EXPLORER_DONE

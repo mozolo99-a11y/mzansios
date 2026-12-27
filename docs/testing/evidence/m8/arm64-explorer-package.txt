@@ -1,0 +1,13 @@
+Mzansi OS mzansi-explorer (KF6) built for ARM64 inside ARM64 chroot - 2026-12-27T08:04:24Z
+chroot uname -m: aarch64
+deb: mzansi-explorer_0.1.0_arm64.deb size=85992 bytes sha256=378f0fa13255c86538a2f2829ccf2274646d113fe40c89d37e68fd2149662d1e
+  Package: mzansi-explorer
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: kio6, libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libkf6baloo6 (>= 6.0.0), libkf6coreaddons6 (>= 6.0.0), libkf6kiocore6 (>= 6.0.0), libkf6kiofilewidgets6 (>= 6.0.0), libkf6kiogui6 (>= 6.0.0), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.9.1), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), qml6-module-qtquick, qml6-module-qtquick-window, kio-extras, ark, fonts-noto-core
+  /usr/bin/mzansi-explorer: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch6
+--- ARM64 KF6/Qt dev packages for explorer build
+  kio6 6.24.0-0ubuntu1 arm64
+  libkf6baloo-dev 6.24.0-0ubuntu1 arm64
+  libkf6kio-dev 6.24.0-0ubuntu1 arm64
+  libkf6solid-dev 6.24.0-0ubuntu1 arm64

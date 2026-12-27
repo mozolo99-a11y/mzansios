@@ -1,0 +1,89 @@
+dpkg-buildpackage: info: source package mzansi-hardware
+dpkg-buildpackage: info: source version 0.1.0
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Mzansi OS Release Engineering <release@mzansi.invalid>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture arm64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-hardware'
+rm -rf build debian/mzansi-hardware
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-hardware'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-hardware'
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF
+Problem opening /proc/meminfo
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /usr/lib/aarch64-linux-gnu/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /usr/include
+-- Configuring done (25.7s)
+-- Generating done (0.6s)
+-- Build files have been written to: /tmp/mzansi-build/mzansi-hardware/build
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-hardware'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-hardware'
+cmake --build build
+[1/7] Automatic MOC for target mzansi-hardware-manager
+[2/7] Automatic RCC for resources.qrc
+[3/7] Building CXX object CMakeFiles/mzansi-hardware-manager.dir/mzansi-hardware-manager_autogen/EWIEGA46WW/qrc_resources.cpp.o
+[4/7] Building CXX object CMakeFiles/mzansi-hardware-manager.dir/mzansi-hardware-manager_autogen/mocs_compilation.cpp.o
+[5/7] Building CXX object CMakeFiles/mzansi-hardware-manager.dir/src/hardwarebackend.cpp.o
+[6/7] Building CXX object CMakeFiles/mzansi-hardware-manager.dir/src/main.cpp.o
+[7/7] Linking CXX executable mzansi-hardware-manager
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-hardware'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/tmp/mzansi-build/mzansi-hardware'
+DESTDIR=/tmp/mzansi-build/mzansi-hardware/debian/mzansi-hardware cmake --install build
+-- Install configuration: "Release"
+-- Installing: /tmp/mzansi-build/mzansi-hardware/debian/mzansi-hardware/usr/bin/mzansi-hardware-manager
+-- Installing: /tmp/mzansi-build/mzansi-hardware/debian/mzansi-hardware/usr/share/applications/mzansi-hardware.desktop
+make[1]: Leaving directory '/tmp/mzansi-build/mzansi-hardware'
+   dh_installdocs
+   dh_installchangelogs
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+20fffdf81eb6fd1c929cda66ef3bbc8a8ddc0986
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 from: /lib/ld-linux-aarch64.so.1
+dpkg-shlibdeps: warning: diversions involved - output may be incorrect
+ diversion by libc6 to: /lib/ld-linux-aarch64.so.1.usr-is-merged
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'mzansi-hardware' in '../mzansi-hardware_0.1.0_arm64.deb'.
+dpkg-deb: building package 'mzansi-hardware-dbgsym' in 'debian/.debhelper/scratch-space/build-mzansi-hardware/mzansi-hardware-dbgsym_0.1.0_arm64.deb'.
+	Renaming mzansi-hardware-dbgsym_0.1.0_arm64.deb to mzansi-hardware-dbgsym_0.1.0_arm64.ddeb
+ dpkg-genbuildinfo --build=binary -O../mzansi-hardware_0.1.0_arm64.buildinfo
+ dpkg-genchanges --build=binary -O../mzansi-hardware_0.1.0_arm64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)

@@ -1,0 +1,31 @@
+Mzansi OS ARM64 Qt/QML desktop packages built inside ARM64 chroot - 2026-12-27T07:47:54Z
+chroot uname -m: aarch64
+
+--- mzansi-settings
+  mzansi-settings_0.1.0_arm64.deb  size=97464 bytes  sha256=71e30ca9b3e2301ce401b4eacead339ec192ba43a3162bb8c845a09a28648c5b
+  Package: mzansi-settings
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), qml6-module-qtquick, qml6-module-qtquick-window, systemsettings, fonts-noto-core
+  /usr/bin/mzansi-settings: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch6
+--- mzansi-app-installer
+  mzansi-app-installer_0.1.0_arm64.deb  size=29858 bytes  sha256=df99cb770f7087b615a5389cadf80a6fe2e785a51307b1e3c9753fda2600208e
+  Package: mzansi-app-installer
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.10.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), mzansi-appd, qml6-module-qtquick, qml6-module-qtquick-window
+  /usr/bin/mzansi-app-installer: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-a
+--- mzansi-recovery
+  mzansi-recovery_0.1.0_arm64.deb  size=27024 bytes  sha256=efe0452d11a0b7f17d98b4f376af27b243d95807ca37aecbfa4e9723bce43f70
+  Package: mzansi-recovery
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.10.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), mzansi-recd, qml6-module-qtquick, qml6-module-qtquick-window, fonts-noto-core
+  /usr/bin/mzansi-recovery-manager: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linu
+--- mzansi-hardware
+  mzansi-hardware_0.1.0_arm64.deb  size=19624 bytes  sha256=895c3ee1877847b70f44f146f7d3bdfb50115f7507c989f7feb3b5472b395912
+  Package: mzansi-hardware
+  Version: 0.1.0
+  Architecture: arm64
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libqt6core6t64 (>= 6.10.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libstdc++6 (>= 5), mzansi-hwd, qml6-module-qtquick, qml6-module-qtquick-window, fonts-noto-core
+  /usr/bin/mzansi-hardware-manager: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linu
